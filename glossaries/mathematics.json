@@ -1,0 +1,256 @@
+{
+  "terms": {
+    "الأس": {
+      "en": "exponent",
+      "fr": "exposant"
+    },
+    "الإحداثيات": {
+      "en": "coordinates",
+      "fr": "coordonnées"
+    },
+    "الإحصاء": {
+      "en": "statistics",
+      "fr": "statistiques"
+    },
+    "الاتحاد": {
+      "en": "union",
+      "fr": "union"
+    },
+    "الاحتمال": {
+      "en": "probability",
+      "fr": "probabilité"
+    },
+    "الانحدار الخطي": {
+      "en": "linear regression",
+      "fr": "régression linéaire"
+    },
+    "الانحراف المعياري": {
+      "en": "standard deviation",
+      "fr": "écart type"
+    },
+    "البرهان": {
+      "en": "proof",
+      "fr": "démonstration"
+    },
+    "التباعد": {
+      "en": "divergence",
+      "fr": "divergence"
+    },
+    "التباين": {
+      "en": "variance",
+      "fr": "variance"
+    },
+    "التدرج": {
+      "en": "gradient",
+      "fr": "gradient"
+    },
+    "التفاضل": {
+      "en": "differentiation",
+      "fr": "différentiation"
+    },
+    "التقاطع": {
+      "en": "intersection",
+      "fr": "intersection"
+    },
+    "التكامل": {
+      "en": "integral",
+      "fr": "intégrale"
+    },
+    "التناسب": {
+      "en": "proportionality",
+      "fr": "proportionnalité"
+    },
+    "التوزيع الطبيعي": {
+      "en": "normal distribution",
+      "fr": "distribution normale"
+    },
+    "الجبر الخطي": {
+      "en": "linear algebra",
+      "fr": "algèbre linéaire"
+    },
+    "الجذر التربيعي": {
+      "en": "square root",
+      "fr": "racine carrée"
+    },
+    "الجزء التخيلي": {
+      "en": "imaginary part",
+      "fr": "partie imaginaire"
+    },
+    "الجزء الحقيقي": {
+      "en": "real part",
+      "fr": "partie réelle"
+    },
+    "الحجم": {
+      "en": "volume",
+      "fr": "volume"
+    },
+    "الحد": {
+      "en": "limit",
+      "fr": "limite"
+    },
+    "الدائرة": {
+      "en": "circle",
+      "fr": "cercle"
+    },
+    "الدالة": {
+      "en": "function",
+      "fr": "fonction"
+    },
+    "الدالة الأسية": {
+      "en": "exponential function",
+      "fr": "fonction exponentielle"
+    },
+    "الدوران": {
+      "en": "curl",
+      "fr": "rotationnel"
+    },
+    "الرياضيات": {
+      "en": "mathematics",
+      "fr": "mathématiques"
+    },
+    "الزاوية": {
+      "en": "angle",
+      "fr": "angle"
+    },
+    "الضرب الاتجاهي": {
+      "en": "cross product",
+      "fr": "produit vectoriel"
+    },
+    "الضرب النقطي": {
+      "en": "dot product",
+      "fr": "produit scalaire"
+    },
+    "العدد الحقيقي": {
+      "en": "real number",
+      "fr": "nombre réel"
+    },
+    "العدد المركب": {
+      "en": "complex number",
+      "fr": "nombre complexe"
+    },
+    "الفضاء المتجهي": {
+      "en": "vector space",
+      "fr": "espace vectoriel"
+    },
+    "القطر": {
+      "en": "diameter",
+      "fr": "diamètre"
+    },
+    "القيمة الذاتية": {
+      "en": "eigenvalue",
+      "fr": "valeur propre"
+    },
+    "الكسر": {
+      "en": "fraction",
+      "fr": "fraction"
+    },
+    "اللابلاسيان": {
+      "en": "Laplacian",
+      "fr": "laplacien"
+    },
+    "اللانهاية": {
+      "en": "infinity",
+      "fr": "infini"
+    },
+    "اللوغاريتم": {
+      "en": "logarithm",
+      "fr": "logarithme"
+    },
+    "المتتالية": {
+      "en": "sequence",
+      "fr": "suite"
+    },
+    "المتجه": {
+      "en": "vector",
+      "fr": "vecteur"
+    },
+    "المتجه الذاتي": {
+      "en": "eigenvector",
+      "fr": "vecteur propre"
+    },
+    "المتسلسلة": {
+      "en": "series",
+      "fr": "série"
+    },
+    "المتوسط": {
+      "en": "mean",
+      "fr": "moyenne"
+    },
+    "المثلث": {
+      "en": "triangle",
+      "fr": "triangle"
+    },
+    "المجموعة": {
+      "en": "set",
+      "fr": "ensemble"
+    },
+    "المحدد": {
+      "en": "determinant",
+      "fr": "déterminant"
+    },
+    "المحيط": {
+      "en": "perimeter",
+      "fr": "périmètre"
+    },
+    "المساحة": {
+      "en": "area",
+      "fr": "aire"
+    },
+    "المشتقة": {
+      "en": "derivative",
+      "fr": "dérivée"
+    },
+    "المصفوفة": {
+      "en": "matrix",
+      "fr": "matrice"
+    },
+    "المعادلة": {
+      "en": "equation",
+      "fr": "équation"
+    },
+    "المعادلة التفاضلية": {
+      "en": "differential equation",
+      "fr": "équation différentielle"
+    },
+    "المعادلة التفاضلية الجزئية": {
+      "en": "partial differential equation",
+      "fr": "équation aux dérivées partielles"
+    },
+    "النسبة المئوية": {
+      "en": "percentage",
+      "fr": "pourcentage"
+    },
+    "النظرية": {
+      "en": "theorem",
+      "fr": "théorème"
+    },
+    "النهاية": {
+      "en": "limit",
+      "fr": "limite"
+    },
+    "الهندسة": {
+      "en": "geometry",
+      "fr": "géométrie"
+    },
+    "الوسيط": {
+      "en": "median",
+      "fr": "médiane"
+    },
+    "تحويل فورييه": {
+      "en": "Fourier transform",
+      "fr": "transformée de Fourier"
+    },
+    "تحويل لابلاس": {
+      "en": "Laplace transform",
+      "fr": "transformée de Laplace"
+    },
+    "حساب المثلثات": {
+      "en": "trigonometry",
+      "fr": "trigonométrie"
+    },
+    "نصف القطر": {
+      "en": "radius",
+      "fr": "rayon"
+    }
+  }
+}

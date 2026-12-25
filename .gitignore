@@ -1,0 +1,33 @@
+# Models and downloads — fetched by scripts/install.sh, never committed
+models/
+*.onnx
+*.onnx.json
+*.argosmodel
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rust
+rust/target/
+target/
+
+# Local scratch and caches
+.tmp/
+.cache/
+*.log
+.DS_Store
+
+# Secrets — never commit
+.env
+*.env
+*.key
+*.pem
+credentials*
+*secret*

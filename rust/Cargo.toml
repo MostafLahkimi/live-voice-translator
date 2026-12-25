@@ -1,0 +1,15 @@
+[package]
+name = "lvt-core"
+version = "2.0.0"
+edition = "2021"
+description = "Live Voice Translator hot path: capture + VAD + orchestration + streaming playback. ML inference stays in the Python model server."
+license = "MIT"
+
+# Zero external crates on purpose: `cargo build --release` works offline
+# after installing Rust, with no crates.io downloads to fail.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

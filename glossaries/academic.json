@@ -1,0 +1,260 @@
+{
+  "terms": {
+    "أخلاقيات البحث": {
+      "en": "research ethics",
+      "fr": "éthique de la recherche"
+    },
+    "الأستاذ المشرف": {
+      "en": "supervising professor",
+      "fr": "professeur encadrant"
+    },
+    "الأطروحة": {
+      "en": "thesis",
+      "fr": "thèse"
+    },
+    "الإجازة": {
+      "en": "bachelor's degree",
+      "fr": "licence"
+    },
+    "الإطار النظري": {
+      "en": "theoretical framework",
+      "fr": "cadre théorique"
+    },
+    "الاستشهاد": {
+      "en": "citation",
+      "fr": "citation"
+    },
+    "الانتحال": {
+      "en": "plagiarism",
+      "fr": "plagiat"
+    },
+    "البحث العلمي": {
+      "en": "scientific research",
+      "fr": "recherche scientifique"
+    },
+    "البيانات التجريبية": {
+      "en": "experimental data",
+      "fr": "données expérimentales"
+    },
+    "التحكيم العلمي": {
+      "en": "peer review",
+      "fr": "évaluation par les pairs"
+    },
+    "التحليل": {
+      "en": "analysis",
+      "fr": "analyse"
+    },
+    "التدريب": {
+      "en": "internship",
+      "fr": "stage"
+    },
+    "التسجيل": {
+      "en": "enrollment",
+      "fr": "inscription"
+    },
+    "التمويل": {
+      "en": "funding",
+      "fr": "financement"
+    },
+    "الجامعة": {
+      "en": "university",
+      "fr": "université"
+    },
+    "الجدة العلمية": {
+      "en": "novelty",
+      "fr": "nouveauté scientifique"
+    },
+    "الجدول": {
+      "en": "table",
+      "fr": "tableau"
+    },
+    "الخاتمة": {
+      "en": "conclusion",
+      "fr": "conclusion"
+    },
+    "الدبلوم": {
+      "en": "diploma",
+      "fr": "diplôme"
+    },
+    "الدراسات السابقة": {
+      "en": "previous studies",
+      "fr": "études antérieures"
+    },
+    "الدقة": {
+      "en": "accuracy",
+      "fr": "précision"
+    },
+    "الدكتوراه": {
+      "en": "doctorate",
+      "fr": "doctorat"
+    },
+    "السيرة الذاتية": {
+      "en": "curriculum vitae",
+      "fr": "curriculum vitae"
+    },
+    "الشكل": {
+      "en": "figure",
+      "fr": "figure"
+    },
+    "العرض التقديمي": {
+      "en": "presentation",
+      "fr": "présentation"
+    },
+    "العينة": {
+      "en": "sample",
+      "fr": "échantillon"
+    },
+    "الفجوة البحثية": {
+      "en": "research gap",
+      "fr": "lacune de recherche"
+    },
+    "الفرضية": {
+      "en": "hypothesis",
+      "fr": "hypothèse"
+    },
+    "القابلية للتكرار": {
+      "en": "reproducibility",
+      "fr": "reproductibilité"
+    },
+    "القبول": {
+      "en": "admission",
+      "fr": "admission"
+    },
+    "الكلمات المفتاحية": {
+      "en": "keywords",
+      "fr": "mots-clés"
+    },
+    "الكلية": {
+      "en": "faculty",
+      "fr": "faculté"
+    },
+    "المؤتمر العلمي": {
+      "en": "scientific conference",
+      "fr": "conférence scientifique"
+    },
+    "المؤلف": {
+      "en": "author",
+      "fr": "auteur"
+    },
+    "المؤلف المراسل": {
+      "en": "corresponding author",
+      "fr": "auteur correspondant"
+    },
+    "الماجستير": {
+      "en": "master's degree",
+      "fr": "master"
+    },
+    "المتغير": {
+      "en": "variable",
+      "fr": "variable"
+    },
+    "المتغير التابع": {
+      "en": "dependent variable",
+      "fr": "variable dépendante"
+    },
+    "المتغير المستقل": {
+      "en": "independent variable",
+      "fr": "variable indépendante"
+    },
+    "المجلة العلمية": {
+      "en": "scientific journal",
+      "fr": "revue scientifique"
+    },
+    "المحاضرة": {
+      "en": "lecture",
+      "fr": "cours magistral"
+    },
+    "المختبر": {
+      "en": "laboratory",
+      "fr": "laboratoire"
+    },
+    "المراجع": {
+      "en": "references",
+      "fr": "références"
+    },
+    "المساهمة العلمية": {
+      "en": "scientific contribution",
+      "fr": "contribution scientifique"
+    },
+    "المشرف": {
+      "en": "supervisor",
+      "fr": "encadrant"
+    },
+    "المشكلة البحثية": {
+      "en": "research problem",
+      "fr": "problématique de recherche"
+    },
+    "المقال العلمي": {
+      "en": "research article",
+      "fr": "article de recherche"
+    },
+    "المقدمة": {
+      "en": "introduction",
+      "fr": "introduction"
+    },
+    "الملحق": {
+      "en": "appendix",
+      "fr": "annexe"
+    },
+    "الملخص": {
+      "en": "abstract",
+      "fr": "résumé"
+    },
+    "الملصق العلمي": {
+      "en": "scientific poster",
+      "fr": "poster scientifique"
+    },
+    "المناقشة": {
+      "en": "discussion",
+      "fr": "discussion"
+    },
+    "المناقشة العلمية": {
+      "en": "thesis defense",
+      "fr": "soutenance"
+    },
+    "المنحة الدراسية": {
+      "en": "scholarship",
+      "fr": "bourse d'études"
+    },
+    "المنهجية": {
+      "en": "methodology",
+      "fr": "méthodologie"
+    },
+    "الموعد النهائي": {
+      "en": "deadline",
+      "fr": "date limite"
+    },
+    "النتائج": {
+      "en": "results",
+      "fr": "résultats"
+    },
+    "النشر العلمي": {
+      "en": "scientific publishing",
+      "fr": "publication scientifique"
+    },
+    "الهدف": {
+      "en": "objective",
+      "fr": "objectif"
+    },
+    "الورقة العلمية": {
+      "en": "scientific paper",
+      "fr": "article scientifique"
+    },
+    "رسالة التحفيز": {
+      "en": "motivation letter",
+      "fr": "lettre de motivation"
+    },
+    "شهادة": {
+      "en": "certificate",
+      "fr": "certificat"
+    },
+    "طالب الدكتوراه": {
+      "en": "doctoral student",
+      "fr": "doctorant"
+    },
+    "مراجعة الأدبيات": {
+      "en": "literature review",
+      "fr": "revue de littérature"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "terms": {
+    "الأمن السيبراني": {
+      "en": "cybersecurity",
+      "fr": "cybersécurité"
+    },
+    "الاختبار": {
+      "en": "testing",
+      "fr": "test"
+    },
+    "الاستجابة": {
+      "en": "response",
+      "fr": "réponse"
+    },
+    "البرمجة": {
+      "en": "programming",
+      "fr": "programmation"
+    },
+    "البرمجة كائنية التوجه": {
+      "en": "object-oriented programming",
+      "fr": "programmation orientée objet"
+    },
+    "البرمجيات": {
+      "en": "software",
+      "fr": "logiciel"
+    },
+    "البرنامج": {
+      "en": "program",
+      "fr": "programme"
+    },
+    "البروتوكول": {
+      "en": "protocol",
+      "fr": "protocole"
+    },
+    "البيانات الضخمة": {
+      "en": "big data",
+      "fr": "mégadonnées"
+    },
+    "التحكم في الإصدارات": {
+      "en": "version control",
+      "fr": "gestion de versions"
+    },
+    "التشفير": {
+      "en": "encryption",
+      "fr": "chiffrement"
+    },
+    "التطبيق": {
+      "en": "application",
+      "fr": "application"
+    },
+    "التعلم الآلي": {
+      "en": "machine learning",
+      "fr": "apprentissage automatique"
+    },
+    "التعلم العميق": {
+      "en": "deep learning",
+      "fr": "apprentissage profond"
+    },
+    "الحلقة": {
+      "en": "loop",
+      "fr": "boucle"
+    },
+    "الحوسبة السحابية": {
+      "en": "cloud computing",
+      "fr": "informatique en nuage"
+    },
+    "الخادم": {
+      "en": "server",
+      "fr": "serveur"
+    },
+    "الخطأ البرمجي": {
+      "en": "bug",
+      "fr": "bogue"
+    },
+    "الخوارزمية": {
+      "en": "algorithm",
+      "fr": "algorithme"
+    },
+    "الدالة": {
+      "en": "function",
+      "fr": "fonction"
+    },
+    "الذاكرة": {
+      "en": "memory",
+      "fr": "mémoire"
+    },
+    "الذكاء الاصطناعي": {
+      "en": "artificial intelligence",
+      "fr": "intelligence artificielle"
+    },
+    "الشبكة": {
+      "en": "network",
+      "fr": "réseau"
+    },
+    "الشبكة العصبية": {
+      "en": "neural network",
+      "fr": "réseau de neurones"
+    },
+    "الشرط": {
+      "en": "condition",
+      "fr": "condition"
+    },
+    "الشفرة المصدرية": {
+      "en": "source code",
+      "fr": "code source"
+    },
+    "الصنف": {
+      "en": "class",
+      "fr": "classe"
+    },
+    "الطلب": {
+      "en": "request",
+      "fr": "requête"
+    },
+    "العتاد": {
+      "en": "hardware",
+      "fr": "matériel"
+    },
+    "العميل": {
+      "en": "client",
+      "fr": "client"
+    },
+    "القائمة": {
+      "en": "list",
+      "fr": "liste"
+    },
+    "القرص الصلب": {
+      "en": "hard disk",
+      "fr": "disque dur"
+    },
+    "الكائن": {
+      "en": "object",
+      "fr": "objet"
+    },
+    "الكود": {
+      "en": "code",
+      "fr": "code"
+    },
+    "المترجم": {
+      "en": "compiler",
+      "fr": "compilateur"
+    },
+    "المتصفح": {
+      "en": "browser",
+      "fr": "navigateur"
+    },
+    "المتغير": {
+      "en": "variable",
+      "fr": "variable"
+    },
+    "المجلد": {
+      "en": "folder",
+      "fr": "dossier"
+    },
+    "المستودع": {
+      "en": "repository",
+      "fr": "dépôt"
+    },
+    "المصادقة": {
+      "en": "authentication",
+      "fr": "authentification"
+    },
+    "المصحح": {
+      "en": "debugger",
+      "fr": "débogueur"
+    },
+    "المصفوفة": {
+      "en": "array",
+      "fr": "tableau"
+    },
+    "المعالج": {
+      "en": "processor",
+      "fr": "processeur"
+    },
+    "الملف": {
+      "en": "file",
+      "fr": "fichier"
+    },
+    "الموقع الإلكتروني": {
+      "en": "website",
+      "fr": "site web"
+    },
+    "النسخ الاحتياطي": {
+      "en": "backup",
+      "fr": "sauvegarde"
+    },
+    "النشر": {
+      "en": "deployment",
+      "fr": "déploiement"
+    },
+    "الوراثة": {
+      "en": "inheritance",
+      "fr": "héritage"
+    },
+    "بطاقة الرسوميات": {
+      "en": "graphics card",
+      "fr": "carte graphique"
+    },
+    "بنية البيانات": {
+      "en": "data structure",
+      "fr": "structure de données"
+    },
+    "تجربة المستخدم": {
+      "en": "user experience",
+      "fr": "expérience utilisateur"
+    },
+    "زمن الاستجابة": {
+      "en": "latency",
+      "fr": "latence"
+    },
+    "عرض النطاق": {
+      "en": "bandwidth",
+      "fr": "bande passante"
+    },
+    "علوم الحاسوب": {
+      "en": "computer science",
+      "fr": "informatique"
+    },
+    "قاعدة البيانات": {
+      "en": "database",
+      "fr": "base de données"
+    },
+    "كلمة المرور": {
+      "en": "password",
+      "fr": "mot de passe"
+    },
+    "نظام التشغيل": {
+      "en": "operating system",
+      "fr": "système d'exploitation"
+    },
+    "واجهة المستخدم": {
+      "en": "user interface",
+      "fr": "interface utilisateur"
+    },
+    "واجهة برمجة التطبيقات": {
+      "en": "application programming interface",
+      "fr": "interface de programmation"
+    }
+  }
+}

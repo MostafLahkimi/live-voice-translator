@@ -1,0 +1,236 @@
+{
+  "terms": {
+    "إعادة التدوير": {
+      "en": "recycling",
+      "fr": "recyclage"
+    },
+    "الآلة": {
+      "en": "machine",
+      "fr": "machine"
+    },
+    "الأتمتة": {
+      "en": "automation",
+      "fr": "automatisation"
+    },
+    "الأساس": {
+      "en": "foundation",
+      "fr": "fondation"
+    },
+    "الألمنيوم": {
+      "en": "aluminum",
+      "fr": "aluminium"
+    },
+    "الأنبوب": {
+      "en": "pipe",
+      "fr": "tuyau"
+    },
+    "الإنتاج": {
+      "en": "production",
+      "fr": "production"
+    },
+    "الاستدامة": {
+      "en": "sustainability",
+      "fr": "durabilité"
+    },
+    "البنية التحتية": {
+      "en": "infrastructure",
+      "fr": "infrastructure"
+    },
+    "البيئة": {
+      "en": "environment",
+      "fr": "environnement"
+    },
+    "التحكم الآلي": {
+      "en": "automatic control",
+      "fr": "commande automatique"
+    },
+    "التسامح": {
+      "en": "tolerance",
+      "fr": "tolérance"
+    },
+    "التصميم": {
+      "en": "design",
+      "fr": "conception"
+    },
+    "التصنيع": {
+      "en": "manufacturing",
+      "fr": "fabrication"
+    },
+    "التكلفة": {
+      "en": "cost",
+      "fr": "coût"
+    },
+    "التلوث": {
+      "en": "pollution",
+      "fr": "pollution"
+    },
+    "الجدول الزمني": {
+      "en": "schedule",
+      "fr": "planning"
+    },
+    "الجودة": {
+      "en": "quality",
+      "fr": "qualité"
+    },
+    "الحديد": {
+      "en": "iron",
+      "fr": "fer"
+    },
+    "الخرسانة": {
+      "en": "concrete",
+      "fr": "béton"
+    },
+    "الخطر": {
+      "en": "hazard",
+      "fr": "danger"
+    },
+    "الدقة": {
+      "en": "precision",
+      "fr": "précision"
+    },
+    "الرسم التقني": {
+      "en": "technical drawing",
+      "fr": "dessin technique"
+    },
+    "الروبوت": {
+      "en": "robot",
+      "fr": "robot"
+    },
+    "السلامة": {
+      "en": "safety",
+      "fr": "sécurité"
+    },
+    "الصمام": {
+      "en": "valve",
+      "fr": "vanne"
+    },
+    "الصيانة": {
+      "en": "maintenance",
+      "fr": "maintenance"
+    },
+    "الصيانة الوقائية": {
+      "en": "preventive maintenance",
+      "fr": "maintenance préventive"
+    },
+    "الطاقة": {
+      "en": "energy",
+      "fr": "énergie"
+    },
+    "العميل": {
+      "en": "client",
+      "fr": "client"
+    },
+    "الفولاذ": {
+      "en": "steel",
+      "fr": "acier"
+    },
+    "القياس": {
+      "en": "measurement",
+      "fr": "mesure"
+    },
+    "الكفاءة الطاقية": {
+      "en": "energy efficiency",
+      "fr": "efficacité énergétique"
+    },
+    "المحرك": {
+      "en": "engine",
+      "fr": "moteur"
+    },
+    "المحطة": {
+      "en": "plant",
+      "fr": "usine"
+    },
+    "المخطط": {
+      "en": "blueprint",
+      "fr": "plan"
+    },
+    "المستشعر": {
+      "en": "sensor",
+      "fr": "capteur"
+    },
+    "المشروع": {
+      "en": "project",
+      "fr": "projet"
+    },
+    "المشغل": {
+      "en": "actuator",
+      "fr": "actionneur"
+    },
+    "المصنع": {
+      "en": "factory",
+      "fr": "usine"
+    },
+    "المضخة": {
+      "en": "pump",
+      "fr": "pompe"
+    },
+    "المعايرة": {
+      "en": "calibration",
+      "fr": "étalonnage"
+    },
+    "المعدات": {
+      "en": "equipment",
+      "fr": "équipement"
+    },
+    "المقاول": {
+      "en": "contractor",
+      "fr": "entrepreneur"
+    },
+    "المواصفات": {
+      "en": "specifications",
+      "fr": "cahier des charges"
+    },
+    "المورد": {
+      "en": "supplier",
+      "fr": "fournisseur"
+    },
+    "الميزانية": {
+      "en": "budget",
+      "fr": "budget"
+    },
+    "النحاس": {
+      "en": "copper",
+      "fr": "cuivre"
+    },
+    "النفايات": {
+      "en": "waste",
+      "fr": "déchets"
+    },
+    "الهندسة": {
+      "en": "engineering",
+      "fr": "ingénierie"
+    },
+    "الهندسة الصناعية": {
+      "en": "industrial engineering",
+      "fr": "génie industriel"
+    },
+    "الهندسة الكهربائية": {
+      "en": "electrical engineering",
+      "fr": "génie électrique"
+    },
+    "الهندسة المدنية": {
+      "en": "civil engineering",
+      "fr": "génie civil"
+    },
+    "الهندسة الميكانيكية": {
+      "en": "mechanical engineering",
+      "fr": "génie mécanique"
+    },
+    "الهيكل": {
+      "en": "structure",
+      "fr": "structure"
+    },
+    "شبكة الكهرباء": {
+      "en": "power grid",
+      "fr": "réseau électrique"
+    },
+    "مراقبة الجودة": {
+      "en": "quality control",
+      "fr": "contrôle qualité"
+    },
+    "نظام التحكم": {
+      "en": "control system",
+      "fr": "système de commande"
+    }
+  }
+}

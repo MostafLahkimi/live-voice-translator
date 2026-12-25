@@ -1,0 +1,248 @@
+{
+  "terms": {
+    "الأعمال": {
+      "en": "business",
+      "fr": "affaires"
+    },
+    "الإعلان": {
+      "en": "advertising",
+      "fr": "publicité"
+    },
+    "الإيرادات": {
+      "en": "revenue",
+      "fr": "revenus"
+    },
+    "الاجتماع": {
+      "en": "meeting",
+      "fr": "réunion"
+    },
+    "الاستثمار": {
+      "en": "investment",
+      "fr": "investissement"
+    },
+    "الاستراتيجية": {
+      "en": "strategy",
+      "fr": "stratégie"
+    },
+    "البنك": {
+      "en": "bank",
+      "fr": "banque"
+    },
+    "التجارة الإلكترونية": {
+      "en": "e-commerce",
+      "fr": "commerce électronique"
+    },
+    "التدقيق": {
+      "en": "audit",
+      "fr": "audit"
+    },
+    "التسليم": {
+      "en": "delivery",
+      "fr": "livraison"
+    },
+    "التسويق": {
+      "en": "marketing",
+      "fr": "marketing"
+    },
+    "التفاوض": {
+      "en": "negotiation",
+      "fr": "négociation"
+    },
+    "التقرير": {
+      "en": "report",
+      "fr": "rapport"
+    },
+    "التكلفة": {
+      "en": "cost",
+      "fr": "coût"
+    },
+    "التوظيف": {
+      "en": "recruitment",
+      "fr": "recrutement"
+    },
+    "الجودة": {
+      "en": "quality",
+      "fr": "qualité"
+    },
+    "الحساب البنكي": {
+      "en": "bank account",
+      "fr": "compte bancaire"
+    },
+    "الخدمة": {
+      "en": "service",
+      "fr": "service"
+    },
+    "الخسارة": {
+      "en": "loss",
+      "fr": "perte"
+    },
+    "الراتب": {
+      "en": "salary",
+      "fr": "salaire"
+    },
+    "الربح": {
+      "en": "profit",
+      "fr": "bénéfice"
+    },
+    "الزبون": {
+      "en": "customer",
+      "fr": "client"
+    },
+    "السعر": {
+      "en": "price",
+      "fr": "prix"
+    },
+    "السوق": {
+      "en": "market",
+      "fr": "marché"
+    },
+    "الشراكة": {
+      "en": "partnership",
+      "fr": "partenariat"
+    },
+    "الشركة": {
+      "en": "company",
+      "fr": "entreprise"
+    },
+    "الشركة الناشئة": {
+      "en": "startup",
+      "fr": "startup"
+    },
+    "الشريك": {
+      "en": "partner",
+      "fr": "partenaire"
+    },
+    "الصفقة العمومية": {
+      "en": "public procurement",
+      "fr": "marché public"
+    },
+    "الضريبة": {
+      "en": "tax",
+      "fr": "impôt"
+    },
+    "الطلب": {
+      "en": "order",
+      "fr": "commande"
+    },
+    "العرض التقديمي": {
+      "en": "presentation",
+      "fr": "présentation"
+    },
+    "العقد": {
+      "en": "contract",
+      "fr": "contrat"
+    },
+    "العلامة التجارية": {
+      "en": "brand",
+      "fr": "marque"
+    },
+    "العميل": {
+      "en": "client",
+      "fr": "client"
+    },
+    "الفاتورة": {
+      "en": "invoice",
+      "fr": "facture"
+    },
+    "القرض": {
+      "en": "loan",
+      "fr": "prêt"
+    },
+    "المبيعات": {
+      "en": "sales",
+      "fr": "ventes"
+    },
+    "المحاسبة": {
+      "en": "accounting",
+      "fr": "comptabilité"
+    },
+    "المخاطر": {
+      "en": "risks",
+      "fr": "risques"
+    },
+    "المخزون": {
+      "en": "inventory",
+      "fr": "stock"
+    },
+    "المدير": {
+      "en": "manager",
+      "fr": "directeur"
+    },
+    "المديرة": {
+      "en": "director",
+      "fr": "directrice"
+    },
+    "المستثمر": {
+      "en": "investor",
+      "fr": "investisseur"
+    },
+    "المصروفات": {
+      "en": "expenses",
+      "fr": "dépenses"
+    },
+    "المقاولة": {
+      "en": "company",
+      "fr": "entreprise"
+    },
+    "المنافس": {
+      "en": "competitor",
+      "fr": "concurrent"
+    },
+    "المنافسة": {
+      "en": "competition",
+      "fr": "concurrence"
+    },
+    "المناقصة": {
+      "en": "tender",
+      "fr": "appel d'offres"
+    },
+    "المنتج": {
+      "en": "product",
+      "fr": "produit"
+    },
+    "الموارد البشرية": {
+      "en": "human resources",
+      "fr": "ressources humaines"
+    },
+    "المورد": {
+      "en": "supplier",
+      "fr": "fournisseur"
+    },
+    "الموظف": {
+      "en": "employee",
+      "fr": "employé"
+    },
+    "الموقع الإلكتروني": {
+      "en": "website",
+      "fr": "site web"
+    },
+    "الميزانية": {
+      "en": "budget",
+      "fr": "budget"
+    },
+    "النمو": {
+      "en": "growth",
+      "fr": "croissance"
+    },
+    "الهدف": {
+      "en": "goal",
+      "fr": "objectif"
+    },
+    "رأس المال": {
+      "en": "capital",
+      "fr": "capital"
+    },
+    "رضا العملاء": {
+      "en": "customer satisfaction",
+      "fr": "satisfaction client"
+    },
+    "ريادة الأعمال": {
+      "en": "entrepreneurship",
+      "fr": "entrepreneuriat"
+    },
+    "عرض الأسعار": {
+      "en": "quotation",
+      "fr": "devis"
+    }
+  }
+}
