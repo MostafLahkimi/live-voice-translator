@@ -45,6 +45,10 @@ class Pipeline:
         # Speculative cache: arabic -> (english, [(pcm, rate), ...])
         self._cache = {}
         self._cache_order = []
+        # M/G/1 queueing controller (math_algos): tracks utilisation
+        # rho=lambda*E[S]; rho->1 is the lesson backlog explosion.
+        from .math_algos import QueueController
+        self.controller = QueueController()
 
     # ------------------------------------------------------------ audio out
     def _emit_audio(self, pcm, rate):
@@ -77,7 +81,8 @@ class Pipeline:
         snapshot in the background. Returns arabic text or None.
         Safe to call from a worker thread; serialised with finals."""
         with self._lock:
-            arabic = self.stt.transcribe(pcm16, self.config.sample_rate)
+            arabic = self._clean(self.stt.transcribe(
+                pcm16, self.config.sample_rate), pcm16)
             if not arabic or arabic in self._cache:
                 return arabic or None
             english = self.mt.translate(arabic)
@@ -85,6 +90,13 @@ class Pipeline:
             self._cache_put(arabic, english, chunks)
             self.on_event("partial", arabic)
             return arabic
+
+    def _clean(self, arabic, pcm16):
+        """EFTR echo-folding: collapse STT repetition loops, anchored
+        to the audio duration, before MT/TTS can explode on them."""
+        from .lesson_wave import echo_fold
+        duration = len(pcm16) / 2 / self.config.sample_rate
+        return echo_fold(arabic or "", duration)
 
     # ------------------------------------------------------------ main path
     def process_pcm(self, pcm16: bytes, speculative_arabic=None) -> SentenceResult | None:
@@ -95,13 +107,18 @@ class Pipeline:
             stages["stt"] = 0.0
             cache_hit = True
         else:
-            arabic = self.stt.transcribe(pcm16, self.config.sample_rate)
+            arabic = self._clean(self.stt.transcribe(
+                pcm16, self.config.sample_rate), pcm16)
             stages["stt"] = time.time() - t0
             cache_hit = arabic in self._cache
         if not arabic:
             return None
         self.on_event("arabic", arabic)
-        return self._speak(arabic, t0, stages, cache_hit)
+        result = self._speak(arabic, t0, stages, cache_hit)
+        self.controller.observe(t0, result.latency_s)
+        result.stages["rho"] = round(self.controller.rho, 3)
+        result.stages["queue_action"] = self.controller.action()
+        return result
 
     def process_text(self, arabic: str, t0=None) -> SentenceResult:
         return self._speak(arabic, t0 or time.time(), {},

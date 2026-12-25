@@ -31,3 +31,10 @@ target/
 *.pem
 credentials*
 *secret*
+
+# Private voice samples — never commit or publish
+voice-sample/
+my-voice-sample.wav
+
+# Voice-clone experiment installs/models/clones — never commit
+voice-clone-experiment/

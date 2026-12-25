@@ -5,6 +5,8 @@
 #   ./scripts/install.sh fr       + French (ar->en->fr pivot + French voice)
 #   ./scripts/install.sh incoming + incoming en/fr->ar + Arabic voice
 #   ./scripts/install.sh all      everything
+#   ./scripts/install.sh quality  + NLLB-600M int8 (623 MB) + Whisper small
+#   ./scripts/install.sh max      + NLLB-600M + Whisper large-v3-turbo (1.6 GB)
 #   LVT_QUALITY=1 ./scripts/install.sh   also Whisper small (quality mode)
 # Downloads once, then fully offline. Builds Rust core if cargo exists;
 # pure-Python fallback works without it.
@@ -59,15 +61,42 @@ case "$WANT" in fr|all) VOICES="$VOICES fr_FR-siwis-medium" ;; esac
 case "$WANT" in incoming|all) VOICES="$VOICES ar_JO-kareem-medium" ;; esac
 .venv/bin/python -m piper.download_voices --download-dir models $VOICES
 
-echo "== 5/6 Whisper models (tiny=turbo, base=fast; small=quality optional) =="
-.venv/bin/python - <<'PYEOF'
+echo "== 5/6 Whisper + NLLB models =="
+case "$WANT" in quality|max)
+  if [ ! -f models/nllb-600m-int8/model.bin ]; then
+    echo "Downloading NLLB-200 distilled 600M int8 (~623 MB, CC-BY-NC)..."
+    mkdir -p models/nllb-600m-int8
+    for f in config.json model.bin sentencepiece.bpe.model shared_vocabulary.txt special_tokens_map.json tokenizer_config.json; do
+      curl -sL -o "models/nllb-600m-int8/$f" \
+        "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/resolve/main/$f"
+    done
+  fi
+  echo "NLLB ready: models/nllb-600m-int8"
+  ;;
+esac
+WANT="$WANT" .venv/bin/python - <<'PYEOF'
 import os
 from faster_whisper import WhisperModel
-models = ("tiny", "base", "small") if os.environ.get("LVT_QUALITY") else ("tiny", "base")
+want = os.environ.get("WANT", "en")
+models = ["tiny", "base"]
+if want == "quality" or os.environ.get("LVT_QUALITY"):
+    models.append("small")
+if want == "max":
+    models.append("deepdml/faster-whisper-large-v3-turbo-ct2")
 for m in models:
     WhisperModel(m, device="cpu", compute_type="int8")
     print("Whisper", m, "ready")
 PYEOF
+
+echo "== 6/6 Rust core (optional but recommended) =="
+if command -v cargo >/dev/null 2>&1; then
+  (cd rust && cargo build --release) && echo "Rust core built: rust/target/release/lvt-core" \
+    || echo "⚠ Rust build failed — Python fallback still works (./run.sh --python)"
+else
+  echo "cargo not found — skipping Rust core. Install Rust: https://rustup.rs"
+  echo "Then: cd rust && cargo build --release"
+  echo "Python fallback works without it."
+fi
 
 echo "== 6/6 Rust core (optional but recommended) =="
 if command -v cargo >/dev/null 2>&1; then

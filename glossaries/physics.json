@@ -1,1388 +1,1460 @@
 {
-  "terms": {
-    "أشباه الموصلات": {
-      "en": "semiconductors",
-      "fr": "semiconducteurs"
-    },
-    "إحصاء فيرمي ديراك": {
-      "en": "Fermi-Dirac statistics",
-      "fr": "statistique de Fermi-Dirac"
-    },
-    "إعادة الاتحاد": {
-      "en": "recombination",
-      "fr": "recombinaison"
-    },
-    "إلكترون": {
-      "en": "electron",
-      "fr": "électron"
-    },
-    "إلكترونيات": {
-      "en": "electronics",
-      "fr": "électronique"
-    },
-    "إنتروبيا": {
-      "en": "entropy",
-      "fr": "entropie"
-    },
-    "الأشعة تحت الحمراء": {
-      "en": "infrared radiation",
-      "fr": "rayonnement infrarouge"
-    },
-    "الأشعة فوق البنفسجية": {
-      "en": "ultraviolet radiation",
-      "fr": "rayonnement ultraviolet"
-    },
-    "الأكسدة": {
-      "en": "oxidation",
-      "fr": "oxydation"
-    },
-    "الألواح الشمسية": {
-      "en": "solar panels",
-      "fr": "panneaux solaires"
-    },
-    "الألياف البصرية": {
-      "en": "optical fiber",
-      "fr": "fibre optique"
-    },
-    "الأيون": {
-      "en": "ion",
-      "fr": "ion"
-    },
-    "الإجهاد": {
-      "en": "stress",
-      "fr": "contrainte"
-    },
-    "الإزاحة": {
-      "en": "displacement",
-      "fr": "déplacement"
-    },
-    "الإشارة": {
-      "en": "signal",
-      "fr": "signal"
-    },
-    "الإشعاع الحراري": {
-      "en": "thermal radiation",
-      "fr": "rayonnement thermique"
-    },
-    "الإشعاع الكهرومغناطيسي": {
-      "en": "electromagnetic radiation",
-      "fr": "rayonnement électromagnétique"
-    },
-    "الإكسيتون": {
-      "en": "exciton",
-      "fr": "exciton"
-    },
-    "الإلكترون": {
-      "en": "electron",
-      "fr": "électron"
-    },
-    "الإلكترونيات": {
-      "en": "electronics",
-      "fr": "électronique"
-    },
-    "الإنتروبيا": {
-      "en": "entropy",
-      "fr": "entropie"
-    },
-    "الإنثالبي": {
-      "en": "enthalpy",
-      "fr": "enthalpie"
-    },
-    "الاحتكاك": {
-      "en": "friction",
-      "fr": "frottement"
-    },
-    "الاستقرار العددي": {
-      "en": "numerical stability",
-      "fr": "stabilité numérique"
-    },
-    "الاستقطاب": {
-      "en": "polarization",
-      "fr": "polarisation"
-    },
-    "الاستقطاب الضوئي": {
-      "en": "optical polarization",
-      "fr": "polarisation optique"
-    },
-    "الاضطراب": {
-      "en": "turbulence",
-      "fr": "turbulence"
-    },
-    "الامتصاص": {
-      "en": "absorption",
-      "fr": "absorption"
-    },
-    "الانبعاث": {
-      "en": "emission",
-      "fr": "émission"
-    },
-    "الانبعاث التلقائي": {
-      "en": "spontaneous emission",
-      "fr": "émission spontanée"
-    },
-    "الانبعاث المستحث": {
-      "en": "stimulated emission",
-      "fr": "émission stimulée"
-    },
-    "الانتشار": {
-      "en": "diffusion",
-      "fr": "diffusion"
-    },
-    "الاندماج النووي": {
-      "en": "nuclear fusion",
-      "fr": "fusion nucléaire"
-    },
-    "الانشطار النووي": {
-      "en": "nuclear fission",
-      "fr": "fission nucléaire"
-    },
-    "الانعكاس": {
-      "en": "reflection",
-      "fr": "réflexion"
-    },
-    "الانفعال": {
-      "en": "strain",
-      "fr": "déformation"
-    },
-    "الانكسار": {
-      "en": "refraction",
-      "fr": "réfraction"
-    },
-    "الانكسار المزدوج": {
-      "en": "birefringence",
-      "fr": "biréfringence"
-    },
-    "الاهتزاز": {
-      "en": "vibration",
-      "fr": "vibration"
-    },
-    "البروتون": {
-      "en": "proton",
-      "fr": "proton"
-    },
-    "البصريات": {
-      "en": "optics",
-      "fr": "optique"
-    },
-    "البطارية": {
-      "en": "battery",
-      "fr": "batterie"
-    },
-    "البعد البؤري": {
-      "en": "focal length",
-      "fr": "distance focale"
-    },
-    "البلازمون": {
-      "en": "plasmon",
-      "fr": "plasmon"
-    },
-    "البلورة": {
-      "en": "crystal",
-      "fr": "cristal"
-    },
-    "البندول": {
-      "en": "pendulum",
-      "fr": "pendule"
-    },
-    "البنية البلورية": {
-      "en": "crystal structure",
-      "fr": "structure cristalline"
-    },
-    "البوليمر": {
-      "en": "polymer",
-      "fr": "polymère"
-    },
-    "البيروفسكايت": {
-      "en": "perovskite",
-      "fr": "pérovskite"
-    },
-    "التآكل": {
-      "en": "corrosion",
-      "fr": "corrosion"
-    },
-    "التأثير الكهروضوئي": {
-      "en": "photoelectric effect",
-      "fr": "effet photoélectrique"
-    },
-    "التألق الضوئي": {
-      "en": "photoluminescence",
-      "fr": "photoluminescence"
-    },
-    "التجربة": {
-      "en": "experiment",
-      "fr": "expérience"
-    },
-    "التحسين": {
-      "en": "optimization",
-      "fr": "optimisation"
-    },
-    "التحول الطوري": {
-      "en": "phase transition",
-      "fr": "transition de phase"
-    },
-    "التخميد": {
-      "en": "damping",
-      "fr": "amortissement"
-    },
-    "التداخل": {
-      "en": "interference",
-      "fr": "interférence"
-    },
-    "التدفق": {
-      "en": "flow",
-      "fr": "écoulement"
-    },
-    "التدفق الكهربائي": {
-      "en": "electric flux",
-      "fr": "flux électrique"
-    },
-    "التدفق المغناطيسي": {
-      "en": "magnetic flux",
-      "fr": "flux magnétique"
-    },
-    "التذبذب": {
-      "en": "oscillation",
-      "fr": "oscillation"
-    },
-    "التراكب الكمي": {
-      "en": "quantum superposition",
-      "fr": "superposition quantique"
-    },
-    "الترانزستور": {
-      "en": "transistor",
-      "fr": "transistor"
-    },
-    "التردد": {
-      "en": "frequency",
-      "fr": "fréquence"
-    },
-    "الترسيب": {
-      "en": "deposition",
-      "fr": "dépôt"
-    },
-    "الترسيب الكيميائي للبخار": {
-      "en": "chemical vapor deposition",
-      "fr": "dépôt chimique en phase vapeur"
-    },
-    "التسارع": {
-      "en": "acceleration",
-      "fr": "accélération"
-    },
-    "التسارع المركزي": {
-      "en": "centripetal acceleration",
-      "fr": "accélération centripète"
-    },
-    "التشابك الكمي": {
-      "en": "quantum entanglement",
-      "fr": "intrication quantique"
-    },
-    "التشتت": {
-      "en": "scattering",
-      "fr": "diffusion"
-    },
-    "التطعيم": {
-      "en": "doping",
-      "fr": "dopage"
-    },
-    "التعلم الآلي": {
-      "en": "machine learning",
-      "fr": "apprentissage automatique"
-    },
-    "التعلم العميق": {
-      "en": "deep learning",
-      "fr": "apprentissage profond"
-    },
-    "التقارب": {
-      "en": "convergence",
-      "fr": "convergence"
-    },
-    "التقريب": {
-      "en": "approximation",
-      "fr": "approximation"
-    },
-    "التلدين": {
-      "en": "annealing",
-      "fr": "recuit"
-    },
-    "التمدد الحراري": {
-      "en": "thermal expansion",
-      "fr": "dilatation thermique"
-    },
-    "التوازن الحراري": {
-      "en": "thermal equilibrium",
-      "fr": "équilibre thermique"
-    },
-    "التوصيل الحراري": {
-      "en": "thermal conduction",
-      "fr": "conduction thermique"
-    },
-    "التيار": {
-      "en": "current",
-      "fr": "courant"
-    },
-    "التيار الكهربائي": {
-      "en": "electric current",
-      "fr": "courant électrique"
-    },
-    "التيار المتردد": {
-      "en": "alternating current",
-      "fr": "courant alternatif"
-    },
-    "التيار المستمر": {
-      "en": "direct current",
-      "fr": "courant continu"
-    },
-    "الثقب": {
-      "en": "hole",
-      "fr": "trou"
-    },
-    "الجاذبية": {
-      "en": "gravity",
-      "fr": "gravité"
-    },
-    "الجزيء": {
-      "en": "molecule",
-      "fr": "molécule"
-    },
-    "الجهد": {
-      "en": "voltage",
-      "fr": "tension"
-    },
-    "الجهد العتبي": {
-      "en": "threshold voltage",
-      "fr": "tension de seuil"
-    },
-    "الجهد الكهربائي": {
-      "en": "electric potential",
-      "fr": "potentiel électrique"
-    },
-    "الحالة الأرضية": {
-      "en": "ground state",
-      "fr": "état fondamental"
-    },
-    "الحالة المثارة": {
-      "en": "excited state",
-      "fr": "état excité"
-    },
-    "الحث الكهرومغناطيسي": {
-      "en": "electromagnetic induction",
-      "fr": "induction électromagnétique"
-    },
-    "الحرارة": {
-      "en": "heat",
-      "fr": "chaleur"
-    },
-    "الحرارة النوعية": {
-      "en": "specific heat",
-      "fr": "chaleur spécifique"
-    },
-    "الحراكية": {
-      "en": "mobility",
-      "fr": "mobilité"
-    },
-    "الحركة": {
-      "en": "motion",
-      "fr": "mouvement"
-    },
-    "الحركة التوافقية البسيطة": {
-      "en": "simple harmonic motion",
-      "fr": "mouvement harmonique simple"
-    },
-    "الحركة الدائرية": {
-      "en": "circular motion",
-      "fr": "mouvement circulaire"
-    },
-    "الحمل الحراري": {
-      "en": "thermal convection",
-      "fr": "convection thermique"
-    },
-    "الحيود": {
-      "en": "diffraction",
-      "fr": "diffraction"
-    },
-    "الخصائص البصرية": {
-      "en": "optical properties",
-      "fr": "propriétés optiques"
-    },
-    "الخصائص الحرارية": {
-      "en": "thermal properties",
-      "fr": "propriétés thermiques"
-    },
-    "الخصائص الكهربائية": {
-      "en": "electrical properties",
-      "fr": "propriétés électriques"
-    },
-    "الخصائص الميكانيكية": {
-      "en": "mechanical properties",
-      "fr": "propriétés mécaniques"
-    },
-    "الخطأ العددي": {
-      "en": "numerical error",
-      "fr": "erreur numérique"
-    },
-    "الخلايا الشمسية": {
-      "en": "solar cells",
-      "fr": "cellules solaires"
-    },
-    "الخلية الشمسية": {
-      "en": "solar cell",
-      "fr": "cellule solaire"
-    },
-    "الخلية الكهروضوئية": {
-      "en": "photovoltaic cell",
-      "fr": "cellule photovoltaïque"
-    },
-    "الخوارزمية": {
-      "en": "algorithm",
-      "fr": "algorithme"
-    },
-    "الدائرة الكهربائية": {
-      "en": "electric circuit",
-      "fr": "circuit électrique"
-    },
-    "الدارة المتكاملة": {
-      "en": "integrated circuit",
-      "fr": "circuit intégré"
-    },
-    "الدالة الموجية": {
-      "en": "wave function",
-      "fr": "fonction d'onde"
-    },
-    "الدايود": {
-      "en": "diode",
-      "fr": "diode"
-    },
-    "الدايود الباعث للضوء": {
-      "en": "light-emitting diode",
-      "fr": "diode électroluminescente"
-    },
-    "الديناميكا الجزيئية": {
-      "en": "molecular dynamics",
-      "fr": "dynamique moléculaire"
-    },
-    "الديناميكا الحرارية": {
-      "en": "thermodynamics",
-      "fr": "thermodynamique"
-    },
-    "الذرة": {
-      "en": "atom",
-      "fr": "atome"
-    },
-    "الذكاء الاصطناعي": {
-      "en": "artificial intelligence",
-      "fr": "intelligence artificielle"
-    },
-    "الرنين": {
-      "en": "resonance",
-      "fr": "résonance"
-    },
-    "الزخم": {
-      "en": "momentum",
-      "fr": "quantité de mouvement"
-    },
-    "الزخم الزاوي": {
-      "en": "angular momentum",
-      "fr": "moment cinétique"
-    },
-    "الزمكان": {
-      "en": "spacetime",
-      "fr": "espace-temps"
-    },
-    "الزمن": {
-      "en": "time",
-      "fr": "temps"
-    },
-    "السائل": {
-      "en": "fluid",
-      "fr": "fluide"
-    },
-    "السرعة": {
-      "en": "velocity",
-      "fr": "vitesse"
-    },
-    "السرعة الزاوية": {
-      "en": "angular velocity",
-      "fr": "vitesse angulaire"
-    },
-    "السعة": {
-      "en": "amplitude",
-      "fr": "amplitude"
-    },
-    "السعة الحرارية": {
-      "en": "heat capacity",
-      "fr": "capacité thermique"
-    },
-    "السعة الكهربائية": {
-      "en": "capacitance",
-      "fr": "capacité électrique"
-    },
-    "السماحية الكهربائية": {
-      "en": "electric permittivity",
-      "fr": "permittivité électrique"
-    },
-    "السيليكون": {
-      "en": "silicon",
-      "fr": "silicium"
-    },
-    "الشائبة": {
-      "en": "impurity",
-      "fr": "impureté"
-    },
-    "الشبكة البلورية": {
-      "en": "crystal lattice",
-      "fr": "réseau cristallin"
-    },
-    "الشبكة الحسابية": {
-      "en": "computational mesh",
-      "fr": "maillage de calcul"
-    },
-    "الشبكة العصبية": {
-      "en": "neural network",
-      "fr": "réseau de neurones"
-    },
-    "الشحنة الكهربائية": {
-      "en": "electric charge",
-      "fr": "charge électrique"
-    },
-    "الشروط الابتدائية": {
-      "en": "initial conditions",
-      "fr": "conditions initiales"
-    },
-    "الشريحة": {
-      "en": "chip",
-      "fr": "puce"
-    },
-    "الشغل": {
-      "en": "work",
-      "fr": "travail"
-    },
-    "الصفر المطلق": {
-      "en": "absolute zero",
-      "fr": "zéro absolu"
-    },
-    "الصلابة": {
-      "en": "hardness",
-      "fr": "dureté"
-    },
-    "الصمام الثنائي": {
-      "en": "diode",
-      "fr": "diode"
-    },
-    "الضغط": {
-      "en": "pressure",
-      "fr": "pression"
-    },
-    "الضغط الجوي": {
-      "en": "atmospheric pressure",
-      "fr": "pression atmosphérique"
-    },
-    "الضوء": {
-      "en": "light",
-      "fr": "lumière"
-    },
-    "الضوضاء": {
-      "en": "noise",
-      "fr": "bruit"
-    },
-    "الطاقة": {
-      "en": "energy",
-      "fr": "énergie"
-    },
-    "الطاقة الحركية": {
-      "en": "kinetic energy",
-      "fr": "énergie cinétique"
-    },
-    "الطاقة الداخلية": {
-      "en": "internal energy",
-      "fr": "énergie interne"
-    },
-    "الطاقة الشمسية": {
-      "en": "solar energy",
-      "fr": "énergie solaire"
-    },
-    "الطاقة الكامنة": {
-      "en": "potential energy",
-      "fr": "énergie potentielle"
-    },
-    "الطاقة المتجددة": {
-      "en": "renewable energy",
-      "fr": "énergie renouvelable"
-    },
-    "الطبقة الرقيقة": {
-      "en": "thin film",
-      "fr": "couche mince"
-    },
-    "الطور": {
-      "en": "phase",
-      "fr": "phase"
-    },
-    "الطول الموجي": {
-      "en": "wavelength",
-      "fr": "longueur d'onde"
-    },
-    "الطيف": {
-      "en": "spectrum",
-      "fr": "spectre"
-    },
-    "الطيف الضوئي": {
-      "en": "optical spectrum",
-      "fr": "spectre optique"
-    },
-    "الطيف الكهرومغناطيسي": {
-      "en": "electromagnetic spectrum",
-      "fr": "spectre électromagnétique"
-    },
-    "العازل": {
-      "en": "insulator",
-      "fr": "isolant"
-    },
-    "العازل الكهربائي": {
-      "en": "dielectric",
-      "fr": "diélectrique"
-    },
-    "العدد الكمي": {
-      "en": "quantum number",
-      "fr": "nombre quantique"
-    },
-    "العدسة": {
-      "en": "lens",
-      "fr": "lentille"
-    },
-    "العزم": {
-      "en": "torque",
-      "fr": "moment de force"
-    },
-    "العيب البلوري": {
-      "en": "crystal defect",
-      "fr": "défaut cristallin"
-    },
-    "الغاز المثالي": {
-      "en": "ideal gas",
-      "fr": "gaz parfait"
-    },
-    "الغرافين": {
-      "en": "graphene",
-      "fr": "graphène"
-    },
-    "الفرضية": {
-      "en": "hypothesis",
-      "fr": "hypothèse"
-    },
-    "الفوتون": {
-      "en": "photon",
-      "fr": "photon"
-    },
-    "الفونون": {
-      "en": "phonon",
-      "fr": "phonon"
-    },
-    "الفيرومغناطيسية": {
-      "en": "ferromagnetism",
-      "fr": "ferromagnétisme"
-    },
-    "الفيزياء": {
-      "en": "physics",
-      "fr": "physique"
-    },
-    "الفيزياء الحاسوبية": {
-      "en": "computational physics",
-      "fr": "physique computationnelle"
-    },
-    "الفيزياء النووية": {
-      "en": "nuclear physics",
-      "fr": "physique nucléaire"
-    },
-    "القدرة": {
-      "en": "power",
-      "fr": "puissance"
-    },
-    "القصور الذاتي": {
-      "en": "inertia",
-      "fr": "inertie"
-    },
-    "القوة": {
-      "en": "force",
-      "fr": "force"
-    },
-    "القوة الدافعة الكهربائية": {
-      "en": "electromotive force",
-      "fr": "force électromotrice"
-    },
-    "القياس": {
-      "en": "measurement",
-      "fr": "mesure"
-    },
-    "الكتلة": {
-      "en": "mass",
-      "fr": "masse"
-    },
-    "الكتلة الفعالة": {
-      "en": "effective mass",
-      "fr": "masse effective"
-    },
-    "الكثافة": {
-      "en": "density",
-      "fr": "masse volumique"
-    },
-    "الكسب": {
-      "en": "gain",
-      "fr": "gain"
-    },
-    "الكفاءة": {
-      "en": "efficiency",
-      "fr": "rendement"
-    },
-    "الكفاءة الحرارية": {
-      "en": "thermal efficiency",
-      "fr": "rendement thermique"
-    },
-    "الكهرباء": {
-      "en": "electricity",
-      "fr": "électricité"
-    },
-    "الكهروضوئية": {
-      "en": "photovoltaics",
-      "fr": "photovoltaïque"
-    },
-    "الكهرومغناطيسية": {
-      "en": "electromagnetism",
-      "fr": "électromagnétisme"
-    },
-    "اللزوجة": {
-      "en": "viscosity",
-      "fr": "viscosité"
-    },
-    "اللف المغزلي": {
-      "en": "spin",
-      "fr": "spin"
-    },
-    "اللوح الشمسي": {
-      "en": "solar panel",
-      "fr": "panneau solaire"
-    },
-    "اللوحة الإلكترونية": {
-      "en": "circuit board",
-      "fr": "carte électronique"
-    },
-    "الليزر": {
-      "en": "laser",
-      "fr": "laser"
-    },
-    "المادة": {
-      "en": "material",
-      "fr": "matériau"
-    },
-    "المادة النانوية": {
-      "en": "nanomaterial",
-      "fr": "nanomatériau"
-    },
-    "المجال الكهربائي": {
-      "en": "electric field",
-      "fr": "champ électrique"
-    },
-    "المجال المغناطيسي": {
-      "en": "magnetic field",
-      "fr": "champ magnétique"
-    },
-    "المجهر الإلكتروني": {
-      "en": "electron microscope",
-      "fr": "microscope électronique"
-    },
-    "المحاثة": {
-      "en": "inductance",
-      "fr": "inductance"
-    },
-    "المحاكاة": {
-      "en": "simulation",
-      "fr": "simulation"
-    },
-    "المحرك الحراري": {
-      "en": "heat engine",
-      "fr": "moteur thermique"
-    },
-    "المحرك الكهربائي": {
-      "en": "electric motor",
-      "fr": "moteur électrique"
-    },
-    "المحول": {
-      "en": "transformer",
-      "fr": "transformateur"
-    },
-    "المدار الذري": {
-      "en": "atomic orbital",
-      "fr": "orbitale atomique"
-    },
-    "المذبذب": {
-      "en": "oscillator",
-      "fr": "oscillateur"
-    },
-    "المرآة": {
-      "en": "mirror",
-      "fr": "miroir"
-    },
-    "المرشح": {
-      "en": "filter",
-      "fr": "filtre"
-    },
-    "المرشح العالي التمرير": {
-      "en": "high-pass filter",
-      "fr": "filtre passe-haut"
-    },
-    "المرشح المنخفض التمرير": {
-      "en": "low-pass filter",
-      "fr": "filtre passe-bas"
-    },
-    "المرونة": {
-      "en": "elasticity",
-      "fr": "élasticité"
-    },
-    "المسافة": {
-      "en": "distance",
-      "fr": "distance"
-    },
-    "المستشعر": {
-      "en": "sensor",
-      "fr": "capteur"
-    },
-    "المضخم": {
-      "en": "amplifier",
-      "fr": "amplificateur"
-    },
-    "المعادلة": {
-      "en": "equation",
-      "fr": "équation"
-    },
-    "المغناطيس": {
-      "en": "magnet",
-      "fr": "aimant"
-    },
-    "المغناطيسية": {
-      "en": "magnetism",
-      "fr": "magnétisme"
-    },
-    "المغنطة": {
-      "en": "magnetization",
-      "fr": "aimantation"
-    },
-    "المقاومة": {
-      "en": "resistance",
-      "fr": "résistance"
-    },
-    "المقاومة التسلسلية": {
-      "en": "series resistance",
-      "fr": "résistance série"
-    },
-    "المقاومة التفرعية": {
-      "en": "shunt resistance",
-      "fr": "résistance shunt"
-    },
-    "المقاومة الكهربائية": {
-      "en": "electrical resistance",
-      "fr": "résistance électrique"
-    },
-    "المقاومية": {
-      "en": "resistivity",
-      "fr": "résistivité"
-    },
-    "المقوم": {
-      "en": "rectifier",
-      "fr": "redresseur"
-    },
-    "المكثف": {
-      "en": "capacitor",
-      "fr": "condensateur"
-    },
-    "الملف": {
-      "en": "inductor",
-      "fr": "bobine"
-    },
-    "الممانعة": {
-      "en": "impedance",
-      "fr": "impédance"
-    },
-    "الموجات الكهرومغناطيسية": {
-      "en": "electromagnetic waves",
-      "fr": "ondes électromagnétiques"
-    },
-    "الموجة": {
-      "en": "wave",
-      "fr": "onde"
-    },
-    "الموصل": {
-      "en": "conductor",
-      "fr": "conducteur"
-    },
-    "الموصل الفائق": {
-      "en": "superconductor",
-      "fr": "supraconducteur"
-    },
-    "الموصلية الحرارية": {
-      "en": "thermal conductivity",
-      "fr": "conductivité thermique"
-    },
-    "الموصلية الفائقة": {
-      "en": "superconductivity",
-      "fr": "supraconductivité"
-    },
-    "الموصلية الكهربائية": {
-      "en": "electrical conductivity",
-      "fr": "conductivité électrique"
-    },
-    "المولد الكهربائي": {
-      "en": "electric generator",
-      "fr": "générateur électrique"
-    },
-    "الميكانيكا": {
-      "en": "mechanics",
-      "fr": "mécanique"
-    },
-    "الميكانيكا الإحصائية": {
-      "en": "statistical mechanics",
-      "fr": "mécanique statistique"
-    },
-    "النابض": {
-      "en": "spring",
-      "fr": "ressort"
-    },
-    "النانومتر": {
-      "en": "nanometer",
-      "fr": "nanomètre"
-    },
-    "النسبية": {
-      "en": "relativity",
-      "fr": "relativité"
-    },
-    "النسبية الخاصة": {
-      "en": "special relativity",
-      "fr": "relativité restreinte"
-    },
-    "النسبية العامة": {
-      "en": "general relativity",
-      "fr": "relativité générale"
-    },
-    "النشاط الإشعاعي": {
-      "en": "radioactivity",
-      "fr": "radioactivité"
-    },
-    "النظرية": {
-      "en": "theory",
-      "fr": "théorie"
-    },
-    "النفاذية": {
-      "en": "transmittance",
-      "fr": "transmittance"
-    },
-    "النفاذية المغناطيسية": {
-      "en": "magnetic permeability",
-      "fr": "perméabilité magnétique"
-    },
-    "النفق الكمي": {
-      "en": "quantum tunneling",
-      "fr": "effet tunnel quantique"
-    },
-    "النقطة الكمية": {
-      "en": "quantum dot",
-      "fr": "boîte quantique"
-    },
-    "النمذجة": {
-      "en": "modeling",
-      "fr": "modélisation"
-    },
-    "النواة": {
-      "en": "nucleus",
-      "fr": "noyau"
-    },
-    "النيوترون": {
-      "en": "neutron",
-      "fr": "neutron"
-    },
-    "الوصلة الثنائية": {
-      "en": "p-n junction",
-      "fr": "jonction p-n"
-    },
-    "تأثير هول": {
-      "en": "Hall effect",
-      "fr": "effet Hall"
-    },
-    "تخزين الطاقة": {
-      "en": "energy storage",
-      "fr": "stockage d'énergie"
-    },
-    "ترانزستور": {
-      "en": "transistor",
-      "fr": "transistor"
-    },
-    "تردد": {
-      "en": "frequency",
-      "fr": "fréquence"
-    },
-    "تسارع": {
-      "en": "acceleration",
-      "fr": "accélération"
-    },
-    "توزيع بولتزمان": {
-      "en": "Boltzmann distribution",
-      "fr": "distribution de Boltzmann"
-    },
-    "تيار التسرب": {
-      "en": "leakage current",
-      "fr": "courant de fuite"
-    },
-    "تيار التشبع": {
-      "en": "saturation current",
-      "fr": "courant de saturation"
-    },
-    "تيار الدائرة القصيرة": {
-      "en": "short-circuit current",
-      "fr": "courant de court-circuit"
-    },
-    "ثابت الشبكة": {
-      "en": "lattice constant",
-      "fr": "paramètre de maille"
-    },
-    "ثابت العزل الكهربائي": {
-      "en": "dielectric constant",
-      "fr": "constante diélectrique"
-    },
-    "ثابت النابض": {
-      "en": "spring constant",
-      "fr": "constante de raideur"
-    },
-    "ثابت بلانك": {
-      "en": "Planck constant",
-      "fr": "constante de Planck"
-    },
-    "ثابت بولتزمان": {
-      "en": "Boltzmann constant",
-      "fr": "constante de Boltzmann"
-    },
-    "ثنائي القطب": {
-      "en": "dipole",
-      "fr": "dipôle"
-    },
-    "جهد الحاجز": {
-      "en": "barrier potential",
-      "fr": "potentiel de barrière"
-    },
-    "جهد الدائرة المفتوحة": {
-      "en": "open-circuit voltage",
-      "fr": "tension en circuit ouvert"
-    },
-    "حامل الشحنة": {
-      "en": "charge carrier",
-      "fr": "porteur de charge"
-    },
-    "حراكية الإلكترون": {
-      "en": "electron mobility",
-      "fr": "mobilité des électrons"
-    },
-    "حزمة التكافؤ": {
-      "en": "valence band",
-      "fr": "bande de valence"
-    },
-    "حزمة التوصيل": {
-      "en": "conduction band",
-      "fr": "bande de conduction"
-    },
-    "حزمة الطاقة": {
-      "en": "energy band",
-      "fr": "bande d'énergie"
-    },
-    "حفظ الزخم": {
-      "en": "conservation of momentum",
-      "fr": "conservation de la quantité de mouvement"
-    },
-    "حفظ الطاقة": {
-      "en": "conservation of energy",
-      "fr": "conservation de l'énergie"
-    },
-    "حيود الأشعة السينية": {
-      "en": "X-ray diffraction",
-      "fr": "diffraction des rayons X"
-    },
-    "خاصية التيار والجهد": {
-      "en": "current-voltage characteristic",
-      "fr": "caractéristique courant-tension"
-    },
-    "خطوة الزمن": {
-      "en": "time step",
-      "fr": "pas de temps"
-    },
-    "خلية الوحدة": {
-      "en": "unit cell",
-      "fr": "maille élémentaire"
-    },
-    "خلية شمسية": {
-      "en": "solar cell",
-      "fr": "cellule solaire"
-    },
-    "دالة الشغل": {
-      "en": "work function",
-      "fr": "travail de sortie"
-    },
-    "درجة الحرارة": {
-      "en": "temperature",
-      "fr": "température"
-    },
-    "درجة الحرارة المطلقة": {
-      "en": "absolute temperature",
-      "fr": "température absolue"
-    },
-    "درجة حرارة كوري": {
-      "en": "Curie temperature",
-      "fr": "température de Curie"
-    },
-    "دورة كارنو": {
-      "en": "Carnot cycle",
-      "fr": "cycle de Carnot"
-    },
-    "ذرة": {
-      "en": "atom",
-      "fr": "atome"
-    },
-    "زمن حياة الحامل": {
-      "en": "carrier lifetime",
-      "fr": "durée de vie des porteurs"
-    },
-    "سرعة": {
-      "en": "velocity",
-      "fr": "vitesse"
-    },
-    "سرعة الضوء": {
-      "en": "speed of light",
-      "fr": "vitesse de la lumière"
-    },
-    "شبه الموصل": {
-      "en": "semiconductor",
-      "fr": "semiconducteur"
-    },
-    "شبه الموصل من النوع n": {
-      "en": "n-type semiconductor",
-      "fr": "semiconducteur de type n"
-    },
-    "شبه الموصل من النوع p": {
-      "en": "p-type semiconductor",
-      "fr": "semiconducteur de type p"
-    },
-    "شحنة": {
-      "en": "charge",
-      "fr": "charge"
-    },
-    "شرط الحدود": {
-      "en": "boundary condition",
-      "fr": "condition aux limites"
-    },
-    "طاقة": {
-      "en": "energy",
-      "fr": "énergie"
-    },
-    "طاقة الرياح": {
-      "en": "wind energy",
-      "fr": "énergie éolienne"
-    },
-    "طاقة غيبس الحرة": {
-      "en": "Gibbs free energy",
-      "fr": "enthalpie libre de Gibbs"
-    },
-    "طاقة فيرمي": {
-      "en": "Fermi energy",
-      "fr": "énergie de Fermi"
-    },
-    "طريقة العناصر المحدودة": {
-      "en": "finite element method",
-      "fr": "méthode des éléments finis"
-    },
-    "طريقة الفروق المحدودة": {
-      "en": "finite difference method",
-      "fr": "méthode des différences finies"
-    },
-    "طريقة مونت كارلو": {
-      "en": "Monte Carlo method",
-      "fr": "méthode de Monte-Carlo"
-    },
-    "عامل الملء": {
-      "en": "fill factor",
-      "fr": "facteur de forme"
-    },
-    "عدم اليقين في القياس": {
-      "en": "measurement uncertainty",
-      "fr": "incertitude de mesure"
-    },
-    "عزم القصور الذاتي": {
-      "en": "moment of inertia",
-      "fr": "moment d'inertie"
-    },
-    "علم المواد": {
-      "en": "materials science",
-      "fr": "science des matériaux"
-    },
-    "فجوة الحزمة": {
-      "en": "band gap",
-      "fr": "bande interdite"
-    },
-    "فجوة الطاقة": {
-      "en": "band gap",
-      "fr": "gap énergétique"
-    },
-    "فوتون": {
-      "en": "photon",
-      "fr": "photon"
-    },
-    "فيزياء": {
-      "en": "physics",
-      "fr": "physique"
-    },
-    "فيزياء الحالة الصلبة": {
-      "en": "solid-state physics",
-      "fr": "physique du solide"
-    },
-    "قانون أوم": {
-      "en": "Ohm's law",
-      "fr": "loi d'Ohm"
-    },
-    "قانون الغاز المثالي": {
-      "en": "ideal gas law",
-      "fr": "loi des gaz parfaits"
-    },
-    "قانون غاوس": {
-      "en": "Gauss's law",
-      "fr": "théorème de Gauss"
-    },
-    "قانون كولوم": {
-      "en": "Coulomb's law",
-      "fr": "loi de Coulomb"
-    },
-    "قوانين نيوتن": {
-      "en": "Newton's laws",
-      "fr": "lois de Newton"
-    },
-    "قوة": {
-      "en": "force",
-      "fr": "force"
-    },
-    "قوة الجاذبية": {
-      "en": "gravitational force",
-      "fr": "force gravitationnelle"
-    },
-    "قوة الشد": {
-      "en": "tensile strength",
-      "fr": "résistance à la traction"
-    },
-    "قوة لورنتز": {
-      "en": "Lorentz force",
-      "fr": "force de Lorentz"
-    },
-    "كتلة": {
-      "en": "mass",
-      "fr": "masse"
-    },
-    "كثافة التيار": {
-      "en": "current density",
-      "fr": "densité de courant"
-    },
-    "كثافة الحالات": {
-      "en": "density of states",
-      "fr": "densité d'états"
-    },
-    "كثافة الشحنة": {
-      "en": "charge density",
-      "fr": "densité de charge"
-    },
-    "كفاءة التحويل": {
-      "en": "conversion efficiency",
-      "fr": "rendement de conversion"
-    },
-    "مبدأ باولي للاستبعاد": {
-      "en": "Pauli exclusion principle",
-      "fr": "principe d'exclusion de Pauli"
-    },
-    "مبدأ عدم اليقين": {
-      "en": "uncertainty principle",
-      "fr": "principe d'incertitude"
-    },
-    "مجموعة البيانات": {
-      "en": "dataset",
-      "fr": "jeu de données"
-    },
-    "محاكاة": {
-      "en": "simulation",
-      "fr": "simulation"
-    },
-    "مركز الكتلة": {
-      "en": "center of mass",
-      "fr": "centre de masse"
-    },
-    "مستشعر": {
-      "en": "sensor",
-      "fr": "capteur"
-    },
-    "مستوى الطاقة": {
-      "en": "energy level",
-      "fr": "niveau d'énergie"
-    },
-    "مستوى فيرمي": {
-      "en": "Fermi level",
-      "fr": "niveau de Fermi"
-    },
-    "مصدر الطاقة": {
-      "en": "power supply",
-      "fr": "alimentation électrique"
-    },
-    "معادلات ماكسويل": {
-      "en": "Maxwell's equations",
-      "fr": "équations de Maxwell"
-    },
-    "معادلة شرودنغر": {
-      "en": "Schrödinger equation",
-      "fr": "équation de Schrödinger"
-    },
-    "معامل الانتشار": {
-      "en": "diffusion coefficient",
-      "fr": "coefficient de diffusion"
-    },
-    "معامل الانكسار": {
-      "en": "refractive index",
-      "fr": "indice de réfraction"
-    },
-    "معامل يونغ": {
-      "en": "Young's modulus",
-      "fr": "module de Young"
-    },
-    "منحنى التيار والجهد": {
-      "en": "I-V curve",
-      "fr": "courbe I-V"
-    },
-    "منطقة الاستنزاف": {
-      "en": "depletion region",
-      "fr": "zone de déplétion"
-    },
-    "منطقة بريلوان": {
-      "en": "Brillouin zone",
-      "fr": "zone de Brillouin"
-    },
-    "موجة": {
-      "en": "wave",
-      "fr": "onde"
-    },
-    "ميكانيكا": {
-      "en": "mechanics",
-      "fr": "mécanique"
-    },
-    "ميكانيكا الكم": {
-      "en": "quantum mechanics",
-      "fr": "mécanique quantique"
-    },
-    "نظرية الكثافة الوظيفية": {
-      "en": "density functional theory",
-      "fr": "théorie de la fonctionnelle de la densité"
-    },
-    "نقطة الانصهار": {
-      "en": "melting point",
-      "fr": "point de fusion"
-    },
-    "نقطة الغليان": {
-      "en": "boiling point",
-      "fr": "point d'ébullition"
-    }
+ "terms": {
+  "أشباه الموصلات": {
+   "en": "semiconductors",
+   "fr": "semiconducteurs"
+  },
+  "إحصاء فيرمي ديراك": {
+   "en": "Fermi-Dirac statistics",
+   "fr": "statistique de Fermi-Dirac"
+  },
+  "إعادة الاتحاد": {
+   "en": "recombination",
+   "fr": "recombinaison"
+  },
+  "إلكترون": {
+   "en": "electron",
+   "fr": "électron"
+  },
+  "إلكترونيات": {
+   "en": "electronics",
+   "fr": "électronique"
+  },
+  "إنتروبيا": {
+   "en": "entropy",
+   "fr": "entropie"
+  },
+  "الأشعة تحت الحمراء": {
+   "en": "infrared radiation",
+   "fr": "rayonnement infrarouge"
+  },
+  "الأشعة فوق البنفسجية": {
+   "en": "ultraviolet radiation",
+   "fr": "rayonnement ultraviolet"
+  },
+  "الأكسدة": {
+   "en": "oxidation",
+   "fr": "oxydation"
+  },
+  "الألواح الشمسية": {
+   "en": "solar panels",
+   "fr": "panneaux solaires"
+  },
+  "الألياف البصرية": {
+   "en": "optical fiber",
+   "fr": "fibre optique"
+  },
+  "الأيون": {
+   "en": "ion",
+   "fr": "ion"
+  },
+  "الإجهاد": {
+   "en": "stress",
+   "fr": "contrainte"
+  },
+  "الإزاحة": {
+   "en": "displacement",
+   "fr": "déplacement"
+  },
+  "الإشارة": {
+   "en": "signal",
+   "fr": "signal"
+  },
+  "الإشعاع الحراري": {
+   "en": "thermal radiation",
+   "fr": "rayonnement thermique"
+  },
+  "الإشعاع الكهرومغناطيسي": {
+   "en": "electromagnetic radiation",
+   "fr": "rayonnement électromagnétique"
+  },
+  "الإكسيتون": {
+   "en": "exciton",
+   "fr": "exciton"
+  },
+  "الإلكترون": {
+   "en": "electron",
+   "fr": "électron"
+  },
+  "الإلكترونيات": {
+   "en": "electronics",
+   "fr": "électronique"
+  },
+  "الإنتروبيا": {
+   "en": "entropy",
+   "fr": "entropie"
+  },
+  "الإنثالبي": {
+   "en": "enthalpy",
+   "fr": "enthalpie"
+  },
+  "الاحتكاك": {
+   "en": "friction",
+   "fr": "frottement"
+  },
+  "الاستقرار العددي": {
+   "en": "numerical stability",
+   "fr": "stabilité numérique"
+  },
+  "الاستقطاب": {
+   "en": "polarization",
+   "fr": "polarisation"
+  },
+  "الاستقطاب الضوئي": {
+   "en": "optical polarization",
+   "fr": "polarisation optique"
+  },
+  "الاضطراب": {
+   "en": "turbulence",
+   "fr": "turbulence"
+  },
+  "الامتصاص": {
+   "en": "absorption",
+   "fr": "absorption"
+  },
+  "الانبعاث": {
+   "en": "emission",
+   "fr": "émission"
+  },
+  "الانبعاث التلقائي": {
+   "en": "spontaneous emission",
+   "fr": "émission spontanée"
+  },
+  "الانبعاث المستحث": {
+   "en": "stimulated emission",
+   "fr": "émission stimulée"
+  },
+  "الانتشار": {
+   "en": "diffusion",
+   "fr": "diffusion"
+  },
+  "الاندماج النووي": {
+   "en": "nuclear fusion",
+   "fr": "fusion nucléaire"
+  },
+  "الانشطار النووي": {
+   "en": "nuclear fission",
+   "fr": "fission nucléaire"
+  },
+  "الانعكاس": {
+   "en": "reflection",
+   "fr": "réflexion"
+  },
+  "الانفعال": {
+   "en": "strain",
+   "fr": "déformation"
+  },
+  "الانكسار": {
+   "en": "refraction",
+   "fr": "réfraction"
+  },
+  "الانكسار المزدوج": {
+   "en": "birefringence",
+   "fr": "biréfringence"
+  },
+  "الاهتزاز": {
+   "en": "vibration",
+   "fr": "vibration"
+  },
+  "البروتون": {
+   "en": "proton",
+   "fr": "proton"
+  },
+  "البصريات": {
+   "en": "optics",
+   "fr": "optique"
+  },
+  "البطارية": {
+   "en": "battery",
+   "fr": "batterie"
+  },
+  "البعد البؤري": {
+   "en": "focal length",
+   "fr": "distance focale"
+  },
+  "البلازمون": {
+   "en": "plasmon",
+   "fr": "plasmon"
+  },
+  "البلورة": {
+   "en": "crystal",
+   "fr": "cristal"
+  },
+  "البندول": {
+   "en": "pendulum",
+   "fr": "pendule"
+  },
+  "البنية البلورية": {
+   "en": "crystal structure",
+   "fr": "structure cristalline"
+  },
+  "البوليمر": {
+   "en": "polymer",
+   "fr": "polymère"
+  },
+  "البيروفسكايت": {
+   "en": "perovskite",
+   "fr": "pérovskite"
+  },
+  "التآكل": {
+   "en": "corrosion",
+   "fr": "corrosion"
+  },
+  "التأثير الكهروضوئي": {
+   "en": "photoelectric effect",
+   "fr": "effet photoélectrique"
+  },
+  "التألق الضوئي": {
+   "en": "photoluminescence",
+   "fr": "photoluminescence"
+  },
+  "التجربة": {
+   "en": "experiment",
+   "fr": "expérience"
+  },
+  "التحسين": {
+   "en": "optimization",
+   "fr": "optimisation"
+  },
+  "التحول الطوري": {
+   "en": "phase transition",
+   "fr": "transition de phase"
+  },
+  "التخميد": {
+   "en": "damping",
+   "fr": "amortissement"
+  },
+  "التداخل": {
+   "en": "interference",
+   "fr": "interférence"
+  },
+  "التدفق": {
+   "en": "flow",
+   "fr": "écoulement"
+  },
+  "التدفق الكهربائي": {
+   "en": "electric flux",
+   "fr": "flux électrique"
+  },
+  "التدفق المغناطيسي": {
+   "en": "magnetic flux",
+   "fr": "flux magnétique"
+  },
+  "التذبذب": {
+   "en": "oscillation",
+   "fr": "oscillation"
+  },
+  "التراكب الكمي": {
+   "en": "quantum superposition",
+   "fr": "superposition quantique"
+  },
+  "الترانزستور": {
+   "en": "transistor",
+   "fr": "transistor"
+  },
+  "التردد": {
+   "en": "frequency",
+   "fr": "fréquence"
+  },
+  "الترسيب": {
+   "en": "deposition",
+   "fr": "dépôt"
+  },
+  "الترسيب الكيميائي للبخار": {
+   "en": "chemical vapor deposition",
+   "fr": "dépôt chimique en phase vapeur"
+  },
+  "التسارع": {
+   "en": "acceleration",
+   "fr": "accélération"
+  },
+  "التسارع المركزي": {
+   "en": "centripetal acceleration",
+   "fr": "accélération centripète"
+  },
+  "التشابك الكمي": {
+   "en": "quantum entanglement",
+   "fr": "intrication quantique"
+  },
+  "التشتت": {
+   "en": "scattering",
+   "fr": "diffusion"
+  },
+  "التطعيم": {
+   "en": "doping",
+   "fr": "dopage"
+  },
+  "التعلم الآلي": {
+   "en": "machine learning",
+   "fr": "apprentissage automatique"
+  },
+  "التعلم العميق": {
+   "en": "deep learning",
+   "fr": "apprentissage profond"
+  },
+  "التقارب": {
+   "en": "convergence",
+   "fr": "convergence"
+  },
+  "التقريب": {
+   "en": "approximation",
+   "fr": "approximation"
+  },
+  "التلدين": {
+   "en": "annealing",
+   "fr": "recuit"
+  },
+  "التمدد الحراري": {
+   "en": "thermal expansion",
+   "fr": "dilatation thermique"
+  },
+  "التوازن الحراري": {
+   "en": "thermal equilibrium",
+   "fr": "équilibre thermique"
+  },
+  "التوصيل الحراري": {
+   "en": "thermal conduction",
+   "fr": "conduction thermique"
+  },
+  "التيار": {
+   "en": "current",
+   "fr": "courant"
+  },
+  "التيار الكهربائي": {
+   "en": "electric current",
+   "fr": "courant électrique"
+  },
+  "التيار المتردد": {
+   "en": "alternating current",
+   "fr": "courant alternatif"
+  },
+  "التيار المستمر": {
+   "en": "direct current",
+   "fr": "courant continu"
+  },
+  "الثقب": {
+   "en": "hole",
+   "fr": "trou"
+  },
+  "الجاذبية": {
+   "en": "gravity",
+   "fr": "gravité"
+  },
+  "الجزيء": {
+   "en": "molecule",
+   "fr": "molécule"
+  },
+  "الجهد": {
+   "en": "voltage",
+   "fr": "tension"
+  },
+  "الجهد العتبي": {
+   "en": "threshold voltage",
+   "fr": "tension de seuil"
+  },
+  "الجهد الكهربائي": {
+   "en": "electric potential",
+   "fr": "potentiel électrique"
+  },
+  "الحالة الأرضية": {
+   "en": "ground state",
+   "fr": "état fondamental"
+  },
+  "الحالة المثارة": {
+   "en": "excited state",
+   "fr": "état excité"
+  },
+  "الحث الكهرومغناطيسي": {
+   "en": "electromagnetic induction",
+   "fr": "induction électromagnétique"
+  },
+  "الحرارة": {
+   "en": "heat",
+   "fr": "chaleur"
+  },
+  "الحرارة النوعية": {
+   "en": "specific heat",
+   "fr": "chaleur spécifique"
+  },
+  "الحراكية": {
+   "en": "mobility",
+   "fr": "mobilité"
+  },
+  "الحركة": {
+   "en": "motion",
+   "fr": "mouvement"
+  },
+  "الحركة التوافقية البسيطة": {
+   "en": "simple harmonic motion",
+   "fr": "mouvement harmonique simple"
+  },
+  "الحركة الدائرية": {
+   "en": "circular motion",
+   "fr": "mouvement circulaire"
+  },
+  "الحمل الحراري": {
+   "en": "thermal convection",
+   "fr": "convection thermique"
+  },
+  "الحيود": {
+   "en": "diffraction",
+   "fr": "diffraction"
+  },
+  "الخصائص البصرية": {
+   "en": "optical properties",
+   "fr": "propriétés optiques"
+  },
+  "الخصائص الحرارية": {
+   "en": "thermal properties",
+   "fr": "propriétés thermiques"
+  },
+  "الخصائص الكهربائية": {
+   "en": "electrical properties",
+   "fr": "propriétés électriques"
+  },
+  "الخصائص الميكانيكية": {
+   "en": "mechanical properties",
+   "fr": "propriétés mécaniques"
+  },
+  "الخطأ العددي": {
+   "en": "numerical error",
+   "fr": "erreur numérique"
+  },
+  "الخلايا الشمسية": {
+   "en": "solar cells",
+   "fr": "cellules solaires"
+  },
+  "الخلية الشمسية": {
+   "en": "solar cell",
+   "fr": "cellule solaire"
+  },
+  "الخلية الكهروضوئية": {
+   "en": "photovoltaic cell",
+   "fr": "cellule photovoltaïque"
+  },
+  "الخوارزمية": {
+   "en": "algorithm",
+   "fr": "algorithme"
+  },
+  "الدائرة الكهربائية": {
+   "en": "electric circuit",
+   "fr": "circuit électrique"
+  },
+  "الدارة المتكاملة": {
+   "en": "integrated circuit",
+   "fr": "circuit intégré"
+  },
+  "الدالة الموجية": {
+   "en": "wave function",
+   "fr": "fonction d'onde"
+  },
+  "الدايود": {
+   "en": "diode",
+   "fr": "diode"
+  },
+  "الدايود الباعث للضوء": {
+   "en": "light-emitting diode",
+   "fr": "diode électroluminescente"
+  },
+  "الديناميكا الجزيئية": {
+   "en": "molecular dynamics",
+   "fr": "dynamique moléculaire"
+  },
+  "الديناميكا الحرارية": {
+   "en": "thermodynamics",
+   "fr": "thermodynamique"
+  },
+  "الذرة": {
+   "en": "atom",
+   "fr": "atome"
+  },
+  "الذكاء الاصطناعي": {
+   "en": "artificial intelligence",
+   "fr": "intelligence artificielle"
+  },
+  "الرنين": {
+   "en": "resonance",
+   "fr": "résonance"
+  },
+  "الزخم": {
+   "en": "momentum",
+   "fr": "quantité de mouvement"
+  },
+  "الزخم الزاوي": {
+   "en": "angular momentum",
+   "fr": "moment cinétique"
+  },
+  "الزمكان": {
+   "en": "spacetime",
+   "fr": "espace-temps"
+  },
+  "الزمن": {
+   "en": "time",
+   "fr": "temps"
+  },
+  "السائل": {
+   "en": "fluid",
+   "fr": "fluide"
+  },
+  "السرعة": {
+   "en": "velocity",
+   "fr": "vitesse"
+  },
+  "السرعة الزاوية": {
+   "en": "angular velocity",
+   "fr": "vitesse angulaire"
+  },
+  "السعة": {
+   "en": "amplitude",
+   "fr": "amplitude"
+  },
+  "السعة الحرارية": {
+   "en": "heat capacity",
+   "fr": "capacité thermique"
+  },
+  "السعة الكهربائية": {
+   "en": "capacitance",
+   "fr": "capacité électrique"
+  },
+  "السماحية الكهربائية": {
+   "en": "electric permittivity",
+   "fr": "permittivité électrique"
+  },
+  "السيليكون": {
+   "en": "silicon",
+   "fr": "silicium"
+  },
+  "الشائبة": {
+   "en": "impurity",
+   "fr": "impureté"
+  },
+  "الشبكة البلورية": {
+   "en": "crystal lattice",
+   "fr": "réseau cristallin"
+  },
+  "الشبكة الحسابية": {
+   "en": "computational mesh",
+   "fr": "maillage de calcul"
+  },
+  "الشبكة العصبية": {
+   "en": "neural network",
+   "fr": "réseau de neurones"
+  },
+  "الشحنة الكهربائية": {
+   "en": "electric charge",
+   "fr": "charge électrique"
+  },
+  "الشروط الابتدائية": {
+   "en": "initial conditions",
+   "fr": "conditions initiales"
+  },
+  "الشريحة": {
+   "en": "chip",
+   "fr": "puce"
+  },
+  "الشغل": {
+   "en": "work",
+   "fr": "travail"
+  },
+  "الصفر المطلق": {
+   "en": "absolute zero",
+   "fr": "zéro absolu"
+  },
+  "الصلابة": {
+   "en": "hardness",
+   "fr": "dureté"
+  },
+  "الصمام الثنائي": {
+   "en": "diode",
+   "fr": "diode"
+  },
+  "الضغط": {
+   "en": "pressure",
+   "fr": "pression"
+  },
+  "الضغط الجوي": {
+   "en": "atmospheric pressure",
+   "fr": "pression atmosphérique"
+  },
+  "الضوء": {
+   "en": "light",
+   "fr": "lumière"
+  },
+  "الضوضاء": {
+   "en": "noise",
+   "fr": "bruit"
+  },
+  "الطاقة": {
+   "en": "energy",
+   "fr": "énergie"
+  },
+  "الطاقة الحركية": {
+   "en": "kinetic energy",
+   "fr": "énergie cinétique"
+  },
+  "الطاقة الداخلية": {
+   "en": "internal energy",
+   "fr": "énergie interne"
+  },
+  "الطاقة الشمسية": {
+   "en": "solar energy",
+   "fr": "énergie solaire"
+  },
+  "الطاقة الكامنة": {
+   "en": "potential energy",
+   "fr": "énergie potentielle"
+  },
+  "الطاقة المتجددة": {
+   "en": "renewable energy",
+   "fr": "énergie renouvelable"
+  },
+  "الطبقة الرقيقة": {
+   "en": "thin film",
+   "fr": "couche mince"
+  },
+  "الطور": {
+   "en": "phase",
+   "fr": "phase"
+  },
+  "الطول الموجي": {
+   "en": "wavelength",
+   "fr": "longueur d'onde"
+  },
+  "الطيف": {
+   "en": "spectrum",
+   "fr": "spectre"
+  },
+  "الطيف الضوئي": {
+   "en": "optical spectrum",
+   "fr": "spectre optique"
+  },
+  "الطيف الكهرومغناطيسي": {
+   "en": "electromagnetic spectrum",
+   "fr": "spectre électromagnétique"
+  },
+  "العازل": {
+   "en": "insulator",
+   "fr": "isolant"
+  },
+  "العازل الكهربائي": {
+   "en": "dielectric",
+   "fr": "diélectrique"
+  },
+  "العدد الكمي": {
+   "en": "quantum number",
+   "fr": "nombre quantique"
+  },
+  "العدسة": {
+   "en": "lens",
+   "fr": "lentille"
+  },
+  "العزم": {
+   "en": "torque",
+   "fr": "moment de force"
+  },
+  "العيب البلوري": {
+   "en": "crystal defect",
+   "fr": "défaut cristallin"
+  },
+  "الغاز المثالي": {
+   "en": "ideal gas",
+   "fr": "gaz parfait"
+  },
+  "الغرافين": {
+   "en": "graphene",
+   "fr": "graphène"
+  },
+  "الفرضية": {
+   "en": "hypothesis",
+   "fr": "hypothèse"
+  },
+  "الفوتون": {
+   "en": "photon",
+   "fr": "photon"
+  },
+  "الفونون": {
+   "en": "phonon",
+   "fr": "phonon"
+  },
+  "الفيرومغناطيسية": {
+   "en": "ferromagnetism",
+   "fr": "ferromagnétisme"
+  },
+  "الفيزياء": {
+   "en": "physics",
+   "fr": "physique"
+  },
+  "الفيزياء الحاسوبية": {
+   "en": "computational physics",
+   "fr": "physique computationnelle"
+  },
+  "الفيزياء النووية": {
+   "en": "nuclear physics",
+   "fr": "physique nucléaire"
+  },
+  "القدرة": {
+   "en": "power",
+   "fr": "puissance"
+  },
+  "القصور الذاتي": {
+   "en": "inertia",
+   "fr": "inertie"
+  },
+  "القوة": {
+   "en": "force",
+   "fr": "force"
+  },
+  "القوة الدافعة الكهربائية": {
+   "en": "electromotive force",
+   "fr": "force électromotrice"
+  },
+  "القياس": {
+   "en": "measurement",
+   "fr": "mesure"
+  },
+  "الكتلة": {
+   "en": "mass",
+   "fr": "masse"
+  },
+  "الكتلة الفعالة": {
+   "en": "effective mass",
+   "fr": "masse effective"
+  },
+  "الكثافة": {
+   "en": "density",
+   "fr": "masse volumique"
+  },
+  "الكسب": {
+   "en": "gain",
+   "fr": "gain"
+  },
+  "الكفاءة": {
+   "en": "efficiency",
+   "fr": "rendement"
+  },
+  "الكفاءة الحرارية": {
+   "en": "thermal efficiency",
+   "fr": "rendement thermique"
+  },
+  "الكهرباء": {
+   "en": "electricity",
+   "fr": "électricité"
+  },
+  "الكهروضوئية": {
+   "en": "photovoltaics",
+   "fr": "photovoltaïque"
+  },
+  "الكهرومغناطيسية": {
+   "en": "electromagnetism",
+   "fr": "électromagnétisme"
+  },
+  "اللزوجة": {
+   "en": "viscosity",
+   "fr": "viscosité"
+  },
+  "اللف المغزلي": {
+   "en": "spin",
+   "fr": "spin"
+  },
+  "اللوح الشمسي": {
+   "en": "solar panel",
+   "fr": "panneau solaire"
+  },
+  "اللوحة الإلكترونية": {
+   "en": "circuit board",
+   "fr": "carte électronique"
+  },
+  "الليزر": {
+   "en": "laser",
+   "fr": "laser"
+  },
+  "المادة": {
+   "en": "material",
+   "fr": "matériau"
+  },
+  "المادة النانوية": {
+   "en": "nanomaterial",
+   "fr": "nanomatériau"
+  },
+  "المجال الكهربائي": {
+   "en": "electric field",
+   "fr": "champ électrique"
+  },
+  "المجال المغناطيسي": {
+   "en": "magnetic field",
+   "fr": "champ magnétique"
+  },
+  "المجهر الإلكتروني": {
+   "en": "electron microscope",
+   "fr": "microscope électronique"
+  },
+  "المحاثة": {
+   "en": "inductance",
+   "fr": "inductance"
+  },
+  "المحاكاة": {
+   "en": "simulation",
+   "fr": "simulation"
+  },
+  "المحرك الحراري": {
+   "en": "heat engine",
+   "fr": "moteur thermique"
+  },
+  "المحرك الكهربائي": {
+   "en": "electric motor",
+   "fr": "moteur électrique"
+  },
+  "المحول": {
+   "en": "transformer",
+   "fr": "transformateur"
+  },
+  "المدار الذري": {
+   "en": "atomic orbital",
+   "fr": "orbitale atomique"
+  },
+  "المذبذب": {
+   "en": "oscillator",
+   "fr": "oscillateur"
+  },
+  "المرآة": {
+   "en": "mirror",
+   "fr": "miroir"
+  },
+  "المرشح": {
+   "en": "filter",
+   "fr": "filtre"
+  },
+  "المرشح العالي التمرير": {
+   "en": "high-pass filter",
+   "fr": "filtre passe-haut"
+  },
+  "المرشح المنخفض التمرير": {
+   "en": "low-pass filter",
+   "fr": "filtre passe-bas"
+  },
+  "المرونة": {
+   "en": "elasticity",
+   "fr": "élasticité"
+  },
+  "المسافة": {
+   "en": "distance",
+   "fr": "distance"
+  },
+  "المستشعر": {
+   "en": "sensor",
+   "fr": "capteur"
+  },
+  "المضخم": {
+   "en": "amplifier",
+   "fr": "amplificateur"
+  },
+  "المعادلة": {
+   "en": "equation",
+   "fr": "équation"
+  },
+  "المغناطيس": {
+   "en": "magnet",
+   "fr": "aimant"
+  },
+  "المغناطيسية": {
+   "en": "magnetism",
+   "fr": "magnétisme"
+  },
+  "المغنطة": {
+   "en": "magnetization",
+   "fr": "aimantation"
+  },
+  "المقاومة": {
+   "en": "resistance",
+   "fr": "résistance"
+  },
+  "المقاومة التسلسلية": {
+   "en": "series resistance",
+   "fr": "résistance série"
+  },
+  "المقاومة التفرعية": {
+   "en": "shunt resistance",
+   "fr": "résistance shunt"
+  },
+  "المقاومة الكهربائية": {
+   "en": "electrical resistance",
+   "fr": "résistance électrique"
+  },
+  "المقاومية": {
+   "en": "resistivity",
+   "fr": "résistivité"
+  },
+  "المقوم": {
+   "en": "rectifier",
+   "fr": "redresseur"
+  },
+  "المكثف": {
+   "en": "capacitor",
+   "fr": "condensateur"
+  },
+  "الملف": {
+   "en": "inductor",
+   "fr": "bobine"
+  },
+  "الممانعة": {
+   "en": "impedance",
+   "fr": "impédance"
+  },
+  "الموجات الكهرومغناطيسية": {
+   "en": "electromagnetic waves",
+   "fr": "ondes électromagnétiques"
+  },
+  "الموجة": {
+   "en": "wave",
+   "fr": "onde"
+  },
+  "الموصل": {
+   "en": "conductor",
+   "fr": "conducteur"
+  },
+  "الموصل الفائق": {
+   "en": "superconductor",
+   "fr": "supraconducteur"
+  },
+  "الموصلية الحرارية": {
+   "en": "thermal conductivity",
+   "fr": "conductivité thermique"
+  },
+  "الموصلية الفائقة": {
+   "en": "superconductivity",
+   "fr": "supraconductivité"
+  },
+  "الموصلية الكهربائية": {
+   "en": "electrical conductivity",
+   "fr": "conductivité électrique"
+  },
+  "المولد الكهربائي": {
+   "en": "electric generator",
+   "fr": "générateur électrique"
+  },
+  "الميكانيكا": {
+   "en": "mechanics",
+   "fr": "mécanique"
+  },
+  "الميكانيكا الإحصائية": {
+   "en": "statistical mechanics",
+   "fr": "mécanique statistique"
+  },
+  "النابض": {
+   "en": "spring",
+   "fr": "ressort"
+  },
+  "النانومتر": {
+   "en": "nanometer",
+   "fr": "nanomètre"
+  },
+  "النسبية": {
+   "en": "relativity",
+   "fr": "relativité"
+  },
+  "النسبية الخاصة": {
+   "en": "special relativity",
+   "fr": "relativité restreinte"
+  },
+  "النسبية العامة": {
+   "en": "general relativity",
+   "fr": "relativité générale"
+  },
+  "النشاط الإشعاعي": {
+   "en": "radioactivity",
+   "fr": "radioactivité"
+  },
+  "النظرية": {
+   "en": "theory",
+   "fr": "théorie"
+  },
+  "النفاذية": {
+   "en": "transmittance",
+   "fr": "transmittance"
+  },
+  "النفاذية المغناطيسية": {
+   "en": "magnetic permeability",
+   "fr": "perméabilité magnétique"
+  },
+  "النفق الكمي": {
+   "en": "quantum tunneling",
+   "fr": "effet tunnel quantique"
+  },
+  "النقطة الكمية": {
+   "en": "quantum dot",
+   "fr": "boîte quantique"
+  },
+  "النمذجة": {
+   "en": "modeling",
+   "fr": "modélisation"
+  },
+  "النواة": {
+   "en": "nucleus",
+   "fr": "noyau"
+  },
+  "النيوترون": {
+   "en": "neutron",
+   "fr": "neutron"
+  },
+  "الوصلة الثنائية": {
+   "en": "p-n junction",
+   "fr": "jonction p-n"
+  },
+  "تأثير هول": {
+   "en": "Hall effect",
+   "fr": "effet Hall"
+  },
+  "تخزين الطاقة": {
+   "en": "energy storage",
+   "fr": "stockage d'énergie"
+  },
+  "ترانزستور": {
+   "en": "transistor",
+   "fr": "transistor"
+  },
+  "تردد": {
+   "en": "frequency",
+   "fr": "fréquence"
+  },
+  "تسارع": {
+   "en": "acceleration",
+   "fr": "accélération"
+  },
+  "توزيع بولتزمان": {
+   "en": "Boltzmann distribution",
+   "fr": "distribution de Boltzmann"
+  },
+  "تيار التسرب": {
+   "en": "leakage current",
+   "fr": "courant de fuite"
+  },
+  "تيار التشبع": {
+   "en": "saturation current",
+   "fr": "courant de saturation"
+  },
+  "تيار الدائرة القصيرة": {
+   "en": "short-circuit current",
+   "fr": "courant de court-circuit"
+  },
+  "ثابت الشبكة": {
+   "en": "lattice constant",
+   "fr": "paramètre de maille"
+  },
+  "ثابت العزل الكهربائي": {
+   "en": "dielectric constant",
+   "fr": "constante diélectrique"
+  },
+  "ثابت النابض": {
+   "en": "spring constant",
+   "fr": "constante de raideur"
+  },
+  "ثابت بلانك": {
+   "en": "Planck constant",
+   "fr": "constante de Planck"
+  },
+  "ثابت بولتزمان": {
+   "en": "Boltzmann constant",
+   "fr": "constante de Boltzmann"
+  },
+  "ثنائي القطب": {
+   "en": "dipole",
+   "fr": "dipôle"
+  },
+  "جهد الحاجز": {
+   "en": "barrier potential",
+   "fr": "potentiel de barrière"
+  },
+  "جهد الدائرة المفتوحة": {
+   "en": "open-circuit voltage",
+   "fr": "tension en circuit ouvert"
+  },
+  "حامل الشحنة": {
+   "en": "charge carrier",
+   "fr": "porteur de charge"
+  },
+  "حراكية الإلكترون": {
+   "en": "electron mobility",
+   "fr": "mobilité des électrons"
+  },
+  "حزمة التكافؤ": {
+   "en": "valence band",
+   "fr": "bande de valence"
+  },
+  "حزمة التوصيل": {
+   "en": "conduction band",
+   "fr": "bande de conduction"
+  },
+  "حزمة الطاقة": {
+   "en": "energy band",
+   "fr": "bande d'énergie"
+  },
+  "حفظ الزخم": {
+   "en": "conservation of momentum",
+   "fr": "conservation de la quantité de mouvement"
+  },
+  "حفظ الطاقة": {
+   "en": "conservation of energy",
+   "fr": "conservation de l'énergie"
+  },
+  "حيود الأشعة السينية": {
+   "en": "X-ray diffraction",
+   "fr": "diffraction des rayons X"
+  },
+  "خاصية التيار والجهد": {
+   "en": "current-voltage characteristic",
+   "fr": "caractéristique courant-tension"
+  },
+  "خطوة الزمن": {
+   "en": "time step",
+   "fr": "pas de temps"
+  },
+  "خلية الوحدة": {
+   "en": "unit cell",
+   "fr": "maille élémentaire"
+  },
+  "خلية شمسية": {
+   "en": "solar cell",
+   "fr": "cellule solaire"
+  },
+  "دالة الشغل": {
+   "en": "work function",
+   "fr": "travail de sortie"
+  },
+  "درجة الحرارة": {
+   "en": "temperature",
+   "fr": "température"
+  },
+  "درجة الحرارة المطلقة": {
+   "en": "absolute temperature",
+   "fr": "température absolue"
+  },
+  "درجة حرارة كوري": {
+   "en": "Curie temperature",
+   "fr": "température de Curie"
+  },
+  "دورة كارنو": {
+   "en": "Carnot cycle",
+   "fr": "cycle de Carnot"
+  },
+  "ذرة": {
+   "en": "atom",
+   "fr": "atome"
+  },
+  "زمن حياة الحامل": {
+   "en": "carrier lifetime",
+   "fr": "durée de vie des porteurs"
+  },
+  "سرعة": {
+   "en": "velocity",
+   "fr": "vitesse"
+  },
+  "سرعة الضوء": {
+   "en": "speed of light",
+   "fr": "vitesse de la lumière"
+  },
+  "شبه الموصل": {
+   "en": "semiconductor",
+   "fr": "semiconducteur"
+  },
+  "شبه الموصل من النوع n": {
+   "en": "n-type semiconductor",
+   "fr": "semiconducteur de type n"
+  },
+  "شبه الموصل من النوع p": {
+   "en": "p-type semiconductor",
+   "fr": "semiconducteur de type p"
+  },
+  "شحنة": {
+   "en": "charge",
+   "fr": "charge"
+  },
+  "شرط الحدود": {
+   "en": "boundary condition",
+   "fr": "condition aux limites"
+  },
+  "طاقة": {
+   "en": "energy",
+   "fr": "énergie"
+  },
+  "طاقة الرياح": {
+   "en": "wind energy",
+   "fr": "énergie éolienne"
+  },
+  "طاقة غيبس الحرة": {
+   "en": "Gibbs free energy",
+   "fr": "enthalpie libre de Gibbs"
+  },
+  "طاقة فيرمي": {
+   "en": "Fermi energy",
+   "fr": "énergie de Fermi"
+  },
+  "طريقة العناصر المحدودة": {
+   "en": "finite element method",
+   "fr": "méthode des éléments finis"
+  },
+  "طريقة الفروق المحدودة": {
+   "en": "finite difference method",
+   "fr": "méthode des différences finies"
+  },
+  "طريقة مونت كارلو": {
+   "en": "Monte Carlo method",
+   "fr": "méthode de Monte-Carlo"
+  },
+  "عامل الملء": {
+   "en": "fill factor",
+   "fr": "facteur de forme"
+  },
+  "عدم اليقين في القياس": {
+   "en": "measurement uncertainty",
+   "fr": "incertitude de mesure"
+  },
+  "عزم القصور الذاتي": {
+   "en": "moment of inertia",
+   "fr": "moment d'inertie"
+  },
+  "علم المواد": {
+   "en": "materials science",
+   "fr": "science des matériaux"
+  },
+  "فجوة الحزمة": {
+   "en": "band gap",
+   "fr": "bande interdite"
+  },
+  "فجوة الطاقة": {
+   "en": "band gap",
+   "fr": "gap énergétique"
+  },
+  "فوتون": {
+   "en": "photon",
+   "fr": "photon"
+  },
+  "فيزياء": {
+   "en": "physics",
+   "fr": "physique"
+  },
+  "فيزياء الحالة الصلبة": {
+   "en": "solid-state physics",
+   "fr": "physique du solide"
+  },
+  "قانون أوم": {
+   "en": "Ohm's law",
+   "fr": "loi d'Ohm"
+  },
+  "قانون الغاز المثالي": {
+   "en": "ideal gas law",
+   "fr": "loi des gaz parfaits"
+  },
+  "قانون غاوس": {
+   "en": "Gauss's law",
+   "fr": "théorème de Gauss"
+  },
+  "قانون كولوم": {
+   "en": "Coulomb's law",
+   "fr": "loi de Coulomb"
+  },
+  "قوانين نيوتن": {
+   "en": "Newton's laws",
+   "fr": "lois de Newton"
+  },
+  "قوة": {
+   "en": "force",
+   "fr": "force"
+  },
+  "قوة الجاذبية": {
+   "en": "gravitational force",
+   "fr": "force gravitationnelle"
+  },
+  "قوة الشد": {
+   "en": "tensile strength",
+   "fr": "résistance à la traction"
+  },
+  "قوة لورنتز": {
+   "en": "Lorentz force",
+   "fr": "force de Lorentz"
+  },
+  "كتلة": {
+   "en": "mass",
+   "fr": "masse"
+  },
+  "كثافة التيار": {
+   "en": "current density",
+   "fr": "densité de courant"
+  },
+  "كثافة الحالات": {
+   "en": "density of states",
+   "fr": "densité d'états"
+  },
+  "كثافة الشحنة": {
+   "en": "charge density",
+   "fr": "densité de charge"
+  },
+  "كفاءة التحويل": {
+   "en": "conversion efficiency",
+   "fr": "rendement de conversion"
+  },
+  "مبدأ باولي للاستبعاد": {
+   "en": "Pauli exclusion principle",
+   "fr": "principe d'exclusion de Pauli"
+  },
+  "مبدأ عدم اليقين": {
+   "en": "uncertainty principle",
+   "fr": "principe d'incertitude"
+  },
+  "مجموعة البيانات": {
+   "en": "dataset",
+   "fr": "jeu de données"
+  },
+  "محاكاة": {
+   "en": "simulation",
+   "fr": "simulation"
+  },
+  "مركز الكتلة": {
+   "en": "center of mass",
+   "fr": "centre de masse"
+  },
+  "مستشعر": {
+   "en": "sensor",
+   "fr": "capteur"
+  },
+  "مستوى الطاقة": {
+   "en": "energy level",
+   "fr": "niveau d'énergie"
+  },
+  "مستوى فيرمي": {
+   "en": "Fermi level",
+   "fr": "niveau de Fermi"
+  },
+  "مصدر الطاقة": {
+   "en": "power supply",
+   "fr": "alimentation électrique"
+  },
+  "معادلات ماكسويل": {
+   "en": "Maxwell's equations",
+   "fr": "équations de Maxwell"
+  },
+  "معادلة شرودنغر": {
+   "en": "Schrödinger equation",
+   "fr": "équation de Schrödinger"
+  },
+  "معامل الانتشار": {
+   "en": "diffusion coefficient",
+   "fr": "coefficient de diffusion"
+  },
+  "معامل الانكسار": {
+   "en": "refractive index",
+   "fr": "indice de réfraction"
+  },
+  "معامل يونغ": {
+   "en": "Young's modulus",
+   "fr": "module de Young"
+  },
+  "منحنى التيار والجهد": {
+   "en": "I-V curve",
+   "fr": "courbe I-V"
+  },
+  "منطقة الاستنزاف": {
+   "en": "depletion region",
+   "fr": "zone de déplétion"
+  },
+  "منطقة بريلوان": {
+   "en": "Brillouin zone",
+   "fr": "zone de Brillouin"
+  },
+  "موجة": {
+   "en": "wave",
+   "fr": "onde"
+  },
+  "ميكانيكا": {
+   "en": "mechanics",
+   "fr": "mécanique"
+  },
+  "ميكانيكا الكم": {
+   "en": "quantum mechanics",
+   "fr": "mécanique quantique"
+  },
+  "نظرية الكثافة الوظيفية": {
+   "en": "density functional theory",
+   "fr": "théorie de la fonctionnelle de la densité"
+  },
+  "نقطة الانصهار": {
+   "en": "melting point",
+   "fr": "point de fusion"
+  },
+  "نقطة الغليان": {
+   "en": "boiling point",
+   "fr": "point d'ébullition"
+  },
+  "الثقوب": {
+   "en": "holes",
+   "fr": "trous"
+  },
+  "ثقب": {
+   "en": "hole",
+   "fr": "trou"
+  },
+  "الإلكترونات": {
+   "en": "electrons",
+   "fr": "électrons"
+  },
+  "الفوتونات": {
+   "en": "photons",
+   "fr": "photons"
+  },
+  "الوصلة": {
+   "en": "junction",
+   "fr": "jonction"
+  },
+  "الفسفور": {
+   "en": "phosphorus",
+   "fr": "phosphore"
+  },
+  "البورون": {
+   "en": "boron",
+   "fr": "bore"
+  },
+  "ميلي أمبير": {
+   "en": "milliampere",
+   "fr": "milliampère"
+  },
+  "شبه موصل": {
+   "en": "semiconductor",
+   "fr": "semi-conducteur"
+  },
+  "تيار القصر": {
+   "en": "short-circuit current",
+   "fr": "courant de court-circuit"
+  },
+  "الموصلات": {
+   "en": "conductors",
+   "fr": "conducteurs"
+  },
+  "العوازل": {
+   "en": "insulators",
+   "fr": "isolants"
+  },
+  "إلكترون فولت": {
+   "en": "electron volt",
+   "fr": "électron-volt"
+  },
+  "طبقة مضادة للانعكاس": {
+   "en": "antireflection layer",
+   "fr": "couche antireflet"
+  },
+  "شدة الإضاءة": {
+   "en": "light intensity",
+   "fr": "intensité lumineuse"
+  },
+  "النوع إن": {
+   "en": "n-type",
+   "fr": "type n"
+  },
+  "النوع بي": {
+   "en": "p-type",
+   "fr": "type p"
+  },
+  "شدة الإضاءة الساقطة": {
+   "en": "incident light intensity",
+   "fr": "intensité lumineuse incidente"
   }
+ }
 }

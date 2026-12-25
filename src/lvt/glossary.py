@@ -37,25 +37,39 @@ def load_glossaries(directory=GLOSSARY_DIR):
 class GlossaryTranslator:
     """Wrap an MT engine with glossary masking + number protection."""
 
-    def __init__(self, mt, target_lang="en", terms=None):
+    def __init__(self, mt, target_lang="en", terms=None,
+                 mask_style="placeholder"):
         self.mt = mt
         self.target_lang = target_lang
+        # placeholder: QtermN (Argos). inline: substitute the exact
+        # target term into the Arabic sentence (code-switching) —
+        # measured 2026-12-25: NLLB copies it and keeps grammar,
+        # while QtermN placeholders break its syntax.
+        self.mask_style = mask_style
         self.terms = terms if terms is not None else load_glossaries()
         # Longest first; only terms with a translation for this target.
         self._keys = sorted(
             (k for k, v in self.terms.items() if v.get(target_lang)),
             key=len, reverse=True)
         self.session_terms = {}   # terminology consistency memory
+        # EFTR term resonance: repair STT-mangled terms (السيلي كون,
+        # الخلية الشنسية) to canonical keys before exact masking.
+        from .lesson_wave import REPAIR_LEXICON, TermResonator
+        self._resonator = TermResonator(list(self._keys) + REPAIR_LEXICON)
 
     def mask(self, text):
         found = []
         masked = text
         for key in self._keys:
             if key in masked:
-                placeholder = _PLACEHOLDER.format(len(found))
-                masked = masked.replace(key, f" {placeholder} ")
-                found.append((key, self.terms[key][self.target_lang]))
-                self.session_terms[key] = self.terms[key][self.target_lang]
+                translation = self.terms[key][self.target_lang]
+                if self.mask_style == "inline":
+                    masked = masked.replace(key, f" {translation} ")
+                else:
+                    placeholder = _PLACEHOLDER.format(len(found))
+                    masked = masked.replace(key, f" {placeholder} ")
+                found.append((key, translation))
+                self.session_terms[key] = translation
         return re.sub(r"\s+", " ", masked).strip(), found
 
     def restore(self, text, found):
@@ -65,15 +79,20 @@ class GlossaryTranslator:
             return found[i][1] if i < len(found) else m.group(0)
         out = _RESTORE_RE.sub(repl, text)
         # If MT dropped a placeholder entirely, append the term so the
-        # technical word is never silently lost.
-        for key, translation in found:
-            if translation.lower() not in out.lower():
-                out = f"{out} ({translation})".strip()
+        # technical word is never silently lost. Inline style: NLLB
+        # may inflect the term (électrique/électricité), appending
+        # would duplicate it — only append in placeholder style.
+        if self.mask_style == "placeholder":
+            for key, translation in found:
+                if translation.lower() not in out.lower():
+                    out = f"{out} ({translation})".strip()
         return re.sub(r"\s+", " ", out).strip()
 
     def translate(self, text):
         if not text.strip():
             return ""
+        from .lesson_wave import normalize_numbers
+        text = self._resonator.resonate(normalize_numbers(text))
         masked, found = self.mask(text)
         try:
             from .algorithms import protect, restore as restore_numbers
@@ -87,4 +106,6 @@ class GlossaryTranslator:
         if placeholders:
             out = re.sub(r"Qnum\s*(\d+)", r"⟦\1⟧", out, flags=re.IGNORECASE)
             out = restore_numbers(out, placeholders)
-        return self.restore(out, found) if found else out
+        out = self.restore(out, found) if found else out
+        from .postedit import postedit
+        return postedit(out, self.target_lang)

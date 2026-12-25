@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Continuous-lesson test: synthesize an Arabic physics lesson, feed it
+through the VAD chunker as continuous speech (short pauses), process
+each chunk through the real pipeline, and measure latency, backlog
+growth, transcription/translation quality and glossary term accuracy.
+
+Usage: .venv/bin/python scripts/lesson_test.py [mode] [pause_ms]
+Writes JSON report to /tmp/lvt-lesson-<mode>.json and prints a table.
+"""
+import json
+import os
+import re
+import sys
+import time
+import wave
+from pathlib import Path
+
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from lvt import audio
+from lvt.config import Config
+from lvt.engines import build_engines, warm_up
+from lvt.pipeline import Pipeline
+
+# (arabic sentence, expected english terms that must appear)
+LESSON = [
+    ("مرحبًا بكم في درس اليوم عن أشباه الموصلات والخلايا الشمسية",
+     ["semiconductors", "solar cell"]),
+    ("أشباه الموصلات مواد تقع موصليتها الكهربائية بين الموصلات والعوازل",
+     ["semiconductors"]),
+    ("أهم مثال عليها هو السيليكون الذي يستعمل في معظم الأجهزة الإلكترونية",
+     ["silicon"]),
+    ("فجوة الطاقة في السيليكون تساوي واحدًا فاصلة اثني عشر إلكترون فولت عند درجة حرارة الغرفة",
+     ["band gap", "silicon"]),
+    ("عندما يسقط الضوء على المادة تمتص الفوتونات وتتحرر الإلكترونات",
+     ["photon", "electron"]),
+    ("كل فوتون طاقته أكبر من فجوة الطاقة يولد زوجًا من إلكترون وثقب",
+     ["photon", "band gap", "electron", "hole"]),
+    ("نطعم السيليكون بالفسفور فنحصل على شبه موصل من النوع إن",
+     ["silicon", "phosphorus"]),
+    ("ونطعمه بالبورون فنحصل على شبه موصل من النوع بي",
+     ["boron"]),
+    ("عند وصل النوعين تتكون الوصلة الثنائية ويظهر جهد داخلي",
+     ["junction", "voltage"]),
+    ("في الخلية الشمسية يفصل هذا الجهد الإلكترونات عن الثقوب",
+     ["solar cell", "voltage", "electron", "hole"]),
+    ("فيتولد تيار كهربائي يتناسب مع شدة الإضاءة الساقطة",
+     ["current"]),
+    ("جهد الدائرة المفتوحة لخلية سيليكون نموذجية يقارب صفرًا فاصلة ستة فولت",
+     ["voltage", "silicon", "volt"]),
+    ("وتيار القصر قد يصل إلى أربعين ميلي أمبير لكل سنتيمتر مربع",
+     ["current", "milliampere"]),
+    ("كفاءة أفضل خلايا السيليكون التجارية تتجاوز ستة وعشرين في المئة",
+     ["efficiency", "silicon"]),
+    ("أهم مصادر الفقد هي الانعكاس عن السطح وإعادة الاتحاد داخل المادة",
+     ["recombination"]),
+    ("نقلل الانعكاس بطبقة مضادة للانعكاس ونقلل إعادة الاتحاد بتحسين جودة البلورة",
+     ["recombination"]),
+    ("ترتفع درجة حرارة الخلية إلى خمسة وستين درجة مئوية تحت الشمس",
+     ["temperature"]),
+    ("في الختام تذكروا أن الخلية الشمسية تحول طاقة الفوتونات مباشرة إلى كهرباء",
+     ["solar cell", "photon"]),
+]
+
+
+def synth_lesson(pause_ms):
+    """Arabic TTS each sentence; return (full_pcm16k, sentence_durations)."""
+    from piper import PiperVoice
+    voice = PiperVoice.load(str(ROOT / "models/ar_JO-kareem-medium.onnx"))
+    parts, durations = [], []
+    for i, (text, _) in enumerate(LESSON):
+        path = Path(f"/tmp/lvt-lesson-ar{i}.wav")
+        with wave.open(str(path), "wb") as w:
+            voice.synthesize_wav(text, w)
+        pcm, rate = audio.read_wav(path)
+        pcm = audio.resample_pcm16(pcm, rate, 16000)
+        durations.append(len(pcm) / 2 / 16000)
+        parts.append(pcm)
+        parts.append(b"\x00\x00" * int(16000 * pause_ms / 1000))
+    return b"".join(parts), durations
+
+
+def chunk_continuous(pcm, config):
+    """Feed 30 ms frames through the VAD chunker like a live mic.
+    Returns [(chunk_pcm, end_time_s_in_stream)]."""
+    chunker = audio.SentenceChunker(
+        config.sample_rate, config.vad_threshold_db, config.silence_end_ms,
+        config.min_sentence_ms, config.max_sentence_ms,
+        config.speculate_after_ms)
+    frame = int(16000 * 0.03) * 2
+    out, fed = [], 0
+    for i in range(0, len(pcm), frame):
+        fed += len(pcm[i:i + frame]) / 2 / 16000
+        for chunk in chunker.feed(pcm[i:i + frame]):
+            out.append((chunk, fed))
+    for chunk in chunker.flush():
+        out.append((chunk, fed))
+    return out
+
+
+def norm(s):
+    return re.sub(r"[ً-ٰٟ]", "", s or "").lower()
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "fast"
+    pause_ms = int(sys.argv[2]) if len(sys.argv) > 2 else 400
+    config = Config(mode=mode)
+    pcm, durations = synth_lesson(pause_ms)
+    total_speech = sum(durations)
+    print(f"lesson: {len(LESSON)} sentences, speech {total_speech:.1f}s, "
+          f"pause {pause_ms}ms, stream {len(pcm)/2/16000:.1f}s")
+    chunks = chunk_continuous(pcm, config)
+    print(f"VAD chunks: {len(chunks)} (expected {len(LESSON)})")
+
+    stt, mt, tts, warnings = build_engines(config)
+    if warnings:
+        print("warnings:", warnings)
+    warm_up(stt, mt, tts)
+    pipe = Pipeline(config, stt, mt, tts, output=lambda *_: None)
+
+    rows, clock = [], 0.0  # clock = when worker becomes free (stream time)
+    for i, (chunk, end_t) in enumerate(chunks):
+        start = max(clock, end_t)          # queueing: wait if busy
+        t0 = time.time()
+        result = pipe.process_pcm(chunk)
+        proc = time.time() - t0
+        clock = start + proc
+        expected = LESSON[i][1] if i < len(LESSON) else []
+        en = result.english if result else ""
+        hits = [t for t in expected if t in norm(en)]
+        rows.append({
+            "i": i, "chunk_s": round(len(chunk) / 2 / 16000, 2),
+            "end_t": round(end_t, 2), "proc_s": round(proc, 2),
+            "first_audio_s": round(result.first_audio_s, 2) if result else None,
+            "lag_s": round(clock - end_t, 2),   # end of speech -> done
+            "arabic": result.arabic if result else "",
+            "english": en, "terms_expected": expected, "terms_hit": hits,
+            "stages": {k: (round(v, 2) if isinstance(v, (int, float)) else v)
+                       for k, v in (result.stages.items() if result else [])},
+        })
+        print(f"[{i:2d}] chunk {rows[-1]['chunk_s']:.1f}s proc {proc:.2f}s "
+              f"first {rows[-1]['first_audio_s']}s lag {rows[-1]['lag_s']:.1f}s "
+              f"terms {len(hits)}/{len(expected)}")
+        print(f"     AR: {rows[-1]['arabic']}")
+        print(f"     EN: {en}")
+
+    n = len(rows)
+    # Global term scoring: chunk boundaries shift, so index-based
+    # scoring undercounts. Count each expected term instance once if
+    # it appears anywhere in the English output (capped by expected).
+    from collections import Counter
+    expected_all = Counter(t for _, ts in LESSON for t in ts)
+    en_all = norm(" ".join(r["english"] for r in rows))
+    term_exp = sum(expected_all.values())
+    term_hit = sum(min(c, en_all.count(t)) for t, c in expected_all.items())
+    summary = {
+        "mode": mode, "pause_ms": pause_ms, "sentences": len(LESSON),
+        "speech_s": round(total_speech, 1), "chunks": n,
+        "dropped_or_merged": len(LESSON) - n,
+        "mean_proc_s": round(sum(r["proc_s"] for r in rows) / max(n, 1), 2),
+        "mean_first_audio_s": round(
+            sum(r["first_audio_s"] or 0 for r in rows) / max(n, 1), 2),
+        "final_lag_s": rows[-1]["lag_s"] if rows else None,
+        "max_lag_s": max((r["lag_s"] for r in rows), default=None),
+        "terms": f"{term_hit}/{term_exp}",
+        "peak_ram_mb": __import__("resource").getrusage(
+            __import__("resource").RUSAGE_SELF).ru_maxrss // 1024,
+    }
+    print("\nSUMMARY", json.dumps(summary, ensure_ascii=False))
+    out = Path(f"/tmp/lvt-lesson-{mode}.json")
+    out.write_text(json.dumps({"summary": summary, "rows": rows},
+                              ensure_ascii=False, indent=1), encoding="utf-8")
+    print("report:", out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

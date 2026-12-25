@@ -34,6 +34,23 @@ class MicRunner:
         self._stop = threading.Event()
         self._proc = None
         self._thread = None
+        import queue as _queue
+        self._queue = _queue.Queue()
+        self._worker = threading.Thread(target=self._work, daemon=True)
+        self._worker.start()
+
+    def _work(self):
+        while not self._stop.is_set():
+            try:
+                sentence, reuse = self._queue.get(timeout=0.5)
+            except Exception:
+                continue
+            self.on_event("status", "Translating… / جارٍ الترجمة")
+            try:
+                self.pipeline.process_pcm(sentence, speculative_arabic=reuse)
+            except Exception as e:  # keep listening after one bad sentence
+                self.on_event("warning", str(e))
+            self.on_event("status", "Listening… speak Arabic / أستمع… تكلم بالعربية")
 
     def start(self):
         cmd = audio.mic_capture_command(self.config.sample_rate)
@@ -66,7 +83,7 @@ class MicRunner:
             sentences = chunker.feed(frame)
             # Speculative STT at 150 ms quiet: overlaps silence wait.
             snap = chunker.speculate_snapshot
-            if snap and (spec["thread"] is None or not spec["thread"].is_alive()):
+            if snap and self._queue.empty() and (spec["thread"] is None or not spec["thread"].is_alive()):
                 spec["snapshot_len"] = len(snap)
                 spec["arabic"] = None
                 spec["thread"] = threading.Thread(
@@ -75,7 +92,7 @@ class MicRunner:
                 chunker.speculate_snapshot = None
             # Partial STT while speaking: live transcript + warm cache.
             now = _time.time()
-            if (chunker.speaking and not sentences
+            if (chunker.speaking and not sentences and self._queue.empty()
                     and now - last_partial > self.config.partial_interval_ms / 1000
                     and (spec["thread"] is None or not spec["thread"].is_alive())):
                 snapshot = chunker.snapshot()
@@ -87,23 +104,20 @@ class MicRunner:
                         target=run_speculative, args=(snapshot,), daemon=True)
                     spec["thread"].start()
             for sentence in sentences:
-                self.on_event("status", "Translating… / جارٍ الترجمة")
+                # Queue, never process inline: lesson test showed
+                # processing (3-19 s) blocking mic reads, which drops
+                # live speech. A worker drains sentences in order;
+                # speculative/partial STT only runs when queue is empty.
                 reuse = None
-                if spec["thread"] is not None:
-                    spec["thread"].join(timeout=10)
-                    # Reuse speculative text only if its snapshot covered
-                    # essentially all speech (rest is trailing silence).
+                if spec["thread"] is not None and self._queue.empty():
+                    spec["thread"].join(timeout=2)
                     silence_bytes = int(self.config.sample_rate
                                         * self.config.silence_end_ms / 1000) * 2
                     if (spec["arabic"] and spec["snapshot_len"]
                             >= len(sentence) - silence_bytes - 6400):
                         reuse = spec["arabic"]
                     spec["thread"] = None
-                try:
-                    self.pipeline.process_pcm(sentence, speculative_arabic=reuse)
-                except Exception as e:  # keep listening after one bad sentence
-                    self.on_event("warning", str(e))
-                self.on_event("status", "Listening… speak Arabic / أستمع… تكلم بالعربية")
+                self._queue.put((sentence, reuse))
 
     def stop(self):
         self._stop.set()
@@ -225,7 +239,7 @@ def main(argv=None):
     p.add_argument("--output", default="virtual",
                    choices=["virtual", "local", "none"])
     p.add_argument("--whisper-model", default="")
-    p.add_argument("--mode", default="fast", choices=["quality", "fast", "turbo"],
+    p.add_argument("--mode", default="fast", choices=["max", "quality", "fast", "turbo"],
                    help="fast=base whisper (default), turbo=tiny (fastest, more errors), quality=small (best Arabic, slowest)")
     args = p.parse_args(argv)
 

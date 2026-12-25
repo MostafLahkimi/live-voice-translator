@@ -32,8 +32,13 @@ class WhisperSTT:
             raise EngineUnavailable(
                 "faster-whisper not installed — run scripts/install.sh") from e
         self.language = language
-        self._model = WhisperModel(model, device="cpu", compute_type="int8",
-                                   cpu_threads=threads or (os.cpu_count() or 4))
+        from .config import WHISPER_REPOS
+        self._model = WhisperModel(
+            WHISPER_REPOS.get(model, model), device="cpu",
+            compute_type="int8",
+            cpu_threads=threads or (os.cpu_count() or 4))
+        self.last_confidence = 1.0
+        self.last_diagnostics = {}
 
     def transcribe(self, pcm16: bytes, sample_rate=16000) -> str:
         import array
@@ -49,11 +54,67 @@ class WhisperSTT:
         # No vad_filter: our own VAD already chunked the sentence, and
         # Silero VAD inside whisper only adds latency. Greedy decode,
         # fixed language, no timestamps, no previous-text conditioning.
+        # Lesson test 2026-12-25: base whisper mangled السيليكون ->
+        # السيلي كون and looped on short fragments. A short domain
+        # prompt + hotwords bias it to lesson vocabulary, and
+        # no_repeat_ngram_size breaks decoder loops at the source.
+        prompt = ("درس في الفيزياء والإلكترونيات وأشباه الموصلات "
+                  "والخلية الشمسية والسيليكون وفجوة الطاقة والفوتونات "
+                  "والإلكترونات والثقوب والجهد والتيار والكفاءة.") \
+            if self.language == "ar" else None
         segments, _ = self._model.transcribe(
             data, language=self.language, beam_size=1, best_of=1,
             temperature=0.0, condition_on_previous_text=False,
-            without_timestamps=True, vad_filter=False)
-        return " ".join(s.text.strip() for s in segments).strip()
+            without_timestamps=True, vad_filter=False,
+            initial_prompt=prompt,
+            no_repeat_ngram_size=3, repetition_penalty=1.05)
+        segs = list(segments)
+        text = " ".join(s.text.strip() for s in segs).strip()
+        # Bayesian confidence from segment diagnostics (math_algos):
+        # feeds the expected-cost cascade decision.
+        if segs:
+            from .math_algos import stt_confidence
+            dur = max(len(pcm16) / 2 / sample_rate, 0.1)
+            self.last_diagnostics = {
+                "avg_logprob": sum(s.avg_logprob for s in segs) / len(segs),
+                "no_speech_prob": max(s.no_speech_prob for s in segs),
+                "compression_ratio": max(s.compression_ratio for s in segs),
+            }
+            self.last_confidence = stt_confidence(
+                words_per_second=len(text.split()) / dur,
+                **self.last_diagnostics)
+        return text
+
+
+class CascadingSTT:
+    """Bayesian expected-cost cascade: fast primary model; only when
+    P(good) is low enough that (1-P)*L > C does the larger secondary
+    model re-transcribe. Most sentences pay only the fast cost."""
+
+    def __init__(self, primary, secondary, escalate_cost_s=3.0,
+                 bad_cost_s=12.0):
+        self.primary, self.secondary = primary, secondary
+        self.escalate_cost_s = escalate_cost_s
+        self.bad_cost_s = bad_cost_s
+        self.escalations = 0
+        self.calls = 0
+        self.last_confidence = 1.0
+
+    def transcribe(self, pcm16: bytes, sample_rate=16000) -> str:
+        from .math_algos import should_escalate
+        self.calls += 1
+        text = self.primary.transcribe(pcm16, sample_rate)
+        conf = getattr(self.primary, "last_confidence", 1.0)
+        self.last_confidence = conf
+        if self.secondary is not None and should_escalate(
+                conf, self.escalate_cost_s, self.bad_cost_s):
+            self.escalations += 1
+            better = self.secondary.transcribe(pcm16, sample_rate)
+            if better:
+                self.last_confidence = getattr(
+                    self.secondary, "last_confidence", conf)
+                return better
+        return text
 
 
 class MockSTT:
@@ -94,6 +155,53 @@ class CTranslate2MT:
         return self._sp.decode(out[0].hypotheses[0]).replace("▁", " ").strip()
 
 
+_NLLB_CODES = {"ar": "arb_Arab", "en": "eng_Latn", "fr": "fra_Latn",
+               "es": "spa_Latn", "de": "deu_Latn"}
+
+
+class NLLBMT:
+    """NLLB-200 distilled (600M int8, ~623 MB) on CTranslate2.
+
+    Direct ar->en AND ar->fr (no pivot), far stronger grammar than
+    Argos on lesson sentences. Quality/max modes; Argos remains the
+    light turbo/fast engine for weak computers. Licence CC-BY-NC:
+    documented in README, fine for personal/open use, not commercial
+    redistribution of the model itself.
+    """
+
+    def __init__(self, models_dir, source="ar", target="en", threads=0,
+                 beam_size=4, variant="nllb-600m-int8"):
+        base = Path(models_dir) / variant
+        if not (base / "model.bin").exists():
+            raise EngineUnavailable(
+                f"NLLB model {base} missing — run scripts/install.sh quality")
+        try:
+            import ctranslate2
+            import sentencepiece as spm
+        except ImportError as e:
+            raise EngineUnavailable(
+                "ctranslate2/sentencepiece not installed") from e
+        self._sp = spm.SentencePieceProcessor(
+            model_file=str(base / "sentencepiece.bpe.model"))
+        self._translator = ctranslate2.Translator(
+            str(base), device="cpu",
+            intra_threads=threads or (os.cpu_count() or 4), inter_threads=1)
+        self.src_code = _NLLB_CODES[source]
+        self.tgt_code = _NLLB_CODES[target]
+        self.beam_size = beam_size
+
+    def translate(self, text: str) -> str:
+        text = text.strip()
+        if not text:
+            return ""
+        tokens = [self.src_code] + self._sp.encode(text, out_type=str) + ["</s>"]
+        out = self._translator.translate_batch(
+            [tokens], target_prefix=[[self.tgt_code]],
+            beam_size=self.beam_size, max_decoding_length=256)
+        hyp = out[0].hypotheses[0][1:]          # drop target lang token
+        return self._sp.decode(hyp).replace("▁", " ").strip()
+
+
 class PivotMT:
     """Chain MT engines, e.g. ar->en->fr (no direct Argos ar-fr)."""
     def __init__(self, engines):
@@ -126,11 +234,29 @@ class DemoMT:
 _CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|(?<=,)\s+(?=(?:and|but|so|because)\b)")
 
 
-def split_clauses(text: str):
+def split_clauses(text: str, max_words=9):
     """Split English into speakable clauses so the first audio can start
-    after synthesising only the first clause, not the whole sentence."""
+    after synthesising only the first clause, not the whole sentence.
+    Lesson test: MT output often has no punctuation, so first-audio
+    equalled total time; long clauses are therefore also split at
+    conjunctions/prepositions, else by word count."""
     parts = [p.strip() for p in _CLAUSE_SPLIT.split(text.strip()) if p.strip()]
-    return parts or [text.strip()]
+    out = []
+    for part in parts or [text.strip()]:
+        words = part.split()
+        while len(words) > max_words:
+            cut = max_words
+            for i in range(min(len(words) - 1, max_words + 3), 3, -1):
+                if words[i].strip(",").lower() in (
+                        "and", "but", "so", "because", "which", "that",
+                        "with", "from", "into", "between", "when"):
+                    cut = i
+                    break
+            out.append(" ".join(words[:cut]))
+            words = words[cut:]
+        if words:
+            out.append(" ".join(words))
+    return out or [text.strip()]
 
 
 class PiperTTS:
@@ -205,12 +331,44 @@ def build_engines(config, allow_fallbacks=True):
     try:
         stt = WhisperSTT(config.resolved_whisper_model(), config.source_lang,
                          config.threads)
+        if config.mode == "quality" and not config.whisper_model:
+            # Bayesian cascade: base is primary (fast), small only
+            # re-transcribes when P(good) is low (math_algos). Small
+            # alone measured 5-9 s/sentence on shared CPU — too slow
+            # for a continuous lesson; cascade keeps most sentences
+            # at base speed with small as quality insurance.
+            try:
+                stt = CascadingSTT(
+                    WhisperSTT("base", config.source_lang, config.threads),
+                    stt)
+            except EngineUnavailable:
+                pass
     except EngineUnavailable as e:
         if not allow_fallbacks:
             raise
         stt = MockSTT(); warnings.append(f"STT fallback (mock): {e}")
     try:
-        if config.target_lang == "fr":
+        from .config import MODES
+        mode_cfg = MODES.get(config.mode, {})
+        if mode_cfg.get("mt") == "nllb":
+            # Direct ar->en / ar->fr, no pivot. Missing model ->
+            # Argos fallback with warning, never a dead app.
+            try:
+                mt = NLLBMT(config.models_dir, config.source_lang,
+                            config.target_lang, config.threads,
+                            beam_size=mode_cfg.get("beam", 4))
+            except EngineUnavailable as e:
+                warnings.append(f"NLLB unavailable, Argos fallback: {e}")
+                if config.target_lang == "fr":
+                    mt = PivotMT([
+                        CTranslate2MT(config.models_dir, "ar", "en",
+                                      config.threads),
+                        CTranslate2MT(config.models_dir, "en", "fr",
+                                      config.threads)])
+                else:
+                    mt = CTranslate2MT(config.models_dir, config.source_lang,
+                                       config.target_lang, config.threads)
+        elif config.target_lang == "fr":
             mt = PivotMT([
                 CTranslate2MT(config.models_dir, "ar", "en", config.threads),
                 CTranslate2MT(config.models_dir, "en", "fr", config.threads)])
@@ -218,7 +376,9 @@ def build_engines(config, allow_fallbacks=True):
             mt = CTranslate2MT(config.models_dir, config.source_lang,
                                config.target_lang, config.threads)
         from .glossary import GlossaryTranslator
-        mt = GlossaryTranslator(mt, config.target_lang)
+        mt = GlossaryTranslator(
+            mt, config.target_lang,
+            mask_style="inline" if isinstance(mt, NLLBMT) else "placeholder")
     except EngineUnavailable as e:
         if not allow_fallbacks:
             raise

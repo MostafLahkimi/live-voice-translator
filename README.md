@@ -48,11 +48,25 @@ Latency = end of your sentence → first English audio, measured on a slow,
 shared virtual CPU (likely slower than your PC). Add 0.35 s silence detection,
 minus 0.20 s saved by speculative start.
 
-| Mode | Command | Whisper model | Measured latency | Trade-off |
-|---|---|---|---|---|
-| `turbo` | `./run.sh --mode turbo` | tiny | ~1.6 s | Fastest, more Arabic errors |
-| `fast` (default) | `./run.sh` | base | ~2.4 s | Balanced |
-| `quality` | `./run.sh --mode quality` | small | ~5.4 s | Best Arabic, slowest |
+| Mode | Command | STT + MT | Lesson test* | Download | Trade-off |
+|---|---|---|---|---|---|
+| `turbo` | `./start.sh en turbo` | tiny + Argos | first audio 2.6 s, terms 23/34, RAM 0.6 GB | ~0.2 GB | Weakest computers, most errors |
+| `fast` (default) | `./start.sh` | base + Argos | first audio 2.9 s, terms 29-32/34 | ~0.35 GB | Balanced |
+| `quality` | `./start.sh en quality` | base→small Bayesian cascade + NLLB-600M | first audio 6.5 s, terms 32/34, RAM 1.7 GB | ~1.1 GB | Lessons: strong grammar |
+| `max` | `./start.sh en max` | large-v3-turbo + NLLB-600M | first audio 25.9 s, terms 33/34, RAM 2.3 GB | ~2.3 GB | Best quality, strong PC only |
+
+\* Continuous 18-sentence Arabic physics lesson (synthesised speech,
+138 s, 0.4 s pauses) on a slow shared VM CPU (~1.5 cores) — a normal
+PC is several times faster, but `max` is **not** live-lesson speed on
+weak hardware; it is for conferences with pauses / strong PCs.
+Install quality/max models once: `./scripts/install.sh quality|max`.
+NLLB-200 is CC-BY-NC (personal/open use; do not sell the model).
+French in quality/max is direct Arabic→French (no pivot).
+Math-grounded algorithms (Viterbi DP term segmentation, Bayesian
+confidence cascade, M/G/1 queueing controller, entropy echo score,
+EFTR): see `docs/ALGORITHMS.md`. Honest gap: this approaches, but
+does not equal, cloud ChatGPT-class translation — no such claim is
+made without measured evidence.
 
 On an ordinary unshared PC, `fast` is expected to approach ~1 s and `turbo`
 to go below it — but we do not promise an exact number on hardware we have
@@ -206,7 +220,7 @@ French adds ~0.2–0.4 s (second MT hop). Install French lazily:
 
 ## Accuracy: glossaries for physics and all fields
 
-`glossaries/` holds 651 user-editable terms (physics 346, academic,
+`glossaries/` holds 669 user-editable terms (physics 364, academic,
 mathematics, computer science/AI, engineering, business) mapping
 Arabic → exact English and French. Known terms are masked before
 translation and restored exactly afterwards, so الإلكترونيات is
@@ -240,6 +254,23 @@ prediction (recognition starts at 150 ms of quiet, overlapping the
 correction, number/unit/symbol protection, terminology consistency
 memory, confidence-gated re-transcription, adaptive latency/quality
 controller, echo/feedback guard, and Arabic sentence segmentation.
+
+**EFTR — Echo-Folding & Term Resonance** (`src/lvt/lesson_wave.py`),
+designed after a continuous 18-sentence Arabic physics-lesson test
+(synthesised Arabic speech, 139 s, fast mode) exposed STT repetition
+loops («سنة» x140 from a 0.4 s fragment, 18.9 s to speak, backlog lag
+21.4 s) and glossary exact-match misses on STT-mangled terms
+(السيلي كون, الخلية الشنسية; 12/34 expected terms reached English).
+EFTR folds repetition runs under a duration-anchored word budget and
+resonates mangled/split terms to canonical glossary keys via Arabic
+consonant skeletons. With EFTR + valley-cut segmentation (no mid-word
+slices) + a non-blocking sentence queue, the same lesson measured:
+20 chunks (was 27), 32/34 terms, mean first-audio 2.85 s (was 3.91),
+max backlog lag 6.7 s (was 21.4). Ingredients (edit distance,
+repetition detection) are established; the combination is ours, no
+world-first claim. Reproduce: `.venv/bin/python scripts/lesson_test.py fast 400`.
+Grammar and some numbers/words still err — synthetic Arabic TTS is
+also harder to recognise than a clear human voice.
 
 ## Size and latency: light enough for any computer
 

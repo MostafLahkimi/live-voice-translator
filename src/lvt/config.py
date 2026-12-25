@@ -24,15 +24,25 @@ VIRTUAL_SINK = "lvt_translator_sink"
 VIRTUAL_SOURCE = "lvt_virtual_mic"
 VIRTUAL_MIC_LABEL = "LVT Virtual Microphone (translated voice)"
 
-# Latency modes (measured on Arabic samples, shared VM CPU, 2026-12-25):
-#   quality: whisper small, STT 4.2-4.9 s/sentence — best Arabic
-#   fast:    whisper base,  STT 1.6-2.3 s — good Arabic, DEFAULT
-#   turbo:   whisper tiny,  STT 0.8-1.1 s — noticeably more Arabic errors
+# Modes (measured on Arabic lesson, shared VM CPU, 2026-12-25):
+#   max:     whisper large-v3-turbo + NLLB-600M — best quality,
+#            ~2.3 GB download, for lessons/conferences on a real PC
+#   quality: whisper small + NLLB-600M — strong grammar, ~1.1 GB
+#   fast:    whisper base + Argos — good balance, DEFAULT, ~0.35 GB
+#   turbo:   whisper tiny + Argos — weakest computers, most errors
 MODES = {
-    "quality": {"whisper_model": "small", "fast_voice": False},
-    "fast": {"whisper_model": "base", "fast_voice": True},
-    "turbo": {"whisper_model": "tiny", "fast_voice": True},
+    "max": {"whisper_model": "large-v3-turbo", "fast_voice": False,
+            "mt": "nllb", "beam": 2},
+    "quality": {"whisper_model": "small", "fast_voice": False,
+                "mt": "nllb", "beam": 2},
+    "fast": {"whisper_model": "base", "fast_voice": True,
+             "mt": "argos", "beam": 1},
+    "turbo": {"whisper_model": "tiny", "fast_voice": True,
+              "mt": "argos", "beam": 1},
 }
+# faster-whisper model name -> HF repo (large-v3-turbo is not under
+# Systran; deepdml CT2 conversion, model.bin 1.62 GB)
+WHISPER_REPOS = {"large-v3-turbo": "deepdml/faster-whisper-large-v3-turbo-ct2"}
 
 
 @dataclass
@@ -51,7 +61,8 @@ class Config:
     silence_end_ms: int = 350
     speculate_after_ms: int = 150
     min_sentence_ms: int = 300
-    max_sentence_ms: int = 7000           # force-emit long speech as clauses
+    max_sentence_ms: int = 9500           # lesson sentences run long; valley cut splits
+    # only beyond this (7 s sliced words mid-sentence, lesson test)
     partial_interval_ms: int = 600        # partial STT while speaking
     threads: int = field(default_factory=lambda: os.cpu_count() or 4)
     models_dir: Path = field(default_factory=lambda: ROOT / "models")

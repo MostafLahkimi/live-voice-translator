@@ -103,10 +103,33 @@ class SentenceChunker:
         if self._speaking:
             dur_ms = (len(self._buf) / 2) / self.rate * 1000.0
             if dur_ms >= self.max_ms:
-                done.append(bytes(self._buf))
-                self._reset()
+                # Valley cut (lesson test 2026-12-25): a hard cut at
+                # max_ms sliced words in half (الإلكتير|ونات), causing
+                # fragment chunks and STT loops. Cut instead at the
+                # quietest 90 ms window in the last 2.5 s and keep the
+                # remainder as the start of the next sentence.
+                cut = self._valley_cut()
+                done.append(bytes(self._buf[:cut]))
+                self._buf = self._buf[cut:]
+                self._silence_ms = 0.0
+                self._speculated = False
+                self.speculate_snapshot = None
         return [c for c in done
                 if (len(c) / 2) / self.rate * 1000.0 >= self.min_ms]
+
+    def _valley_cut(self) -> int:
+        """Byte offset of the quietest point late in the buffer."""
+        total = len(self._buf) // 2
+        win = int(self.rate * 0.09)
+        lo = max(int(self.rate * 3.5), total - int(self.rate * 2.5))
+        best_i, best_e = total, None
+        step = int(self.rate * 0.03)
+        for i in range(lo, max(lo + 1, total - win), step):
+            seg = bytes(self._buf[i * 2:(i + win) * 2])
+            e = rms_db(seg)
+            if best_e is None or e < best_e:
+                best_e, best_i = e, i + win // 2
+        return best_i * 2
 
     def flush(self):
         if self._speaking and self._buf:
