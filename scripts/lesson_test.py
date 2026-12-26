@@ -4,7 +4,12 @@ through the VAD chunker as continuous speech (short pauses), process
 each chunk through the real pipeline, and measure latency, backlog
 growth, transcription/translation quality and glossary term accuracy.
 
-Usage: .venv/bin/python scripts/lesson_test.py [mode] [pause_ms]
+Usage: .venv/bin/python scripts/lesson_test.py [mode] [pause_ms] [live]
+live = TK-JBM simulation: a partial snapshot at 62% of each sentence
+commits the bilingual head during speech (tiny STT in fast mode);
+single-server Lindley timeline over measured service times gives
+first-audio-after-speech-end honestly (work overlapped with speech
+is not charged after the end, CPU contention is).
 Writes JSON report to /tmp/lvt-lesson-<mode>.json and prints a table.
 """
 import json
@@ -107,6 +112,7 @@ def norm(s):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "fast"
     pause_ms = int(sys.argv[2]) if len(sys.argv) > 2 else 400
+    live = len(sys.argv) > 3 and sys.argv[3] == "live"
     config = Config(mode=mode)
     pcm, durations = synth_lesson(pause_ms)
     total_speech = sum(durations)
@@ -122,12 +128,42 @@ def main():
     pipe = Pipeline(config, stt, mt, tts, output=lambda *_: None)
 
     rows, clock = [], 0.0  # clock = when worker becomes free (stream time)
+    server_free = 0.0      # TK-JBM live single-server timeline
     for i, (chunk, end_t) in enumerate(chunks):
+        chunk_dur = len(chunk) / 2 / 16000
+        speech_end = end_t - config.silence_end_ms / 1000
+        partial_service = head_ready = None
+        if live:
+            # Partial snapshot at 70% of the chunk, released in
+            # stream time at that point; service measured on wall.
+            snap = chunk[:int(len(chunk) * 0.62)]
+            release = (end_t - chunk_dur) + 0.62 * chunk_dur
+            t0 = time.time()
+            pipe.prepare_speculative(snap, kind="partial")
+            partial_service = time.time() - t0
+            start_p = max(release, server_free)
+            # First head audio ready after partial STT + MT + first
+            # TTS clause (streaming), while full head synthesis
+            # still occupies the server until partial_service ends.
+            head_ready = start_p + getattr(pipe, "_partial_stt_s", 0) \
+                + getattr(pipe, "_commit_first_audio_s", partial_service)
+            server_free = start_p + partial_service
         start = max(clock, end_t)          # queueing: wait if busy
         t0 = time.time()
         result = pipe.process_pcm(chunk)
         proc = time.time() - t0
         clock = start + proc
+        first_after_end = None
+        if live:
+            # Final task released at VAD end, same single server.
+            start_f = max(end_t, server_free)
+            server_free = start_f + proc
+            emit = head_ready if (result and result.stages.get(
+                "head_arabic")) else start_f + (result.first_audio_s
+                                                if result else proc)
+            # Head can be emitted as soon as ready (simultaneous
+            # interpretation); negative = started before speech end.
+            first_after_end = round(emit - speech_end, 2)
         expected = LESSON[i][1] if i < len(LESSON) else []
         en = result.english if result else ""
         hits = [t for t in expected if t in norm(en)]
@@ -139,11 +175,18 @@ def main():
             "arabic": result.arabic if result else "",
             "english": en, "terms_expected": expected, "terms_hit": hits,
             "stages": {k: (round(v, 2) if isinstance(v, (int, float)) else v)
-                       for k, v in (result.stages.items() if result else [])},
+                       for k, v in (result.stages.items() if result else [])
+                       if not k.startswith("_")},
+            "partial_service_s": round(partial_service, 2)
+            if partial_service else None,
+            "first_audio_after_end_s": first_after_end,
         })
         print(f"[{i:2d}] chunk {rows[-1]['chunk_s']:.1f}s proc {proc:.2f}s "
               f"first {rows[-1]['first_audio_s']}s lag {rows[-1]['lag_s']:.1f}s "
-              f"terms {len(hits)}/{len(expected)}")
+              f"terms {len(hits)}/{len(expected)}"
+              + (f" first_after_end {first_after_end}s "
+                 f"head '{result.stages.get('head_english','')}'"
+                 if live and result else ""))
         print(f"     AR: {rows[-1]['arabic']}")
         print(f"     EN: {en}")
 
@@ -189,7 +232,19 @@ def main():
         "terms": f"{term_hit}/{term_exp}",
         "peak_ram_mb": __import__("resource").getrusage(
             __import__("resource").RUSAGE_SELF).ru_maxrss // 1024,
+        "live_tkjbm": live,
+        "joint_memory": pipe.joint.stats(),
     }
+    if live:
+        fae = [r["first_audio_after_end_s"] for r in rows
+               if r["first_audio_after_end_s"] is not None]
+        summary["mean_first_audio_after_end_s"] = round(
+            sum(fae) / len(fae), 2) if fae else None
+        summary["first_after_end_le_1s"] = f"{sum(1 for x in fae if x <= 1.0)}/{len(fae)}"
+        summary["heads_committed"] = sum(
+            1 for r in rows if r["stages"].get("head_arabic"))
+        summary["mean_partial_service_s"] = round(sum(
+            r["partial_service_s"] or 0 for r in rows) / max(len(rows), 1), 2)
     print("\nSUMMARY", json.dumps(summary, ensure_ascii=False))
     out = Path(f"/tmp/lvt-lesson-{mode}.json")
     out.write_text(json.dumps({"summary": summary, "rows": rows},

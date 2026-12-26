@@ -85,9 +85,10 @@ class MicRunner:
         last_partial = 0.0
         import time as _time
 
-        def run_speculative(snapshot):
+        def run_speculative(snapshot, kind="speculative"):
             try:
-                spec["arabic"] = self.pipeline.prepare_speculative(snapshot)
+                spec["arabic"] = self.pipeline.prepare_speculative(
+                    snapshot, kind=kind)
             except Exception as e:
                 self.on_event("warning", str(e))
 

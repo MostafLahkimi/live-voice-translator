@@ -65,7 +65,9 @@ class Config:
     # valley-split them mid-sentence (2026-12-26 lesson: 20 chunks/18
     # sentences + empty fragment). Whisper handles 12 s easily; valley
     # cut only beyond this, for truly continuous speech.
-    partial_interval_ms: int = 600        # partial STT while speaking
+    partial_interval_ms: int = 1500       # TK-JBM partial commit while speaking
+    # (tiny-STT service ~1.1 s measured; 600 ms polling queued stale
+    # snapshots and stole CPU from final STT on weak PCs)
     threads: int = field(default_factory=lambda: os.cpu_count() or 4)
     models_dir: Path = field(default_factory=lambda: ROOT / "models")
     sink_name: str = VIRTUAL_SINK

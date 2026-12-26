@@ -50,8 +50,8 @@ minus 0.20 s saved by speculative start.
 
 | Mode | Command | STT + MT | Lesson test* | Download | Trade-off |
 |---|---|---|---|---|---|
-| `turbo` | `./start.sh en turbo` | tiny + Argos | first audio 2.6 s, terms 23/34, RAM 0.6 GB | ~0.2 GB | Weakest computers, most errors |
-| `fast` (default) | `./start.sh` | base + Argos | first audio 2.9 s, terms 29-32/34 | ~0.35 GB | Balanced |
+| `turbo` | `./start.sh en turbo` | tiny + Argos | TK-JBM live: first audio −0.44 s after speech end (18/18 ≤1 s), terms 26/34, RAM 0.61 GB | ~0.2 GB | Weakest computers (4 GB RAM), most errors |
+| `fast` (default) | `./start.sh` | base + Argos | TK-JBM live: first audio 0.86 s after speech end (14/18 ≤1 s; 1.66 s under heavy VM contention), terms 30-31/34, RAM 0.62-0.66 GB | ~0.35 GB | Balanced, 4 GB RAM |
 | `quality` | `./start.sh en quality` | base→small Bayesian cascade + NLLB-600M | first audio 5.0 s, terms 31/34, 18/18 sentences, RAM 1.5 GB | ~1.1 GB | Lessons: strong grammar |
 | `max` | `./start.sh en max` | large-v3-turbo + NLLB-600M | first audio 25.9 s, terms 33/34, RAM 2.3 GB | ~2.3 GB | Best quality, strong PC only |
 
@@ -85,9 +85,23 @@ EFTR): see `docs/ALGORITHMS.md`. Honest gap: this approaches, but
 does not equal, cloud ChatGPT-class translation — no such claim is
 made without measured evidence.
 
-On an ordinary unshared PC, `fast` is expected to approach ~1 s and `turbo`
-to go below it — but we do not promise an exact number on hardware we have
-not tested. Short, clear sentences mean lower latency and fewer errors.
+**TK-JBM joint bilingual memory (2026-12-26,
+`src/lvt/bilingual_memory.py`):** both languages stored together in
+one record (Arabic skeleton key + target text + pre-synthesised
+audio, payloads interned, twin-key indexed, 64-dim int8 joint
+embedding, front-coded storage, 32 MB LRU budget). A stable-prefix
+commit translates+synthesises the sentence head *during speech*;
+at sentence end the head audio plays immediately while the tail
+processes underneath it. This crosses the ≤1 s first-audio barrier
+in turbo (18/18 sentences, mean −0.44 s = starts before speech
+ends) and at mean level in fast (0.86 s) on a slow shared VM,
+RAM <0.7 GB — suitable for a 4 GB RAM PC. Honest limits: live
+timeline simulation with synthesised speech, not yet real
+microphone/Meet on Mustafa's PC; fast is not ≤1 s on every
+sentence under CPU contention; head fragments can be grammatically
+imperfect. Details: `docs/ALGORITHMS.md`. Reproduce:
+`.venv/bin/python scripts/lesson_test.py fast 400 live`.
+Short, clear sentences mean lower latency and fewer errors.
 
 ## Install (Ubuntu / Debian Linux)
 

@@ -345,6 +345,11 @@ def build_engines(config, allow_fallbacks=True):
                     stt)
             except EngineUnavailable:
                 pass
+        # TK-JBM partials use the primary model itself: measured
+        # 2026-12-26, tiny-STT heads mistranslated badly ("We're
+        # schilling...") and a spoken head cannot be unsaid; base
+        # partial service still fits inside speaking time. Turbo
+        # keeps tiny for both (weakest PCs, consistent quality).
     except EngineUnavailable as e:
         if not allow_fallbacks:
             raise
@@ -410,6 +415,12 @@ def warm_up(stt, mt, tts):
         stt.transcribe(b"\x00\x00" * 16000, 16000)
     except Exception:
         pass
+    partial = getattr(getattr(stt, "primary", stt), "partial", None)
+    if partial is not None:
+        try:
+            partial.transcribe(b"\x00\x00" * 16000, 16000)
+        except Exception:
+            pass
     try:
         mt.translate("مرحبا")
     except Exception:
