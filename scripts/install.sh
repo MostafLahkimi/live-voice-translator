@@ -17,7 +17,13 @@ ROOT="$PWD"
 WANT="${1:-en}"
 
 echo "== 1/6 System packages (needs sudo) =="
-sudo apt-get update -qq
+# apt-get update is best-effort: a broken third-party repo (e.g. a
+# repository with no Release file) must not stop the install when the
+# other repos work and the packages below are already present.
+if ! sudo apt-get update -qq; then
+  echo "⚠ apt-get update reported errors (a third-party repository may be broken)."
+  echo "  Continuing anyway — installing packages from the working repositories."
+fi
 sudo apt-get install -y python3 python3-venv python3-tk pulseaudio-utils espeak-ng ffmpeg
 
 echo "== 2/6 Python environment =="
