@@ -190,3 +190,51 @@ embeddings, subword fallback) are established; the orbit-closure
 selection + exact-row joint storage + decomposition composition is
 designed and measured here. No world-first claim.
 Reproduce: `.venv/bin/python scripts/prune_nllb.py [horizon]`
+
+## QMS — Quantum-inspired Matrix-product Storage (`src/lvt/quantum_storage.py`, 2026-12-26 part 3)
+Mustafa's idea: think quantum-mechanically — make quantum-style
+computation possible on ordinary computers. The classical shadow of
+quantum mechanics is the tensor network: a many-qubit state is stored
+as a matrix product state (MPS) when entanglement is limited, bond
+dimension chi capping entanglement entropy S <= log2(chi). Applied to
+a weight matrix: paired bit-interleaved tensorisation of row/column
+indices, TT-SVD (= Schmidt decompositions across cuts, randomised
+SVD), int8-quantised MPS cores O(d·phys·chi²) instead of O(m·n),
+contracted back to dense int8 on install for CTranslate2.
+
+**Measured verdict — the body is maximally entangled.** Representative
+NLLB body matrices (132 total, 352 MB of the OCJS 446 MB): Schmidt
+spectra are flat, entanglement entropy saturates log2(chi) at every
+cut, and MPS truncation is destructive: 1024×1024 attention at
+chi=32 stores 74 KB (ratio 0.072) with relative error 0.95; chi=64
+ratio 0.27, error 0.84. FFN 4096×1024 chi=64 ratio 0.079, error
+0.94. Plain low-rank SVD is equally flat (rank 128/1024: error
+0.78). Trained transformer weights are random-matrix-like across
+index-bit cuts; there is no low-entanglement structure to exploit.
+Synthetic smooth matrices compress exactly as theory predicts
+(unit-tested), so the method is sound — the weights are the obstacle.
+Physics limit, plainly: classical tensor-network simulation cost is
+exponential in entanglement (chi ~ 2^S); this is not a quantum
+computer, no quantum speedup is claimed, and no storage magic exists
+below the Shannon floor (body code entropy 7.36 bits/weight).
+
+**Entanglement-guided fallback (the usable win):** when spectra are
+flat, QMS falls back to sub-byte requantisation + bit-packing,
+reconstructed to ordinary int8 at install (CT2 stores reciprocal
+per-row scale: float = code/weight_scale — measured, a sign error
+here destroys output). Lesson test, raw NLLB ar→en, 18 sentences,
+beam 1, slow shared CPU (`scripts/quantum_storage_test.py`):
+| variant | stored model.bin | terms | s/sentence |
+|---|---|---|---|
+| OCJS baseline | 446 MB | 27/34 | 1.38 |
+| QMS int5 | **281 MB** | 26/34 | 1.40 |
+| QMS int4 | **226 MB** | 25/34 | 1.47 |
+Runtime RAM/latency unchanged after reconstruction (~1.0 GB peak for
+the baseline process; variant peaks in the script are cumulative).
+Mean per-matrix relative error int5 0.060, int4 0.129. Tokenizer
+files (+5.5 MB) excluded from stored size. Ingredients (MPS/TT-SVD,
+randomised SVD, sub-byte quantisation) are established; the
+entanglement-measured selection between them for this system is our
+composition. No world-first claim. Next honest step for smaller:
+distillation/retraining into a genuinely smaller model, not storage
+tricks on random-like weights.
