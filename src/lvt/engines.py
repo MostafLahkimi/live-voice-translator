@@ -189,12 +189,25 @@ class NLLBMT:
         self.src_code = _NLLB_CODES[source]
         self.tgt_code = _NLLB_CODES[target]
         self.beam_size = beam_size
+        # OCJS-pruned variant: kept-vocab set for decomposition
+        # fallback (rare input tokens split into kept subword atoms
+        # instead of becoming <unk>). Full model needs no fallback.
+        self._kept = None
+        vocab_file = base / "shared_vocabulary.txt"
+        if "ocjs" in variant and vocab_file.exists():
+            self._kept = set(vocab_file.read_text(
+                encoding="utf-8").split("\n"))
 
     def translate(self, text: str) -> str:
         text = text.strip()
         if not text:
             return ""
-        tokens = [self.src_code] + self._sp.encode(text, out_type=str) + ["</s>"]
+        pieces = self._sp.encode(text, out_type=str)
+        if self._kept is not None:
+            from .storage import decompose
+            pieces = [p for tok in pieces
+                      for p in (decompose(tok, self._kept) or [tok])]
+        tokens = [self.src_code] + pieces + ["</s>"]
         out = self._translator.translate_batch(
             [tokens], target_prefix=[[self.tgt_code]],
             beam_size=self.beam_size, max_decoding_length=256)
@@ -361,9 +374,16 @@ def build_engines(config, allow_fallbacks=True):
             # Direct ar->en / ar->fr, no pivot. Missing model ->
             # Argos fallback with warning, never a dead app.
             try:
+                # OCJS-pruned NLLB (446 MB, ar/en/fr orbit) preferred
+                # for weak devices; full 623 MB model if present only.
+                from pathlib import Path as _P
+                variant = ("nllb-600m-ocjs" if (_P(config.models_dir)
+                           / "nllb-600m-ocjs" / "model.bin").exists()
+                           else "nllb-600m-int8")
                 mt = NLLBMT(config.models_dir, config.source_lang,
                             config.target_lang, config.threads,
-                            beam_size=mode_cfg.get("beam", 4))
+                            beam_size=mode_cfg.get("beam", 4),
+                            variant=variant)
             except EngineUnavailable as e:
                 warnings.append(f"NLLB unavailable, Argos fallback: {e}")
                 if config.target_lang == "fr":

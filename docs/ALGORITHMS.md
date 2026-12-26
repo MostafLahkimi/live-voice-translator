@@ -131,3 +131,62 @@ crosses ≤1 s consistently here at lower term accuracy. Ingredients
 established; the joint bilingual record + twin keys + commit
 horizon combination is designed and measured here. No world-first
 claim. Reproduce: `.venv/bin/python scripts/lesson_test.py fast 400 live`
+
+## OCJS — Orbit-Closed Joint Storage (`src/lvt/storage.py`, 2026-12-26 part 2)
+Goal: large-model quality on small/weak devices (Mustafa's 4 GB RAM
+PC; beyond that, AI on tiny devices). Mathematics searched and
+measured: quantisation (already int8), low-rank SVD, tensor
+decomposition, sparse coding, product quantisation, weight sharing,
+distillation caches.
+- **Measured rejection of low-rank**: FFN weight (4096x1024) singular
+  spectrum is flat — rank 128 keeps 40% of Frobenius energy, rank 512
+  only 79% at 0.625x storage. SVD/PQ/sparse perturb every weight;
+  the runtime (CTranslate2) has no int4/PQ kernel anyway.
+- **The waste is vocabulary, not depth**: NLLB-600M int8 is 623 MB;
+  its tied embedding (encoder = decoder = projection, one shared
+  matrix) is 256,206 x 1024 int8 = 262 MB (42%) for 200 languages.
+  We need Arabic -> English/French.
+- **Orbit closure selection**: keep token iff (a) script closure —
+  every alphabetic char Arabic or in en/fr/Greek-science alphabet
+  (outside-orbit tokens can never arise from ar/en/fr text nor need
+  generating); (b) rank horizon — vocab index < 140,000 (frequency
+  ordered), or Arabic-script (all kept, source side), or length <= 2
+  subword atoms; (c) corpus closure — every token SPM emits for our
+  651 glossary terms (ar/en/fr); (d) specials + arb_Arab/eng_Latn/
+  fra_Latn. Result: 83,982 tokens.
+- **Exact-row joint storage**: kept embedding rows and per-row int8
+  scales copied bit-identically; all other variables untouched.
+  On the kept subspace the pruned model is the large model, with
+  zero approximation error. Decoder softmax shrinks O(256206*d) ->
+  O(83982*d) per token: storage and latency fall together.
+- **Decomposition fallback**: rare input tokens outside the orbit
+  split greedily into kept subword atoms (closure guaranteed: every
+  alphabet character is kept), never <unk>.
+- **Pitfall measured**: Python `str.splitlines()` splits on unicode
+  whitespace inside tokens, shifting vocab indices and silently
+  misaligning language-token rows (output flipped to Esperanto).
+  Vocabulary must be read with `split("\n")` only.
+Measured (18-sentence Arabic physics lesson, text MT, slow shared VM):
+| variant | model.bin | vocab | terms | s/sentence | peak RSS |
+|---|---|---|---|---|---|
+| full NLLB int8 | 622.6 MB | 256,206 | 34/34 | 2.51 | 719 MB |
+| OCJS script-only | 499.4 MB | 136,360 | 34/34 (output identical) | 1.81 | 602 MB |
+| OCJS horizon 140k (default) | 445.5 MB | 83,982 | 34/34 | 1.71 | 547 MB |
+| OCJS horizon 100k | 426.0 MB | 64,927 | 33/34 | 1.57 | 526 MB |
+| OCJS horizon 60k | 406.5 MB | 45,984 | 32/34 | 2.27* | 551 MB |
+*VM contention varies run to run; size/RSS/terms are the solid axes.
+Quality mode now prefers `models/nllb-600m-ocjs` (installer prunes
+after download and removes the full model; LVT_KEEP_FULL_NLLB=1 keeps
+it). Total quality stack on disk: Whisper base+small cascade +
+OCJS NLLB 446 MB + Piper voice — fits a 4 GB RAM PC with RAM to
+spare (MT peak RSS 547 MB measured). Honest limits: download is
+still the full 623 MB once (pruning is local; a pre-pruned download
+would need hosting + CC-BY-NC redistribution care); rare-word
+generation beyond the orbit composes from subwords and can loop
+(horizon 60k "Well, well..." — why 140k is default); body weights
+(360 MB int8 transformer) remain — int4/PQ would need a runtime
+kernel CTranslate2 does not have. Ingredients (vocab pruning, tied
+embeddings, subword fallback) are established; the orbit-closure
+selection + exact-row joint storage + decomposition composition is
+designed and measured here. No world-first claim.
+Reproduce: `.venv/bin/python scripts/prune_nllb.py [horizon]`

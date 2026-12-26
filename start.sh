@@ -3,7 +3,7 @@
 #   ./start.sh            English, fast mode (light, weak computers)
 #   ./start.sh fr         French
 #   ./start.sh en turbo   fastest, weakest computers
-#   ./start.sh en quality Whisper small + NLLB (lessons, ~1.1 GB extra)
+#   ./start.sh en quality Whisper small + NLLB OCJS-pruned 446 MB (lessons, weak-PC friendly)
 #   ./start.sh en max     Whisper large-v3-turbo + NLLB (best, ~2.3 GB)
 set -euo pipefail
 cd "$(dirname "$0")"

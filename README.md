@@ -107,7 +107,7 @@ first translated audio.
 |---|---|---|---|---|---|---|
 | **`turbo`** | `./start.sh en turbo` | Whisper tiny + Argos | **−0.44 s** (starts before you finish) · 18/18 ≤ 1 s | 26/34 | 0.61 GB | ~0.2 GB |
 | **`fast`** ⭐ default | `./start.sh` | Whisper base + Argos | **0.86 s** mean · 14/18 ≤ 1 s | 30–31/34 | 0.62–0.66 GB | ~0.35 GB |
-| **`quality`** | `./start.sh en quality` | Whisper base→small cascade + NLLB-600M | 5.0 s · 18/18 sentences, 0 dropped | 31/34 | ~1.5 GB | ~1.1 GB |
+| **`quality`** | `./start.sh en quality` | Whisper base→small cascade + NLLB-600M OCJS-pruned (446 MB) | 5.0 s · 18/18 sentences, 0 dropped | 31/34 | ~1.3 GB | ~0.9 GB on disk after pruning |
 | **`max`** | `./start.sh en max` | Whisper large-v3-turbo + NLLB-600M | 25.9 s | 33/34 | ~2.3 GB | ~2.3 GB |
 
 - `turbo`/`fast` are for **weak computers and live conversation**.
@@ -118,6 +118,9 @@ first translated audio.
 - Honest note: under heavy CPU contention `fast` measured 1.66 s mean
   instead of 0.86 s. Numbers are from synthesised speech; your clear human
   voice may do better, but that is not measured yet.
+- **OCJS storage**: quality/max NLLB is orbit-pruned locally to the
+  Arabic/English/French subspace (256k → 84k tokens, 623 → 446 MB,
+  lesson terms 34/34, exact kept rows — see docs/ALGORITHMS.md).
 - NLLB-200 models are CC-BY-NC: personal/open use is fine; do not sell
   the model itself.
 

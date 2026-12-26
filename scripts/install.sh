@@ -63,7 +63,7 @@ case "$WANT" in incoming|all) VOICES="$VOICES ar_JO-kareem-medium" ;; esac
 
 echo "== 5/6 Whisper + NLLB models =="
 case "$WANT" in quality|max)
-  if [ ! -f models/nllb-600m-int8/model.bin ]; then
+  if [ ! -f models/nllb-600m-int8/model.bin ] && [ ! -f models/nllb-600m-ocjs/model.bin ]; then
     echo "Downloading NLLB-200 distilled 600M int8 (~623 MB, CC-BY-NC)..."
     mkdir -p models/nllb-600m-int8
     for f in config.json model.bin sentencepiece.bpe.model shared_vocabulary.txt special_tokens_map.json tokenizer_config.json; do
@@ -72,6 +72,16 @@ case "$WANT" in quality|max)
     done
   fi
   echo "NLLB ready: models/nllb-600m-int8"
+  # OCJS orbit pruning: ar/en/fr exact subspace, 623 -> 446 MB,
+  # lesson terms 34/34 measured. Full model removed to save disk
+  # on weak devices (set LVT_KEEP_FULL_NLLB=1 to keep it).
+  if [ ! -f models/nllb-600m-ocjs/model.bin ] && [ -f models/nllb-600m-int8/model.bin ]; then
+    .venv/bin/python scripts/prune_nllb.py
+  fi
+  if [ -z "${LVT_KEEP_FULL_NLLB:-}" ] && [ -f models/nllb-600m-ocjs/model.bin ]; then
+    rm -rf models/nllb-600m-int8
+    echo "OCJS NLLB ready: models/nllb-600m-ocjs (full model removed)"
+  fi
   ;;
 esac
 WANT="$WANT" .venv/bin/python - <<'PYEOF'
