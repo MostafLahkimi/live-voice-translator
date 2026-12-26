@@ -49,8 +49,8 @@ class SentenceChunker:
     """
 
     def __init__(self, sample_rate=16000, threshold_db=-38.0,
-                 silence_end_ms=350, min_sentence_ms=300, max_sentence_ms=7000,
-                 speculate_after_ms=150):
+                 silence_end_ms=350, min_sentence_ms=300, max_sentence_ms=12000,
+                 speculate_after_ms=150, preroll_ms=240):
         self.rate = sample_rate
         self.threshold = threshold_db
         self.silence_end = silence_end_ms
@@ -62,6 +62,13 @@ class SentenceChunker:
         self.speculate_after_ms = speculate_after_ms
         self._speculated = False
         self.speculate_snapshot = None
+        # Seamless (2026-12-26): pre-roll ring so the first phoneme is
+        # never clipped by VAD onset, and a pending fragment buffer so
+        # sub-minimum speech is merged into the next sentence instead
+        # of silently dropped.
+        self.preroll_ms = preroll_ms
+        self._preroll = bytearray()
+        self._pending_fragment = bytearray()
 
     @property
     def speaking(self):
@@ -80,6 +87,10 @@ class SentenceChunker:
         done = []
         frame_ms = (len(pcm16) / 2) / self.rate * 1000.0
         loud = rms_db(pcm16) > self.threshold
+        if loud and not self._speaking:
+            # sentence onset: prepend pre-roll + any rescued fragment
+            self._buf = bytearray(self._pending_fragment) + bytearray(self._preroll)
+            self._pending_fragment = bytearray()
         if loud:
             self._speaking = True
             self._silence_ms = 0.0
@@ -97,9 +108,13 @@ class SentenceChunker:
                 self._speculated = True
                 self.speculate_snapshot = bytes(self._buf)
             if self._silence_ms >= self.silence_end:
-                done.append(bytes(self._buf))
+                chunk = bytes(self._buf)
                 self._reset()
-                return done
+                if (len(chunk) / 2) / self.rate * 1000.0 >= self.min_ms:
+                    return [chunk]
+                # fragment rescue: keep it, merge with next sentence
+                self._pending_fragment = bytearray(chunk)
+                return []
         if self._speaking:
             dur_ms = (len(self._buf) / 2) / self.rate * 1000.0
             if dur_ms >= self.max_ms:
@@ -109,11 +124,25 @@ class SentenceChunker:
                 # quietest 90 ms window in the last 2.5 s and keep the
                 # remainder as the start of the next sentence.
                 cut = self._valley_cut()
-                done.append(bytes(self._buf[:cut]))
-                self._buf = self._buf[cut:]
-                self._silence_ms = 0.0
-                self._speculated = False
-                self.speculate_snapshot = None
+                remainder = bytes(self._buf[cut:])
+                # If the remainder is essentially silence, it is not a
+                # new sentence (lesson test: 0.5 s empty fragment chunk
+                # wasted a full STT pass and broke sentence counting).
+                if rms_db(remainder) <= self.threshold:
+                    done.append(bytes(self._buf))
+                    self._reset()
+                else:
+                    done.append(bytes(self._buf[:cut]))
+                    self._buf = bytearray(remainder)
+                    self._silence_ms = 0.0
+                    self._speculated = False
+                    self.speculate_snapshot = None
+        # maintain pre-roll ring while not speaking
+        if not self._speaking:
+            self._preroll += pcm16
+            keep = int(self.rate * self.preroll_ms / 1000) * 2
+            if len(self._preroll) > keep:
+                self._preroll = self._preroll[-keep:]
         return [c for c in done
                 if (len(c) / 2) / self.rate * 1000.0 >= self.min_ms]
 
@@ -136,6 +165,14 @@ class SentenceChunker:
             chunk = bytes(self._buf)
             self._reset()
             if (len(chunk) / 2) / self.rate * 1000.0 >= self.min_ms:
+                return [chunk]
+            self._pending_fragment = bytearray(chunk)
+        if self._pending_fragment:
+            # never drop rescued speech at end of stream
+            chunk = bytes(self._pending_fragment)
+            self._pending_fragment = bytearray()
+            self._reset()
+            if rms_db(chunk) > self.threshold:
                 return [chunk]
         self._reset()
         return []

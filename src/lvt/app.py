@@ -40,10 +40,25 @@ class MicRunner:
         self._worker.start()
 
     def _work(self):
+        held = None            # rescued fragment audio awaiting merge
         while not self._stop.is_set():
             try:
                 sentence, reuse = self._queue.get(timeout=0.5)
             except Exception:
+                if held is not None:
+                    # no continuation arrived: speak the fragment rather
+                    # than dropping his words (exactly-once ledger)
+                    sentence, reuse, held = held, None, None
+                else:
+                    continue
+            dur = len(sentence) / 2 / self.config.sample_rate
+            if held is not None:
+                sentence = held + sentence
+                held = None
+                reuse = None
+                self.pipeline.ledger.merged_fragments += 1
+            elif self.pipeline.ledger.is_fragment_audio(dur) and reuse is None:
+                held = sentence      # wait briefly for its continuation
                 continue
             self.on_event("status", "Translating… / جارٍ الترجمة")
             try:
@@ -83,7 +98,7 @@ class MicRunner:
             sentences = chunker.feed(frame)
             # Speculative STT at 150 ms quiet: overlaps silence wait.
             snap = chunker.speculate_snapshot
-            if snap and self._queue.empty() and (spec["thread"] is None or not spec["thread"].is_alive()):
+            if snap and self._queue.empty() and self.pipeline.controller.rho < 0.85 and (spec["thread"] is None or not spec["thread"].is_alive()):
                 spec["snapshot_len"] = len(snap)
                 spec["arabic"] = None
                 spec["thread"] = threading.Thread(
@@ -93,6 +108,7 @@ class MicRunner:
             # Partial STT while speaking: live transcript + warm cache.
             now = _time.time()
             if (chunker.speaking and not sentences and self._queue.empty()
+                    and self.pipeline.controller.rho < 0.85
                     and now - last_partial > self.config.partial_interval_ms / 1000
                     and (spec["thread"] is None or not spec["thread"].is_alive())):
                 snapshot = chunker.snapshot()

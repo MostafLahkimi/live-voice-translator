@@ -156,7 +156,28 @@ def main():
     en_all = norm(" ".join(r["english"] for r in rows))
     term_exp = sum(expected_all.values())
     term_hit = sum(min(c, en_all.count(t)) for t, c in expected_all.items())
+    # Listener timeline (Lindley recursion, seamless.py): when each
+    # English sentence actually starts being heard and the audible
+    # gap before it. Ready time = stream end of Arabic + queue wait
+    # + first-audio processing; spoken duration from pipeline stages.
+    from lvt.seamless import listener_timeline
+    ready, spoken = [], []
+    clock2 = 0.0
+    for r in rows:
+        if not r["english"]:
+            continue
+        start = max(clock2, r["end_t"])
+        ready.append(start + (r["first_audio_s"] or r["proc_s"]))
+        spoken.append(r["stages"].get("spoken_s", 0) or 0)
+        clock2 = start + r["proc_s"]
+    _, gaps = listener_timeline(ready, spoken)
     summary = {
+        "empty_chunks": sum(1 for r in rows if not r["english"]),
+        "listener_gaps_s": [round(g, 2) for g in gaps],
+        "mean_gap_s": round(sum(gaps) / len(gaps), 2) if gaps else None,
+        "max_gap_s": round(max(gaps), 2) if gaps else None,
+        "gaps_over_1s": sum(1 for g in gaps if g > 1.0),
+        "spoken_total_s": round(sum(spoken), 1),
         "mode": mode, "pause_ms": pause_ms, "sentences": len(LESSON),
         "speech_s": round(total_speech, 1), "chunks": n,
         "dropped_or_merged": len(LESSON) - n,

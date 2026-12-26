@@ -235,28 +235,11 @@ _CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|(?<=,)\s+(?=(?:and|but|so|because)\
 
 
 def split_clauses(text: str, max_words=9):
-    """Split English into speakable clauses so the first audio can start
-    after synthesising only the first clause, not the whole sentence.
-    Lesson test: MT output often has no punctuation, so first-audio
-    equalled total time; long clauses are therefore also split at
-    conjunctions/prepositions, else by word count."""
-    parts = [p.strip() for p in _CLAUSE_SPLIT.split(text.strip()) if p.strip()]
-    out = []
-    for part in parts or [text.strip()]:
-        words = part.split()
-        while len(words) > max_words:
-            cut = max_words
-            for i in range(min(len(words) - 1, max_words + 3), 3, -1):
-                if words[i].strip(",").lower() in (
-                        "and", "but", "so", "because", "which", "that",
-                        "with", "from", "into", "between", "when"):
-                    cut = i
-                    break
-            out.append(" ".join(words[:cut]))
-            words = words[cut:]
-        if words:
-            out.append(" ".join(words))
-    return out or [text.strip()]
+    """Backward-compatible wrapper: tapered clause scheduling
+    (seamless.py) — short first clause for fast first-audio, growing
+    budgets for natural prosody and fewer audible joins."""
+    from .seamless import tapered_clauses
+    return tapered_clauses(text) or [text.strip()]
 
 
 class PiperTTS:
@@ -274,12 +257,31 @@ class PiperTTS:
                 "piper-tts not installed — run scripts/install.sh") from e
         self._voice = PiperVoice.load(str(self.voice_path))
         self.sample_rate = self._voice.config.sample_rate
+        self.length_scale = 1.0     # >1 slower/clearer (seamless pace)
+
+    def set_length_scale(self, scale):
+        self.length_scale = max(0.85, min(1.5, float(scale)))
+
+    def stream_clause_pcm(self, text: str):
+        """Yield (pcm, rate, boundary) per clause: boundary is
+        'clause' or 'sentence' (last clause) for prosody joining."""
+        clauses = split_clauses(text)
+        for i, clause in enumerate(clauses):
+            try:
+                from piper_tts.config import SynthesisConfig
+                cfg = SynthesisConfig(length_scale=self.length_scale,
+                                      sentence_silence=0.05)
+                chunks = self._voice.synthesize(clause, syn_config=cfg)
+            except Exception:
+                chunks = self._voice.synthesize(clause)
+            pcm = b"".join(c.audio_int16_bytes for c in chunks)
+            yield pcm, self.sample_rate, \
+                ("sentence" if i == len(clauses) - 1 else "clause")
 
     def stream_pcm(self, text: str):
         """Yield (pcm16_bytes, sample_rate) per clause as soon as ready."""
-        for clause in split_clauses(text):
-            for chunk in self._voice.synthesize(clause):
-                yield chunk.audio_int16_bytes, chunk.sample_rate
+        for pcm, rate, _ in self.stream_clause_pcm(text):
+            yield pcm, rate
 
     def synthesize(self, text: str, out_wav) -> Path:
         import wave

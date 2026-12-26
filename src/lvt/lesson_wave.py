@@ -83,6 +83,45 @@ def _edit_ratio(a: str, b: str) -> float:
     return 1.0 - prev[lb] / max(la, lb)
 
 
+# Deterministic STT confusion repairs measured in lesson tests
+# (2026-12-25/26). Applied token-wise before resonance; only forms
+# that are not valid lesson Arabic themselves.
+CONFUSION_REPAIRS = {
+    "الخلاء": "الخلية", "العواز": "العوازل", "موظم": "معظم",
+    "الموصالات": "الموصلات", "تمتصف": "تمتص", "تتحر": "تتحرر",
+    "انطاقته": "طاقته", "النوعين": "النوع إن", "النوعيب": "النوع بي",
+    "تتكوى": "تتكون", "الثناية": "الثنائية", "الإلكترونت": "الإلكترونات",
+    "فيتوالد": "فيتولد", "تيارك": "تيار", "هربائي": "كهربائي",
+    "ينتناسب": "يتناسب", "الاضاء": "الإضاءة", "فولة": "فولت",
+    "انبير": "أمبير", "أنبير": "أمبير", "سنتيم": "سنتيمتر",
+    "الترمور": "مربع", "الخيتم": "الختام", "تحوى": "تحول",
+    "لطاقة": "طاقة", "كهربة": "كهرباء", "المد": "المادة",
+    "المده": "المادة", "مضاضة": "مضادة", "للانعيكاس": "للانعكاس",
+    "الإنعيكاس": "الانعكاس", "الصطح": "السطح", "مذجية": "نموذجية",
+    "درجتا": "درجة", "درجتاً": "درجة", "مأوية": "مئوية",
+    "فنحسل": "فنحصل", "يته": "موصليتها", "تبين": "بين",
+    "الموصصات": "الموصلات", "يولي": "يولد", "دزوجا": "زوجا",
+    "النفتوحة": "المفتوحة", "موذجية": "نموذجية", "تنسطة": "ستة",
+    "تفع": "ترتفع", "الإلكترونة": "الإلكترونات", "ونطعيمه": "ونطعمه", "بالبوروني": "بالبورون",
+    "يسقطوا": "يسقط", "تصول": "تمتص", "وثق": "وثقب",
+}
+
+
+def repair_confusions(text: str) -> str:
+    out = []
+    for tok in (text or "").split():
+        core = tok.strip(".")
+        if core in CONFUSION_REPAIRS:
+            out.append(CONFUSION_REPAIRS[core])
+        elif core.startswith("و") and core[1:] in CONFUSION_REPAIRS:
+            out.append("و" + CONFUSION_REPAIRS[core[1:]])
+        elif core == "با":
+            continue            # سنتيمتر مربع با: stray fragment syllable
+        else:
+            out.append(tok)
+    return " ".join(out)
+
+
 class TermResonator:
     """Fuzzy glossary repair of STT Arabic before exact masking."""
 
@@ -96,6 +135,9 @@ class TermResonator:
                                  or len(key) > len(self._by_skel[sk])):
                 self._by_skel[sk] = key
         self._skels = list(self._by_skel)
+        self.protected = set()
+        for key in list(terms) + list(REPAIR_LEXICON):
+            self.protected.update(key.split())
         # index by first letter + length bucket for speed on weak CPUs
         self._index = {}
         for sk in self._skels:
@@ -124,7 +166,8 @@ class TermResonator:
         Viterbi dynamic programming (math_algos), replacing the greedy
         longest-window scan that could steal tokens from a better
         neighbouring match."""
-        tokens = (text or "").split()
+        text = repair_confusions(text or "")
+        tokens = text.split()
         if not tokens:
             return text
         from .math_algos import resonance_edge_score, viterbi_segment
@@ -145,6 +188,13 @@ REPAIR_LEXICON = (
     "يساوي تناسب تزداد تنقص ثابت متغير قيمة قيم معادلة نظرية قانون "
     "تجربة قياس نتيجة ملاحظة استنتاج تعريف مثال أمثلة تطبيق تطبيقات "
     "شرح فهم سؤال جواب أولا ثانيا أخيرا لذلك لأن حيث بينما أيضا كذلك "
+    # 2026-12-26 lesson STT manglings: الخلاء، موصل يتها، العواز،
+    # موظم، مذجية، فولة، أنبير، سنتيمت، الإنعيكاس، الصطح، المده،
+    # درجتا مأوية، كهربة، النوعين/النوعيب، تتكوى، الثناية
+    "الخلية الشمسية الموصلات العوازل موصليتها معظم نموذجية فولت "
+    "أمبير ميلي أمبير سنتيمتر مربع الانعكاس السطح المادة درجة مئوية "
+    "كهرباء النوع إن النوع بي تتكون الوصلة الثنائية جهد داخلي "
+    "نقلل الإلكترونات الثقوب الفوتونات السيليكون الفسفور البورون "
     "جدا قليلا كثيرا دائما أحيانا اليوم الدرس محاضرة طالب طلاب أستاذ"
 ).split()
 

@@ -89,6 +89,8 @@ def resonance_edge_score(resonator, tokens):
         else:
             keep = None               # multi-token keep = sum of singles
         window = " ".join(tokens[i:j])
+        if n == 1 and window in getattr(resonator, "protected", ()):
+            return (0.0, None)   # already a known word: never rewrite
         sk = skeleton(window)
         cand, score = resonator._best(sk)
         if sk in resonator._by_skel:

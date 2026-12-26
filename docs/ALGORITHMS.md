@@ -63,3 +63,21 @@ Argos keeps placeholders, which it handles intact.
 
 NLLB-200 is CC-BY-NC: personal/open use fine; do not sell the
 model itself. Measured numbers live in README.md / README.ar.md.
+
+## Seamless layer (`src/lvt/seamless.py`, 2026-12-26)
+- **Lindley listener timeline**: playback start
+  `P_n = max(R_n, P_{n-1}+D_{n-1}+pause)`; audible gap is the
+  objective. Pause control law shrinks 220→70 ms as backlog grows.
+- **Equal-power crossfade** (cos²+sin²=1) + silence trim + clamped
+  RMS normalisation at clause joins: no loudness dips/jumps, no
+  stacked Piper silence.
+- **Tapered clause scheduling**: budgets 6,10,16,24,36 words —
+  fast first audio, O(log n) joins, natural later prosody.
+- **Adaptive pace**: TTS length_scale targets ~82% of the Arabic
+  sentence duration (clamped), filling listener gaps.
+- **Exactly-once ledger + fragment rescue + pre-roll VAD + 12 s
+  cap**: no dropped, duplicated, clipped or mid-sentence-split
+  speech. Async playback queue so paplay blocking never stalls STT.
+- Measured quality lesson: 18/18 sentences, 0 empty, first-audio
+  5.0 s mean, max lag 7.4 s, terms 31/34, mean listener gap 2.8 s
+  on slow shared CPU. Gaps remain; no world-first/number-one claim.

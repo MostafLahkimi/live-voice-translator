@@ -52,7 +52,7 @@ minus 0.20 s saved by speculative start.
 |---|---|---|---|---|---|
 | `turbo` | `./start.sh en turbo` | tiny + Argos | first audio 2.6 s, terms 23/34, RAM 0.6 GB | ~0.2 GB | Weakest computers, most errors |
 | `fast` (default) | `./start.sh` | base + Argos | first audio 2.9 s, terms 29-32/34 | ~0.35 GB | Balanced |
-| `quality` | `./start.sh en quality` | base→small Bayesian cascade + NLLB-600M | first audio 6.5 s, terms 32/34, RAM 1.7 GB | ~1.1 GB | Lessons: strong grammar |
+| `quality` | `./start.sh en quality` | base→small Bayesian cascade + NLLB-600M | first audio 5.0 s, terms 31/34, 18/18 sentences, RAM 1.5 GB | ~1.1 GB | Lessons: strong grammar |
 | `max` | `./start.sh en max` | large-v3-turbo + NLLB-600M | first audio 25.9 s, terms 33/34, RAM 2.3 GB | ~2.3 GB | Best quality, strong PC only |
 
 \* Continuous 18-sentence Arabic physics lesson (synthesised speech,
@@ -62,6 +62,23 @@ weak hardware; it is for conferences with pauses / strong PCs.
 Install quality/max models once: `./scripts/install.sh quality|max`.
 NLLB-200 is CC-BY-NC (personal/open use; do not sell the model).
 French in quality/max is direct Arabic→French (no pivot).
+**Seamless continuous speech (2026-12-26, `src/lvt/seamless.py`):**
+pre-roll VAD (first phoneme never clipped), 12 s sentence cap (lesson
+sentences no longer valley-split mid-sentence), fragment rescue
+(short chunks merged, never dropped), exactly-once ledger (no
+duplicate sentences), tapered clause scheduling (short first clause,
+growing budgets), prosody joiner (silence trim + RMS normalisation +
+equal-power crossfade + controlled pauses), adaptive TTS pace toward
+the Arabic sentence duration, async playback thread (playback never
+stalls next-sentence recognition), and the M/G/1 controller now
+actuates beam/pause shedding. Quality lesson re-test: **18/18
+sentences, 0 empty chunks** (was 20 chunks incl. 1 empty), mean
+first-audio 5.0 s, max backlog lag 7.4 s, terms 31/34, listener gaps
+mean 2.8 s — gaps remain because spoken English (100 s) is shorter
+than the Arabic (139 s) and processing adds ~5.6 s/sentence on this
+slow shared CPU; a normal PC is faster. Not yet gap-free, and not
+claimed world-number-one: that needs real-microphone/Meet testing on
+Mustafa's PC and his voice sample.
 Math-grounded algorithms (Viterbi DP term segmentation, Bayesian
 confidence cascade, M/G/1 queueing controller, entropy echo score,
 EFTR): see `docs/ALGORITHMS.md`. Honest gap: this approaches, but

@@ -48,21 +48,42 @@ class Pipeline:
         # M/G/1 queueing controller (math_algos): tracks utilisation
         # rho=lambda*E[S]; rho->1 is the lesson backlog explosion.
         from .math_algos import QueueController
+        from .seamless import PlaybackQueue, ProsodyJoiner, SentenceLedger
         self.controller = QueueController()
+        self.ledger = SentenceLedger()
+        self._joiner = None          # created at TTS rate on first use
+        self._playback = None        # async queue for virtual/local
+        self._PlaybackQueue = PlaybackQueue
+        self._ProsodyJoiner = ProsodyJoiner
+        self._base_beam = getattr(mt, "beam_size", None)
 
     # ------------------------------------------------------------ audio out
     def _emit_audio(self, pcm, rate):
+        """Emit prosody-joined PCM. Virtual/local playback runs on a
+        dedicated thread (PlaybackQueue): paplay writes can block for
+        the spoken duration and must never stall next-sentence STT —
+        a measured source of audible gaps in continuous lessons."""
+        if not pcm:
+            return
         if callable(self.output):
             self.output(pcm, rate)
         elif self.output in ("virtual", "local"):
-            if self._player is None:
+            if self._playback is None:
                 sink = self.config.sink_name if self.output == "virtual" else None
                 self._player = audio.StreamingPlayer(
                     sample_rate=getattr(self.tts, "sample_rate", 16000),
                     sink_name=sink)
-            self._player.write(pcm, rate)
+                self._playback = self._PlaybackQueue(self._player.write)
+            self._playback.put(pcm, rate)
+
+    @property
+    def playback_backlog_s(self):
+        return self._playback.backlog_s if self._playback else 0.0
 
     def close(self):
+        if self._playback:
+            self._playback.close()
+            self._playback = None
         if self._player:
             self._player.close()
             self._player = None
@@ -113,12 +134,30 @@ class Pipeline:
             cache_hit = arabic in self._cache
         if not arabic:
             return None
+        if not self.ledger.accept(arabic):
+            return None          # speculative/final duplicate: speak once
         self.on_event("arabic", arabic)
+        stages["arabic_s"] = round(len(pcm16) / 2 / self.config.sample_rate, 2) \
+            if pcm16 else 0
         result = self._speak(arabic, t0, stages, cache_hit)
         self.controller.observe(t0, result.latency_s)
         result.stages["rho"] = round(self.controller.rho, 3)
         result.stages["queue_action"] = self.controller.action()
+        self._apply_queue_action(result.stages["queue_action"])
         return result
+
+    def _apply_queue_action(self, action):
+        """Actuate the M/G/1 controller (was recommendation-only):
+        shed MT beam under backlog, restore when caught up; shrink
+        the inter-sentence pause as backlog grows (seamless.py)."""
+        from .seamless import adaptive_pause_ms
+        mt = getattr(self.mt, "mt", self.mt)   # unwrap glossary layer
+        if hasattr(mt, "beam_size") and self._base_beam:
+            mt.beam_size = 1 if action.startswith("shed") else self._base_beam
+        if self._joiner is not None:
+            self._joiner.set_sentence_pause_ms(
+                adaptive_pause_ms(self.playback_backlog_s
+                                  + max(0.0, self.controller.rho - 1.0) * 10))
 
     def process_text(self, arabic: str, t0=None) -> SentenceResult:
         return self._speak(arabic, t0 or time.time(), {},
@@ -126,36 +165,61 @@ class Pipeline:
 
     def _speak(self, arabic, t0, stages, cache_hit) -> SentenceResult:
         first_audio = None
+        rate = getattr(self.tts, "sample_rate", 16000)
+        if self._joiner is None or self._joiner.rate != rate:
+            self._joiner = self._ProsodyJoiner(rate=rate)
+        joiner = self._joiner
+        all_pcm = b""
+
+        def emit_joined(pcm, r, boundary):
+            nonlocal first_audio, all_pcm
+            joined = joiner.feed(pcm, r, boundary)
+            if joined:
+                if first_audio is None:
+                    first_audio = time.time() - t0
+                self._emit_audio(joined, joiner.rate)
+                all_pcm += joined
+
         if cache_hit:
             english, chunks = self._cache[arabic]
             stages["mt"] = 0.0
             self.on_event("english", english)
-            all_pcm, rate = b"", getattr(self.tts, "sample_rate", 16000)
-            for pcm, r in chunks:
-                if first_audio is None:
-                    first_audio = time.time() - t0
-                self._emit_audio(pcm, r)
-                all_pcm += pcm
-                rate = r
+            for i, (pcm, r) in enumerate(chunks):
+                emit_joined(pcm, r,
+                            "sentence" if i == len(chunks) - 1 else "clause")
         else:
             t = time.time()
             english = self.mt.translate(arabic)
             stages["mt"] = time.time() - t
             self.on_event("english", english)
-            all_pcm, rate = b"", getattr(self.tts, "sample_rate", 16000)
+            # Adaptive pace (seamless): English spoken much faster than
+            # the Arabic sentence leaves audible gaps; slow TTS toward
+            # ~82% of the Arabic duration, clamped for naturalness.
+            if hasattr(self.tts, "set_length_scale") and stages.get("arabic_s"):
+                words = max(1, len(english.split()))
+                target = min(max(0.82 * stages["arabic_s"], words * 0.34),
+                             words * 0.58)
+                self.tts.set_length_scale(target / (words / 2.6))
+                stages["length_scale"] = round(self.tts.length_scale, 2)
             t = time.time()
-            for pcm, r in self.tts.stream_pcm(english):
+            if hasattr(self.tts, "stream_clause_pcm"):
+                clause_stream = self.tts.stream_clause_pcm(english)
+            else:
+                raw = list(self.tts.stream_pcm(english))
+                clause_stream = [(pcm, r, "sentence" if i == len(raw) - 1
+                                  else "clause")
+                                 for i, (pcm, r) in enumerate(raw)]
+            for pcm, r, boundary in clause_stream:
                 if first_audio is None:
-                    first_audio = time.time() - t0
-                    stages["tts_first_chunk"] = time.time() - t
-                self._emit_audio(pcm, r)
-                all_pcm += pcm
-                rate = r
+                    stages.setdefault("tts_first_chunk", time.time() - t)
+                emit_joined(pcm, r, boundary)
             stages["tts_total"] = time.time() - t
-            self._cache_put(arabic, english, [(all_pcm, rate)])
+            self._cache_put(arabic, english, [(all_pcm, joiner.rate)])
+        stages["spoken_s"] = round(len(all_pcm) / 2 / joiner.rate, 2)
+        stages["seq"] = self.ledger.seq
         self._counter += 1
         wav = self._tmp / f"sentence-{self._counter:04d}.wav"
-        audio.write_wav(wav, all_pcm, rate)
+        audio.write_wav(wav, all_pcm, joiner.rate)
         self.on_event("audio", str(wav))
         result = SentenceResult(arabic, english, wav, time.time() - t0,
                                 first_audio or 0.0, cache_hit, stages)

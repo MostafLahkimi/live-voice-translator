@@ -1455,6 +1455,26 @@
   "شدة الإضاءة الساقطة": {
    "en": "incident light intensity",
    "fr": "intensité lumineuse incidente"
+  },
+  "سنتيمتر مربع": {
+   "en": "square centimeter",
+   "fr": "centimètre carré"
+  },
+  "درجة مئوية": {
+   "en": "degrees Celsius",
+   "fr": "degrés Celsius"
+  },
+  "تيار كهربائي": {
+   "en": "electric current",
+   "fr": "courant électrique"
+  },
+  "جهد داخلي": {
+   "en": "internal voltage",
+   "fr": "tension interne"
+  },
+  "زوج إلكترون وثقب": {
+   "en": "electron-hole pair",
+   "fr": "paire électron-trou"
   }
  }
 }

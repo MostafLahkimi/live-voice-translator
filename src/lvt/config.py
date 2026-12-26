@@ -61,8 +61,10 @@ class Config:
     silence_end_ms: int = 350
     speculate_after_ms: int = 150
     min_sentence_ms: int = 300
-    max_sentence_ms: int = 9500           # lesson sentences run long; valley cut splits
-    # only beyond this (7 s sliced words mid-sentence, lesson test)
+    max_sentence_ms: int = 12000          # lesson sentences run 6-9 s; a 9.5 s cap
+    # valley-split them mid-sentence (2026-12-26 lesson: 20 chunks/18
+    # sentences + empty fragment). Whisper handles 12 s easily; valley
+    # cut only beyond this, for truly continuous speech.
     partial_interval_ms: int = 600        # partial STT while speaking
     threads: int = field(default_factory=lambda: os.cpu_count() or 4)
     models_dir: Path = field(default_factory=lambda: ROOT / "models")
