@@ -284,8 +284,12 @@ measurements are especially welcome.
   Meet page. Check: `pactl list short sources | grep lvt`.
 - **The other side cannot hear me:** the call app must select
   "LVT Virtual Microphone", not your real microphone.
-- **Program does not hear me:** make your real microphone the system
-  default input and speak closer to it.
+- **Program does not hear me:** it captures your real microphone by
+  name (never the LVT virtual mic, even if that became the system
+  default) and prints `Listening on real microphone: …` at startup.
+  If that line names the wrong device, force yours:
+  `LVT_MIC_SOURCE=<name from pactl list short sources> ./start.sh`.
+  Speak closer to the microphone.
 - **⚠ fallback warning:** an engine is not installed; re-run
   `./scripts/install.sh`.
 

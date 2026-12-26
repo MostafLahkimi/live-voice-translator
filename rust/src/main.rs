@@ -9,7 +9,7 @@
 //! paplay stream into the virtual microphone. If this binary cannot be
 //! built, ./run.sh (pure Python) remains a full fallback.
 
-use lvt_core::{read_frame, write_frame, SentenceChunker, VadConfig, VadEvent};
+use lvt_core::{read_frame, real_mic_source, write_frame, SentenceChunker, VadConfig, VadEvent};
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -167,8 +167,21 @@ fn main() -> io::Result<()> {
     let mut input: Box<dyn Read> = if args.input == "stdin" {
         Box::new(io::stdin())
     } else {
-        let mut child = Command::new("parecord")
-            .args(["--raw", "--format=s16le", "--rate=16000", "--channels=1"])
+        // Name the real microphone explicitly: the default source
+        // may have become lvt_virtual_mic (created/selected for
+        // Meet), and capturing it hears silence, not the speaker.
+        let device = real_mic_source();
+        eprintln!(
+            "Listening on real microphone: {} / أستمع من الميكروفون الحقيقي: {}",
+            device.as_deref().unwrap_or("default"),
+            device.as_deref().unwrap_or("default")
+        );
+        let mut cmd = Command::new("parecord");
+        cmd.args(["--raw", "--format=s16le", "--rate=16000", "--channels=1"]);
+        if let Some(device) = &device {
+            cmd.arg(format!("--device={device}"));
+        }
+        let mut child = cmd
             .stdout(Stdio::piped())
             .spawn()
             .map_err(|e| io::Error::new(e.kind(), format!("parecord failed ({e}) — install pulseaudio-utils")))?;

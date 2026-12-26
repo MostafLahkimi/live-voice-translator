@@ -1,6 +1,7 @@
 """Audio helpers: WAV I/O (stdlib only), energy VAD sentence chunking,
 microphone capture and virtual-mic playback via PulseAudio/PipeWire tools."""
 import math
+import os
 import shutil
 import struct
 import subprocess
@@ -185,11 +186,99 @@ class SentenceChunker:
         self.speculate_snapshot = None
 
 
-def mic_capture_command(sample_rate=16000):
-    """Command streaming raw s16le mono PCM from the default microphone."""
+VIRTUAL_MIC_SOURCE = "lvt_virtual_mic"
+
+
+def is_real_mic_source(name) -> bool:
+    """True for a physical microphone source.
+
+    Excludes our own virtual microphone and every sink monitor:
+    capturing either hears the translated output (or silence), never
+    the speaker. Found on a real PC 2026-12-26: after the virtual
+    mic was created and selected in Meet, it became the system
+    default source, so default-source capture heard silence and no
+    transcript ever appeared.
+    """
+    if not name:
+        return False
+    name = name.strip()
+    return bool(name) and name != VIRTUAL_MIC_SOURCE \
+        and not name.endswith(".monitor")
+
+
+def parse_pactl_sources(text):
+    """Source names from `pactl list short sources` output."""
+    names = []
+    for line in (text or "").splitlines():
+        fields = line.split()
+        if len(fields) >= 2:
+            names.append(fields[1])
+    return names
+
+
+def select_real_mic_source(sources, default_source=None, override=None):
+    """Pick the source to capture the speaker's real voice from.
+
+    An explicit override (LVT_MIC_SOURCE) always wins. Otherwise the
+    system default is honoured only while it is a real microphone;
+    if it has become the virtual mic / a monitor, fall back to the
+    first real microphone. None when no real microphone exists.
+    """
+    if override and override.strip():
+        return override.strip()
+    sources = list(sources or [])
+    if default_source and default_source.strip() in sources \
+            and is_real_mic_source(default_source):
+        return default_source.strip()
+    for name in sources:
+        if is_real_mic_source(name):
+            return name
+    return None
+
+
+def _pactl(*args):
+    try:
+        out = subprocess.run(["pactl", *args], capture_output=True,
+                             text=True, timeout=5)
+        if out.returncode == 0:
+            return out.stdout
+    except Exception:
+        pass
+    return ""
+
+
+def real_mic_source():
+    """PulseAudio/PipeWire source name of the real microphone.
+
+    LVT_MIC_SOURCE overrides everything (set it to a name from
+    `pactl list short sources` to force a specific microphone).
+    Returns None when pactl is unavailable or no real mic is found,
+    in which case capture falls back to the system default.
+    """
+    override = os.environ.get("LVT_MIC_SOURCE", "")
+    if override.strip():
+        return override.strip()
+    if not shutil.which("pactl"):
+        return None
+    sources = parse_pactl_sources(_pactl("list", "short", "sources"))
+    default = _pactl("get-default-source").strip() or None
+    return select_real_mic_source(sources, default)
+
+
+def mic_capture_command(sample_rate=16000, source=None):
+    """Command streaming raw s16le mono PCM from the real microphone.
+
+    The device is named explicitly: capturing the default source is
+    unsafe here because creating/selecting the LVT virtual mic can
+    make IT the default, and then the translator hears itself.
+    """
     if shutil.which("parecord"):
-        return ["parecord", "--raw", "--format=s16le",
-                f"--rate={sample_rate}", "--channels=1"]
+        cmd = ["parecord", "--raw", "--format=s16le",
+               f"--rate={sample_rate}", "--channels=1"]
+        device = source or real_mic_source()
+        if device:
+            cmd.append(f"--device={device}")
+        return cmd
     if shutil.which("arecord"):
         return ["arecord", "-q", "-f", "S16_LE", "-r", str(sample_rate),
                 "-c", "1", "-t", "raw"]

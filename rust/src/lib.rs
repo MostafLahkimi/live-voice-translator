@@ -158,3 +158,67 @@ pub fn read_frame(r: &mut impl Read) -> io::Result<Option<(u8, Vec<u8>)>> {
     r.read_exact(&mut payload)?;
     Ok(Some((head[0], payload)))
 }
+
+// ------------------------------------------------- real microphone
+/// Our virtual microphone (scripts/setup-virtual-mic.sh). Capturing
+/// it hears the translated output, never the speaker.
+pub const VIRTUAL_MIC_SOURCE: &str = "lvt_virtual_mic";
+
+/// True for a physical microphone source: not the LVT virtual mic
+/// and not a sink monitor. Capturing the *default* source is unsafe
+/// because creating/selecting the virtual mic in Meet can make it
+/// the default (real-PC bug, 2026-12-26: silence, no transcript).
+pub fn is_real_mic_source(name: &str) -> bool {
+    let name = name.trim();
+    !name.is_empty() && name != VIRTUAL_MIC_SOURCE && !name.ends_with(".monitor")
+}
+
+/// Source names from `pactl list short sources` output.
+pub fn parse_pactl_sources(text: &str) -> Vec<String> {
+    text.lines()
+        .filter_map(|line| line.split_whitespace().nth(1))
+        .map(|name| name.to_string())
+        .collect()
+}
+
+/// Pick the source to capture the speaker's real voice from. An
+/// explicit override (LVT_MIC_SOURCE) always wins; the system
+/// default is honoured only while it is a real microphone.
+pub fn select_real_mic_source(
+    sources: &[String],
+    default_source: Option<&str>,
+    override_source: Option<&str>,
+) -> Option<String> {
+    if let Some(o) = override_source.map(str::trim).filter(|o| !o.is_empty()) {
+        return Some(o.to_string());
+    }
+    if let Some(d) = default_source.map(str::trim).filter(|d| !d.is_empty()) {
+        if is_real_mic_source(d) && sources.iter().any(|s| s == d) {
+            return Some(d.to_string());
+        }
+    }
+    sources.iter().find(|s| is_real_mic_source(s)).cloned()
+}
+
+fn pactl(args: &[&str]) -> String {
+    std::process::Command::new("pactl")
+        .args(args)
+        .output()
+        .ok()
+        .filter(|out| out.status.success())
+        .map(|out| String::from_utf8_lossy(&out.stdout).into_owned())
+        .unwrap_or_default()
+}
+
+/// PulseAudio/PipeWire source name of the real microphone.
+/// LVT_MIC_SOURCE overrides everything; None means "system default"
+/// (pactl unavailable or no real microphone found).
+pub fn real_mic_source() -> Option<String> {
+    let override_source = std::env::var("LVT_MIC_SOURCE").unwrap_or_default();
+    if !override_source.trim().is_empty() {
+        return Some(override_source.trim().to_string());
+    }
+    let sources = parse_pactl_sources(&pactl(&["list", "short", "sources"]));
+    let default_source = pactl(&["get-default-source"]);
+    select_real_mic_source(&sources, Some(&default_source), None)
+}

@@ -71,6 +71,11 @@ class MicRunner:
         cmd = audio.mic_capture_command(self.config.sample_rate)
         if cmd is None:
             raise RuntimeError("parecord/arecord not found — install pulseaudio-utils")
+        device = next((a.split("=", 1)[1] for a in cmd
+                       if a.startswith("--device=")), "default")
+        self.on_event("status",
+                      f"Listening on real microphone: {device} / "
+                      f"أستمع من الميكروفون الحقيقي: {device}")
         self._proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
