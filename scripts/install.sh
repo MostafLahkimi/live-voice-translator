@@ -7,6 +7,7 @@
 #   ./scripts/install.sh all      everything
 #   ./scripts/install.sh quality  + NLLB-600M int8 (623 MB) + Whisper small
 #   ./scripts/install.sh max      + NLLB-600M + Whisper large-v3-turbo (1.6 GB)
+#   ./scripts/install.sh cloud    quality models (offline fallback)
 #   LVT_QUALITY=1 ./scripts/install.sh   also Whisper small (quality mode)
 # Downloads once, then fully offline. Builds Rust core if cargo exists;
 # pure-Python fallback works without it.
@@ -68,7 +69,7 @@ case "$WANT" in incoming|all) VOICES="$VOICES ar_JO-kareem-medium" ;; esac
 .venv/bin/python -m piper.download_voices --download-dir models $VOICES
 
 echo "== 5/6 Whisper + NLLB models =="
-case "$WANT" in quality|max)
+case "$WANT" in quality|max|cloud)
   if [ ! -f models/nllb-600m-int8/model.bin ] && [ ! -f models/nllb-600m-ocjs/model.bin ]; then
     echo "Downloading NLLB-200 distilled 600M int8 (~623 MB, CC-BY-NC)..."
     mkdir -p models/nllb-600m-int8
@@ -95,7 +96,7 @@ import os
 from faster_whisper import WhisperModel
 want = os.environ.get("WANT", "en")
 models = ["tiny", "base"]
-if want == "quality" or os.environ.get("LVT_QUALITY"):
+if want in ("quality", "cloud") or os.environ.get("LVT_QUALITY"):
     models.append("small")
 if want == "max":
     models.append("deepdml/faster-whisper-large-v3-turbo-ct2")

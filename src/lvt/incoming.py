@@ -99,10 +99,7 @@ class IncomingTranslator:
         self._thread.start()
 
     def _loop(self):
-        chunker = audio.SentenceChunker(
-            self.config.sample_rate, self.config.vad_threshold_db,
-            self.config.silence_end_ms, self.config.min_sentence_ms,
-            self.config.max_sentence_ms, self.config.speculate_after_ms)
+        chunker = audio.SentenceChunker(**self.config.chunker_kwargs())
         frame_bytes = int(self.config.sample_rate * 0.03) * 2
         while not self._stop.is_set():
             frame = self._proc.stdout.read(frame_bytes)

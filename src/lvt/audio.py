@@ -51,7 +51,9 @@ class SentenceChunker:
 
     def __init__(self, sample_rate=16000, threshold_db=-38.0,
                  silence_end_ms=350, min_sentence_ms=300, max_sentence_ms=12000,
-                 speculate_after_ms=150, preroll_ms=240):
+                 speculate_after_ms=150, preroll_ms=240,
+                 clause_pause_ms=None, min_clause_ms=None,
+                 adaptive_threshold=False):
         self.rate = sample_rate
         self.threshold = threshold_db
         self.silence_end = silence_end_ms
@@ -70,6 +72,15 @@ class SentenceChunker:
         self.preroll_ms = preroll_ms
         self._preroll = bytearray()
         self._pending_fragment = bytearray()
+        # Continuous-explanation clause streaming: after min_clause_ms
+        # of speech, a clause_pause_ms breath ends the chunk (he keeps
+        # talking; the next chunk starts immediately). Adaptive
+        # threshold tracks the room noise floor so a quiet mic / noisy
+        # room does not chop or glue speech.
+        self.clause_pause_ms = clause_pause_ms
+        self.min_clause_ms = min_clause_ms
+        self.adaptive_threshold = adaptive_threshold
+        self._noise_floor_db = threshold_db - 14.0
 
     @property
     def speaking(self):
@@ -87,7 +98,13 @@ class SentenceChunker:
         """Return list of completed sentence PCM chunks (possibly empty)."""
         done = []
         frame_ms = (len(pcm16) / 2) / self.rate * 1000.0
-        loud = rms_db(pcm16) > self.threshold
+        level = rms_db(pcm16)
+        if self.adaptive_threshold and not self._speaking:
+            # slow EMA of quiet-room level, clamped to sane bounds
+            self._noise_floor_db = 0.97 * self._noise_floor_db + 0.03 * level
+            self.threshold = max(-52.0, min(-30.0,
+                                            self._noise_floor_db + 13.0))
+        loud = level > self.threshold
         if loud and not self._speaking:
             # sentence onset: prepend pre-roll + any rescued fragment
             self._buf = bytearray(self._pending_fragment) + bytearray(self._preroll)
@@ -108,7 +125,13 @@ class SentenceChunker:
                 # silence wait. Discarded if speech resumes.
                 self._speculated = True
                 self.speculate_snapshot = bytes(self._buf)
-            if self._silence_ms >= self.silence_end:
+            clause_done = (
+                self.clause_pause_ms is not None
+                and self.min_clause_ms is not None
+                and self._silence_ms >= self.clause_pause_ms
+                and (len(self._buf) / 2) / self.rate * 1000.0
+                >= self.min_clause_ms)
+            if clause_done or self._silence_ms >= self.silence_end:
                 chunk = bytes(self._buf)
                 self._reset()
                 if (len(chunk) / 2) / self.rate * 1000.0 >= self.min_ms:

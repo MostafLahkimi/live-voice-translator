@@ -1,7 +1,7 @@
 //! lvt-core — capture + VAD + orchestration + streaming playback.
 //!
 //! Usage:
-//!   lvt-core [--mode fast|turbo|quality] [--lang en|fr]
+//!   lvt-core [--mode cloud|quality|fast|turbo] [--lang en|fr]
 //!            [--output virtual|local|none] [--input mic|stdin]
 //!            [--python PATH] [--root DIR]
 //!
@@ -44,7 +44,7 @@ fn parse_args() -> Args {
             "--python" => a.python = it.next().unwrap_or_default(),
             "--root" => a.root = PathBuf::from(it.next().unwrap_or_default()),
             "-h" | "--help" => {
-                println!("lvt-core [--mode fast|turbo|quality] [--lang en|fr] [--output virtual|local|none] [--input mic|stdin]");
+                println!("lvt-core [--mode cloud|quality|fast|turbo] [--lang en|fr] [--output virtual|local|none] [--input mic|stdin]");
                 std::process::exit(0);
             }
             other => eprintln!("unknown argument: {other}"),
@@ -192,7 +192,15 @@ fn main() -> io::Result<()> {
     eprintln!("In Google Meet choose microphone: LVT Virtual Microphone (translated voice)");
     eprintln!("Tell the other party the translation is automated. Ctrl+C to stop.");
 
-    let cfg = VadConfig::default();
+    // Quality/cloud: clause streaming for continuous explanation —
+    // dub each ~3-9 s clause while he keeps talking.
+    let cfg = if matches!(args.mode.as_str(), "quality" | "cloud" | "max") {
+        VadConfig { silence_end_ms: 650, speculate_after_ms: 400,
+                    min_sentence_ms: 700, max_sentence_ms: 9000,
+                    clause_pause_ms: 300, min_clause_ms: 3000,
+                    ..VadConfig::default() }
+    } else { VadConfig::default() };
+    let streaming_partials = matches!(args.mode.as_str(), "fast" | "turbo");
     let silence_bytes = (cfg.sample_rate as usize * cfg.silence_end_ms as usize / 1000) * 2;
     let mut chunker = SentenceChunker::new(cfg);
     let frame_bytes = 16000 / 1000 * 30 * 2; // 30 ms
@@ -249,7 +257,7 @@ fn main() -> io::Result<()> {
         for event in chunker.feed(&frame[..n]) {
             match event {
                 VadEvent::Speculate(snapshot) => {
-                    if !spec_pending {
+                    if streaming_partials && !spec_pending {
                         spec_snapshot_len = snapshot.len();
                         spec_pending = true;
                         let _ = write_frame(&mut server_in, b'P', &snapshot);
@@ -269,7 +277,7 @@ fn main() -> io::Result<()> {
             }
         }
         // Partial STT while speaking (live transcript + warm cache).
-        if chunker.speaking() && !spec_pending && last_partial.elapsed() > Duration::from_millis(600) {
+        if streaming_partials && chunker.speaking() && !spec_pending && last_partial.elapsed() > Duration::from_millis(600) {
             let snapshot = chunker.snapshot();
             if snapshot.len() > 16000 {
                 last_partial = Instant::now();

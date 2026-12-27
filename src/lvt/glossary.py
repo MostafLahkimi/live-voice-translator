@@ -91,6 +91,14 @@ class GlossaryTranslator:
     def translate(self, text):
         if not text.strip():
             return ""
+        if len(text) > 240:
+            # Long continuous explanation: MT models degrade on
+            # paragraph-length input; translate clause by clause
+            # (algorithms.split_sentences) and rejoin.
+            from .algorithms import split_sentences
+            parts = split_sentences(text, max_chars=200)
+            if len(parts) > 1:
+                return " ".join(self.translate(part) for part in parts)
         from .lesson_wave import normalize_numbers
         text = self._resonator.resonate(normalize_numbers(text))
         masked, found = self.mask(text)

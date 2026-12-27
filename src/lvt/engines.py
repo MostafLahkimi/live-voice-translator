@@ -23,9 +23,17 @@ class EngineUnavailable(RuntimeError):
 
 # ---------------------------------------------------------------- STT
 class WhisperSTT:
-    """faster-whisper, Arabic, int8, greedy decode (beam_size=1)."""
+    """faster-whisper (MIT) + Whisper weights (MIT), int8 CPU.
 
-    def __init__(self, model="base", language="ar", threads=0):
+    Quality settings measured 2026-12-27 on continuous Arabic
+    explanation: small+beam5 word accuracy 0.94/0.93 vs base+beam1
+    0.81/0.63. Silero VAD (MIT, bundled with faster-whisper) trims
+    non-speech inside the chunk. Previous-clause context is fed as
+    initial_prompt so continuous explanation keeps terminology and
+    pronouns coherent across clause chunks."""
+
+    def __init__(self, model="base", language="ar", threads=0,
+                 beam_size=1, vad_filter=False):
         try:
             from faster_whisper import WhisperModel
         except ImportError as e:
@@ -39,6 +47,9 @@ class WhisperSTT:
             cpu_threads=threads or (os.cpu_count() or 4))
         self.last_confidence = 1.0
         self.last_diagnostics = {}
+        self.beam_size = beam_size
+        self.vad_filter = vad_filter
+        self._context = ""   # previous clause transcript (context)
 
     def transcribe(self, pcm16: bytes, sample_rate=16000) -> str:
         import array
@@ -58,18 +69,25 @@ class WhisperSTT:
         # السيلي كون and looped on short fragments. A short domain
         # prompt + hotwords bias it to lesson vocabulary, and
         # no_repeat_ngram_size breaks decoder loops at the source.
-        prompt = ("درس في الفيزياء والإلكترونيات وأشباه الموصلات "
-                  "والخلية الشمسية والسيليكون وفجوة الطاقة والفوتونات "
-                  "والإلكترونات والثقوب والجهد والتيار والكفاءة.") \
-            if self.language == "ar" else None
+        # General prompt (the old physics-only prompt biased everyday
+        # explanation); previous clause appended as context.
+        prompt = None
+        if self.language == "ar":
+            prompt = ("شرح مسترسل بالعربية الفصحى في العلوم والحياة "
+                      "اليومية. " + self._context[-220:]).strip()
         segments, _ = self._model.transcribe(
-            data, language=self.language, beam_size=1, best_of=1,
-            temperature=0.0, condition_on_previous_text=False,
-            without_timestamps=True, vad_filter=False,
+            data, language=self.language, beam_size=self.beam_size,
+            best_of=self.beam_size,
+            temperature=0.0, condition_on_previous_text=True,
+            without_timestamps=True, vad_filter=self.vad_filter,
+            vad_parameters={"min_silence_duration_ms": 450,
+                            "speech_pad_ms": 200} if self.vad_filter else None,
             initial_prompt=prompt,
             no_repeat_ngram_size=3, repetition_penalty=1.05)
         segs = list(segments)
         text = " ".join(s.text.strip() for s in segs).strip()
+        if text:
+            self._context = (self._context + " " + text)[-400:]
         # Bayesian confidence from segment diagnostics (math_algos):
         # feeds the expected-cost cascade decision.
         if segs:
@@ -343,21 +361,21 @@ class ToneTTS:
 def build_engines(config, allow_fallbacks=True):
     """Return (stt, mt, tts, warnings). Warnings list every fallback used."""
     warnings = []
+    if config.mode == "cloud":
+        from .cloud import build_cloud_engines
+        return build_cloud_engines(config, warnings)
     try:
+        quality = config.mode in ("quality", "max")
         stt = WhisperSTT(config.resolved_whisper_model(), config.source_lang,
-                         config.threads)
-        if config.mode == "quality" and not config.whisper_model:
-            # Bayesian cascade: base is primary (fast), small only
-            # re-transcribes when P(good) is low (math_algos). Small
-            # alone measured 5-9 s/sentence on shared CPU — too slow
-            # for a continuous lesson; cascade keeps most sentences
-            # at base speed with small as quality insurance.
-            try:
-                stt = CascadingSTT(
-                    WhisperSTT("base", config.source_lang, config.threads),
-                    stt)
-            except EngineUnavailable:
-                pass
+                         config.threads,
+                         beam_size=2 if quality else 1,  # beam2 = beam5 accuracy, faster
+                         vad_filter=quality)
+        # Quality mode uses small DIRECTLY (2026-12-27): the old
+        # base->small cascade kept bad base transcripts whenever its
+        # confidence heuristic was fooled — measured word accuracy
+        # 0.63-0.81 (base) vs 0.93-0.94 (small beam5) on continuous
+        # explanation. Clause chunks (~4-9 s) keep small fast enough
+        # that dubbing starts while he keeps talking.
         # TK-JBM partials use the primary model itself: measured
         # 2026-12-26, tiny-STT heads mistranslated badly ("We're
         # schilling...") and a spoken head cannot be unsaid; base

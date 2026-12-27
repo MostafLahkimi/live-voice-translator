@@ -81,10 +81,11 @@ class MicRunner:
         self._thread.start()
 
     def _loop(self):
-        chunker = audio.SentenceChunker(
-            self.config.sample_rate, self.config.vad_threshold_db,
-            self.config.silence_end_ms, self.config.min_sentence_ms,
-            self.config.max_sentence_ms, self.config.speculate_after_ms)
+        chunker = audio.SentenceChunker(**self.config.chunker_kwargs())
+        # Quality/cloud: clause chunks already stream every ~4-9 s;
+        # partial/speculative STT would steal CPU/network and its
+        # truncated reuse hurt accuracy. Accuracy first there.
+        self._streaming_partials = self.config.mode in ("fast", "turbo")
         frame_bytes = int(self.config.sample_rate * 0.03) * 2  # 30 ms frames
         spec = {"thread": None, "arabic": None, "snapshot_len": 0}
         last_partial = 0.0
@@ -104,7 +105,7 @@ class MicRunner:
             sentences = chunker.feed(frame)
             # Speculative STT at 150 ms quiet: overlaps silence wait.
             snap = chunker.speculate_snapshot
-            if snap and self._queue.empty() and self.pipeline.controller.rho < 0.85 and (spec["thread"] is None or not spec["thread"].is_alive()):
+            if self._streaming_partials and snap and self._queue.empty() and self.pipeline.controller.rho < 0.85 and (spec["thread"] is None or not spec["thread"].is_alive()):
                 spec["snapshot_len"] = len(snap)
                 spec["arabic"] = None
                 spec["thread"] = threading.Thread(
@@ -113,7 +114,8 @@ class MicRunner:
                 chunker.speculate_snapshot = None
             # Partial STT while speaking: live transcript + warm cache.
             now = _time.time()
-            if (chunker.speaking and not sentences and self._queue.empty()
+            if (self._streaming_partials and chunker.speaking
+                    and not sentences and self._queue.empty()
                     and self.pipeline.controller.rho < 0.85
                     and now - last_partial > self.config.partial_interval_ms / 1000
                     and (spec["thread"] is None or not spec["thread"].is_alive())):
@@ -261,8 +263,8 @@ def main(argv=None):
     p.add_argument("--output", default="virtual",
                    choices=["virtual", "local", "none"])
     p.add_argument("--whisper-model", default="")
-    p.add_argument("--mode", default="fast", choices=["max", "quality", "fast", "turbo"],
-                   help="fast=base whisper (default), turbo=tiny (fastest, more errors), quality=small (best Arabic, slowest)")
+    p.add_argument("--mode", default="fast", choices=["cloud", "max", "quality", "fast", "turbo"],
+                   help="cloud=NVIDIA free NIM APIs (needs NVIDIA_API_KEY, falls back to quality), quality=small+NLLB offline, fast=base (default), turbo=tiny")
     args = p.parse_args(argv)
 
     config = Config(target_lang=args.lang, whisper_model=args.whisper_model,

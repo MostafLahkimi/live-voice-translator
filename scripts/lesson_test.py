@@ -90,10 +90,7 @@ def synth_lesson(pause_ms):
 def chunk_continuous(pcm, config):
     """Feed 30 ms frames through the VAD chunker like a live mic.
     Returns [(chunk_pcm, end_time_s_in_stream)]."""
-    chunker = audio.SentenceChunker(
-        config.sample_rate, config.vad_threshold_db, config.silence_end_ms,
-        config.min_sentence_ms, config.max_sentence_ms,
-        config.speculate_after_ms)
+    chunker = audio.SentenceChunker(**config.chunker_kwargs())
     frame = int(16000 * 0.03) * 2
     out, fed = [], 0
     for i in range(0, len(pcm), frame):

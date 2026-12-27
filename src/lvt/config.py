@@ -31,6 +31,8 @@ VIRTUAL_MIC_LABEL = "LVT Virtual Microphone (translated voice)"
 #   fast:    whisper base + Argos — good balance, DEFAULT, ~0.35 GB
 #   turbo:   whisper tiny + Argos — weakest computers, most errors
 MODES = {
+    "cloud": {"whisper_model": "small", "fast_voice": False,
+              "mt": "nvidia", "beam": 5},
     "max": {"whisper_model": "large-v3-turbo", "fast_voice": False,
             "mt": "nllb", "beam": 2},
     "quality": {"whisper_model": "small", "fast_voice": False,
@@ -71,6 +73,26 @@ class Config:
     threads: int = field(default_factory=lambda: os.cpu_count() or 4)
     models_dir: Path = field(default_factory=lambda: ROOT / "models")
     sink_name: str = VIRTUAL_SINK
+
+    def chunker_kwargs(self):
+        """VAD settings per mode. Quality/cloud = continuous
+        explanation (شرح مسترسل): emit a clause chunk at a natural
+        breath once ~3.5 s of speech accumulated, so translation and
+        dubbing start while he keeps talking (no long silence, then
+        a burst). Fast/turbo keep the original sentence behaviour."""
+        if self.mode in ("quality", "cloud", "max"):
+            return dict(sample_rate=self.sample_rate,
+                        threshold_db=self.vad_threshold_db,
+                        silence_end_ms=650, min_sentence_ms=700,
+                        max_sentence_ms=9000, speculate_after_ms=400,
+                        clause_pause_ms=300, min_clause_ms=3000,
+                        adaptive_threshold=True)
+        return dict(sample_rate=self.sample_rate,
+                    threshold_db=self.vad_threshold_db,
+                    silence_end_ms=self.silence_end_ms,
+                    min_sentence_ms=self.min_sentence_ms,
+                    max_sentence_ms=self.max_sentence_ms,
+                    speculate_after_ms=self.speculate_after_ms)
 
     def resolved_whisper_model(self) -> str:
         return self.whisper_model or MODES[self.mode]["whisper_model"]

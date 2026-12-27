@@ -52,7 +52,7 @@ def write_frame(stream, kind: str, payload: bytes):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="LVT model server")
-    p.add_argument("--mode", default="fast", choices=["quality", "fast", "turbo"])
+    p.add_argument("--mode", default="fast", choices=["cloud", "quality", "fast", "turbo", "max"])
     p.add_argument("--lang", default="en")
     p.add_argument("--whisper-model", default="")
     args = p.parse_args(argv)

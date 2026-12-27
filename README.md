@@ -56,7 +56,9 @@ Then, in Google Meet: **Settings ⚙ → Audio → Microphone →
 ./start.sh              # English, balanced mode (default)
 ./start.sh fr           # French
 ./start.sh en turbo     # fastest — weakest computers
-./start.sh en quality   # best grammar for lessons/conferences
+./start.sh en quality   # best offline grammar, continuous explanation
+./start.sh en cloud     # NVIDIA free NIM APIs: fastest accurate dubbing
+                        # (internet + free key, see docs/CLOUD-NVIDIA.md)
 ```
 
 **Requirements:** Ubuntu/Debian Linux, a modern CPU, **4 GB RAM is enough**
@@ -107,12 +109,20 @@ first translated audio.
 |---|---|---|---|---|---|---|
 | **`turbo`** | `./start.sh en turbo` | Whisper tiny + Argos | **−0.44 s** (starts before you finish) · 18/18 ≤ 1 s | 26/34 | 0.61 GB | ~0.2 GB |
 | **`fast`** ⭐ default | `./start.sh` | Whisper base + Argos | **0.86 s** mean · 14/18 ≤ 1 s | 30–31/34 | 0.62–0.66 GB | ~0.35 GB |
-| **`quality`** | `./start.sh en quality` | Whisper base→small cascade + NLLB-600M OCJS-pruned (446 MB) | 5.0 s · 18/18 sentences, 0 dropped | 31/34 | ~1.3 GB | ~0.9 GB on disk after pruning |
+| **`cloud`** | `./start.sh en cloud` | NVIDIA Parakeet ASR (Arabic) + hosted LLM MT + Magpie TTS | target < ~2 s after each clause; **not yet measured live** (needs your free key) | — | light locally | quality models for fallback |
+| **`quality`** | `./start.sh en quality` | Whisper small (beam 2, Silero VAD) + NLLB-600M OCJS-pruned (446 MB) | clause streaming; 5–8 s lag on slow shared VM CPU | word accuracy 0.90–0.92 continuous explanation | ~1.6 GB | ~0.9 GB on disk after pruning |
 | **`max`** | `./start.sh en max` | Whisper large-v3-turbo + NLLB-600M | 25.9 s | 33/34 | ~2.3 GB | ~2.3 GB |
 
 - `turbo`/`fast` are for **weak computers and live conversation**.
-- `quality` is for **lessons and conferences**: much stronger grammar,
-  French translated **directly** Arabic→French (no pivot).
+- `cloud` is for **fast, accurate dubbing while always online**:
+  clause chunks (~3–9 s) are dubbed while you keep talking, no long
+  silence then a burst. Free NVIDIA trial tier (~40 req/min reported,
+  prototyping terms), audio/text go to NVIDIA; automatic fallback to
+  `quality` offline. Arabic guide: docs/CLOUD-NVIDIA.md.
+- `quality` is for **lessons and conferences offline**: much stronger
+  grammar, French translated **directly** Arabic→French (no pivot).
+  Continuous-explanation word accuracy measured 2026-12-27:
+  small+beam2 0.93 vs base+beam1 0.63–0.81 (synthesised speech).
 - `max` is the best quality we measured, but it is **not** live-lesson
   speed on weak hardware — strong PC, conferences with pauses.
 - Honest note: under heavy CPU contention `fast` measured 1.66 s mean

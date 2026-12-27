@@ -38,6 +38,8 @@ pub struct VadConfig {
     pub speculate_after_ms: u32, // quiet that triggers speculative STT (150)
     pub min_sentence_ms: u32,
     pub max_sentence_ms: u32,    // force-emit long speech as clauses
+    pub clause_pause_ms: u32,    // breath ending a clause (0 = off)
+    pub min_clause_ms: u32,      // min speech before clause cut
 }
 
 impl Default for VadConfig {
@@ -49,6 +51,8 @@ impl Default for VadConfig {
             speculate_after_ms: 150,
             min_sentence_ms: 300,
             max_sentence_ms: 7000,
+            clause_pause_ms: 0,
+            min_clause_ms: 0,
         }
     }
 }
@@ -116,7 +120,11 @@ impl SentenceChunker {
                 self.speculated = true;
                 events.push(VadEvent::Speculate(self.buf.clone()));
             }
-            if self.silence_ms >= self.cfg.silence_end_ms as f64 {
+            let clause_done = self.cfg.clause_pause_ms > 0
+                && self.silence_ms >= self.cfg.clause_pause_ms as f64
+                && self.duration_ms(self.buf.len())
+                    >= self.cfg.min_clause_ms as f64;
+            if clause_done || self.silence_ms >= self.cfg.silence_end_ms as f64 {
                 self.finish(&mut events);
                 return events;
             }
